@@ -414,6 +414,8 @@ const morphV=(v,o=new THREE.Vector3())=>{if(MORPH<=0)return o.copy(v);const x=v.
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enablePan=false;controls.enableDamping=true;controls.minDistance=1.06;controls.maxDistance=8;
 let dist=4,camGoal=null;
+/* "reduce motion" in the system settings: the camera jumps and the map transitions take 0.4 s */
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 camera.position.copy(V([-10,35],dist));
 const tex=new THREE.TextureLoader().load('./assets/earth-blue-marble.jpg');
 tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
@@ -1810,7 +1812,7 @@ function startMorph(to,target,dur){if(morphAnim||MORPH===to)return;needGlobe();
   camGoal=null;following=false;$('#follow').classList.remove('on');controls.enabled=false;
   if(to===1){savedGlobe=camera.position.clone();FLAT_D=fitD();flatCam.D=FLAT_D;flatCam.cx=flatCam.cz=0}
   const end=to===1?flatPose():{pos:(savedGlobe||V([-10,35],4)).clone(),tgt:new THREE.Vector3(),up:new THREE.Vector3(0,1,0)};
-  morphAnim={t:0,dur:dur||3.4,from:MORPH,to,p0:camera.position.clone(),u0:camera.up.clone(),t0:to===1?new THREE.Vector3():flatPose().tgt,...end};
+  morphAnim={t:0,dur:reduceMotion.matches?.4:(dur||3.4),from:MORPH,to,p0:camera.position.clone(),u0:camera.up.clone(),t0:to===1?new THREE.Vector3():flatPose().tgt,...end};
   morphButtons();
   $('#p-globe .cap').innerHTML=to===1?CAPS[MORPH_TO]:'<b>Globe</b>True shape. Drag to rotate; scroll, pinch or + to zoom.';
   document.querySelector('#p-globe .tools').style.visibility=to===1?'hidden':'visible';hideForMorph(true)}
@@ -2258,7 +2260,7 @@ renderer.setAnimationLoop(now=>{
   if(playing){T=Math.min(1,T+dt/45);update();if(following)camGoal=plane.position.clone().normalize();if(T>=1)setPlay(false)}
   if(morphAnim)stepMorph(dt);
   if(MORPH>0||morphAnim){if(!morphAnim)setFlatCam();renderMorphed()}
-  else{if(camGoal){const d=camera.position.length(),dir=camera.position.clone().normalize().lerp(camGoal,.07).normalize();camera.position.copy(dir.multiplyScalar(d));if(!playing&&camera.position.clone().normalize().distanceTo(camGoal)<.002)camGoal=null}
+  else{if(camGoal){const d=camera.position.length(),dir=camera.position.clone().normalize().lerp(camGoal,reduceMotion.matches?1:.07).normalize();camera.position.copy(dir.multiplyScalar(d));if(!playing&&camera.position.clone().normalize().distanceTo(camGoal)<.002)camGoal=null}
     controls.update();renderer.render(scene,camera)}
   const w=gp.clientWidth,h=gp.clientHeight,eye=camera.position;
   sunLabel.v.copy(sunDot.position);const lv=new THREE.Vector3();for(const l of [...labels,issLabel,sunLabel,obsLabel,...lpLabs,...stLabs,...plLabs,smSunLab,smMoonLab,...sunLabs,...FLIGHTS.flatMap(f=>[...f.labels,f.nowLabel])]){morphV(l.v,lv);const vis=(l.on??true)&&(l.sky?MORPH===0&&!stOccluded(lv,eye)&&stFront(lv):(MORPH>.35||lv.dot(eye.clone().sub(lv))>.12*eye.length())),p=lv.clone().project(camera),x=(p.x+1)/2*w;for(const el of [l.d,l.s]){el.style.display=vis?'':'none';el.style.left=x+'px';el.style.top=(1-p.y)/2*h+'px'}l.s.style.transform=x>w-l.s.offsetWidth-16?'translate(calc(-100% - 8px),-50%)':''}
