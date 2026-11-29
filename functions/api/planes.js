@@ -46,15 +46,16 @@ async function fromAdsbLol(lat, lon) {
   return { source: 'adsb.lol', dataTime: body.now || Date.now(), planes, area: { lat: +lat, lon: +lon, radius_nm: 250 }, fetchedAt: Date.now() };
 }
 
-let pausedUntil = 0; // after an OpenSky failure, use adsb.lol for 10 minutes
+let pausedUntil = 0, lastWhy = ''; // after an OpenSky failure, use adsb.lol for 10 minutes
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url);
   const lat = Math.max(-89, Math.min(89, +u.searchParams.get('lat') || 25)).toFixed(0), lon = ((((+u.searchParams.get('lon') || 55) + 540) % 360) - 180).toFixed(0);
   let why = '';
   if (Date.now() > pausedUntil) {
     try { const d = await cached('opensky-all', 60, () => fromOpenSky(env)); if (d) return json(d); }
-    catch (e) { why = String(e.message || e); pausedUntil = Date.now() + 10 * 60e3; }
-  } else why = 'OpenSky paused after an error';
+    catch (e) { why = lastWhy = String(e.message || e); pausedUntil = Date.now() + 10 * 60e3; }
+  } else why = 'OpenSky paused after an error: ' + lastWhy;
+  if (u.searchParams.has('retry')) pausedUntil = 0;
   try { const d = await cached(`adsblol-${lat},${lon}`, 60, () => fromAdsbLol(lat, lon)); return json({ ...d, note: why }); }
   catch (e) { return json({ error: `${why ? why + '; ' : ''}${e.message || e}` }, 502); }
 }
