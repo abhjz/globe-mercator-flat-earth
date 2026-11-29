@@ -478,7 +478,13 @@ const atmoMat=new THREE.ShaderMaterial({uniforms:{sun:{value:SUNV},night:earthU.
  fragmentShader:'uniform vec3 sun;uniform float night;varying vec3 n;varying vec3 wN;void main(){float a=pow(clamp(-n.z*3.2,0.,1.),2.);float s=dot(normalize(wN),sun);float lit=night>.5?smoothstep(-.45,.2,s):1.;vec3 col=night>.5?mix(vec3(1.,.42,.12),vec3(.3,.6,1.),smoothstep(-.15,.35,s)):vec3(.3,.6,1.);gl_FragColor=vec4(col,a*.75*lit);}'});
 const atmo=new THREE.Mesh(new THREE.SphereGeometry(1.025,96,64),atmoMat);scene.add(atmo);
 /* optional city-lights and ocean masks shipped beside the page */
-new THREE.TextureLoader().load('./assets/earth-night.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;earthU.nightMap.value=t;earthU.hasNight.value=1},undefined,()=>{});
+new THREE.TextureLoader().load('./assets/earth-night.jpg',t=>{if(earthU.nightMap.value.userData?.hd)return;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;earthU.nightMap.value=t;earthU.hasNight.value=1},undefined,()=>{});
+/* sharper Earth: 8192×4096 NASA images (Blue Marble, October 2004; Black Marble 2012), loaded after the 4K ones on computers and
+   tablets whose graphics can take them. Phones, data-saver mode and smaller graphics chips keep the 4K images. */
+{const cap=renderer.capabilities,big=cap.maxTextureSize>=16384&&!(navigator.connection&&navigator.connection.saveData)&&Math.max(screen.width,screen.height)*(devicePixelRatio||1)>=1400;
+  if(big){const L=new THREE.TextureLoader(),an=cap.getMaxAnisotropy();
+    L.load('./assets/earth-day-8k.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=an;t.userData.hd=true;const o=earthU.map.value;earthU.map.value=t;if(o&&o!==t)o.dispose()},undefined,()=>{});
+    L.load('./assets/earth-night-8k.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=an;t.userData.hd=true;const o=earthU.nightMap.value;earthU.nightMap.value=t;earthU.hasNight.value=1;if(o&&o!==t&&o!==blank)o.dispose()},undefined,()=>{})}}
 new THREE.TextureLoader().load('./assets/earth-water.png',t=>{earthU.waterMap.value=t;earthU.hasWater.value=1},undefined,()=>{});
 /* stars, the Sun, its beam, and reference circles (shown with Day & night) */
 const sunGroup=new THREE.Group();sunGroup.visible=false;scene.add(sunGroup);

@@ -24,7 +24,8 @@ Optional Cloudflare secrets: `OPENSKY_CLIENT_ID` and `OPENSKY_CLIENT_SECRET` (a 
 - **ISS orbit**: [CelesTrak](https://celestrak.org/).
 - **Astronomy**: [astronomy-engine](https://github.com/cosinekitty/astronomy) (MIT); stars and constellations: [d3-celestial](https://github.com/ofrohn/d3-celestial) data (BSD-3-Clause).
 - **Hijri calendar**: Umm al-Qura month table from hijridate (MIT, © Mohammed Alshehri); algorithm ported from mubakhit/hijri-cli (Waqf Public License).
-- **Maps**: Natural Earth via world-atlas (public domain); Earth images from three-globe examples (NASA Blue Marble / Black Marble).
+- **Maps**: Natural Earth via world-atlas (public domain). Earth images: NASA Blue Marble Next Generation (October 2004, with topography and bathymetry) and NASA Black Marble 2012, public domain; 8192×4096 versions in `assets/earth-day-8k.jpg` / `earth-night-8k.jpg`, 4096×2048 fallbacks from the three-globe examples.
+- **Capitals**: Natural Earth populated places (public domain).
 - **Libraries** (loaded from jsDelivr): three.js, d3, topojson-client, satellite.js.
 
 Not for commercial use: Open-Meteo's free API and OpenSky's data are free for non-commercial use only.
