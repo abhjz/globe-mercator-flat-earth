@@ -249,7 +249,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
     <div class="ofield"><label for="obsTime">Date and time (UTC)</label><input id="obsTime" type="datetime-local" step="60"></div>
     <div class="row"><button id="obsTimeSet">Use this time</button><button id="obsNow">Now</button></div>
     <div id="obsInfo"></div>
-    <div class="row"><button id="obsView" class="on">View ground</button><button id="obsDome" title="All-sky dome for this place and time, with an optional sun path">🔭 Dome</button><button id="obsWx" aria-pressed="false" title="Hourly model forecast for this place (Open-Meteo)">🌦 Weather</button><button id="obsPray" aria-pressed="false" title="Prayer times, Qibla direction and the Hijri date for this place">🕌 Prayer</button><button id="obsQibla" aria-pressed="false" title="Draw the direction from this place to the Kaaba in Makkah on all three maps">🕋 Qibla</button></div></div>
+    <div class="row"><button id="obsView" class="on">View ground</button><button id="obsDome" title="All-sky dome for this place and time, with an optional sun path">🔭 Dome</button><button id="obsWx" aria-pressed="false" title="Hourly model forecast for this place (Open-Meteo)">🌦 Weather</button><button id="obsPray" aria-pressed="false" title="Prayer times, Qibla direction and the Hijri date for this place">🕌 Prayer</button><button id="obsRemove" title="Remove the observer point and close its cards">✕ Remove observer</button><button id="obsQibla" aria-pressed="false" title="Draw the direction from this place to the Kaaba in Makkah on all three maps">🕋 Qibla</button></div></div>
   <div id="domeCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide sky dome">–</button><b>🔭 Sky dome · <span id="domeWhere"></span></b>
     <div id="domeWhen"></div>
     <canvas id="domeCv" role="img" aria-label="The whole sky above the observer: zenith in the centre, horizon at the rim, north up, east left"></canvas>
@@ -283,7 +283,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
     <div id="qbWhen"></div><div id="qbInfo"></div>
     <div class="stRow"><button id="qbClose">Close</button></div>
     <p class="src">Bearings are from true north (not magnetic north; a compass needs the local magnetic declination). Great circle: the shortest path, drawn solid on all three maps; it curves on Mercator and on the flat map. Rhumb line: one constant compass bearing, dashed, straight only on Mercator. Kaaba 21.4225°N 39.8262°E.</p></div>
-  <div id="ctxMenu" role="menu" hidden><div class="ctxh" id="ctxPos"></div><button role="menuitem" id="ctxGround">Ground view here</button><button role="menuitem" id="ctxDome">Dome here</button><button role="menuitem" id="ctxPray">Prayer times here</button><button role="menuitem" id="ctxQibla">Qibla from here</button><button role="menuitem" id="ctxWx">Weather here</button><button role="menuitem" id="ctxObs">Set as observer</button></div>
+  <div id="ctxMenu" role="menu" hidden><div class="ctxh" id="ctxPos"></div><button role="menuitem" id="ctxGround">Ground view here</button><button role="menuitem" id="ctxDome">Dome here</button><button role="menuitem" id="ctxPray">Prayer times here</button><button role="menuitem" id="ctxQibla">Qibla from here</button><button role="menuitem" id="ctxWx">Weather here</button><button role="menuitem" id="ctxObs">Set as observer</button><button role="menuitem" id="ctxRemove">Remove observer</button></div>
   <div id="ground" hidden><canvas id="swecv" hidden aria-label="Stellarium sky view from the observer"></canvas><canvas id="gcv" aria-label="Sky view from the observer"></canvas><div id="ghud"></div>
     <div class="gctl" role="group" aria-label="Ground view controls">
       <button data-look="0">N</button><button data-look="90">E</button><button data-look="180">S</button><button data-look="270">W</button><button id="gSun">Look at Sun</button><button id="gMoon">Look at Moon</button>
@@ -1876,10 +1876,22 @@ function drawSM2D(){for(const [svg,xy,key] of [[mS,mercXY,'merc'],[gS,gXY,'gleas
     c.append('path').attr('fill','#f1efe4').attr('d',L.d).attr('transform',`scale(${L.sx},${L.sy})`);
     c.append('title').text(`Moon overhead at ${ll(smInfo.moon)}, ${Math.round(smInfo.k*100)}% lit`);const lf=b[0]>Wd-80;tag(g,b[0]+(lf?-14:14),b[1]+20,`☾ ${smInfo.name} · ${Math.round(smInfo.k*100)}%`,lf?'end':'start',11,'#ecebe2','#111')}
   counterScale(g,zoomState[key].k)}}
-function drawObs2D(){for(const [svg,xy,key] of [[mS,mercXY,'merc'],[gS,gXY,'gleason']]){if(!svg||!xy)continue;svg.selectAll('g.obs').remove();if(!obs.on)continue;
+let obsDragging=false;
+function drawObs2D(){for(const [svg,xy,key] of [[mS,mercXY,'merc'],[gS,gXY,'gleason']]){if(!svg||!xy)continue;
+  if(obsDragging){const g=svg.select('g.obs');if(!g.empty()){const m=xy([obs.lon,obs.lat]);g.select('circle').attr('cx',m[0]).attr('cy',m[1]);g.select('text').attr('x',m[0]+10).attr('y',m[1]-8).text('Observer · '+obs.name).each(function(){this.dataset.t=''});counterScale(g,zoomState[key].k);continue}}
+  svg.selectAll('g.obs').remove();if(!obs.on)continue;
   const g=svg.append('g').attr('class','obs'),m=xy([obs.lon,obs.lat]);
-  g.append('circle').attr('class','dot').attr('cx',m[0]).attr('cy',m[1]).attr('r',7).attr('fill','#3ddc84').attr('stroke','#04140b').attr('stroke-width',2);
+  const c=g.append('circle').attr('class','dot').attr('cx',m[0]).attr('cy',m[1]).attr('r',7).attr('fill','#3ddc84').attr('stroke','#04140b').attr('stroke-width',2).style('cursor','grab');
+  c.append('title').text('Drag to move the observer');
+  /* drag the observer: the marker follows the pointer, the rest of the app updates a few times a second */
+  const svgEl=key==='merc'?mSvg:gSvg;
+  c.call(d3.drag().on('start',e=>{e.sourceEvent.stopPropagation();obsDragging=true;c.style('cursor','grabbing')})
+    .on('drag',e=>{const ll=svgLL(svgEl,key,e.sourceEvent);if(ll)obsDragTo(ll)})
+    .on('end',()=>{obsDragEnd()}));
   tag(g,m[0]+10,m[1]-8,'Observer · '+obs.name,'start',11,'#b9ffd6','#04140b');counterScale(g,zoomState[key].k)}}
+let obsDragT=0,obsDragLL=null,obsDragTimer=null;
+function obsDragTo(ll){obsDragLL=ll;const now=performance.now();if(now-obsDragT>80){obsDragT=now;$('#obsCity').value='';setObs(ll[1],ll[0],'Chosen point')}else{clearTimeout(obsDragTimer);obsDragTimer=setTimeout(()=>obsDragTo(obsDragLL),90)}}
+function obsDragEnd(){clearTimeout(obsDragTimer);const ll=obsDragLL;obsDragging=false;obsDragLL=null;if(ll){$('#obsCity').value='';setObs(ll[1],ll[0],'Chosen point')}else drawObs2D()}
 function stelURL(){return `https://stellarium-web.org/?lat=${obs.lat.toFixed(4)}&lng=${obs.lon.toFixed(4)}&elev=0&date=${new Date(sunTime()).toISOString().slice(0,19)}Z`}
 function obsRefresh(){const ms=sunTime(),s=sunAlt([obs.lon,obs.lat],subsolar(ms)),m=moonSub(ms),mo=sunAlt([obs.lon,obs.lat],m.sub);
   $('#obsInfo').innerHTML=`<b style="font-size:12px;color:#e8eefc">${obs.name}</b> · ${llTxt(obs.lat,obs.lon)}<br>${fmtMs(ms)} · Sun ${s.alt.toFixed(1)}° ${s.alt>=0?'above':'below'} the horizon, bearing ${Math.round(s.az)}° (${phase(s.alt)})<br>Moon ${mo.alt.toFixed(1)}° ${mo.alt>=0?'above':'below'} the horizon, ${Math.round(m.k*100)}% lit`+(stVis&&stZen()?`<br>✦ Closest to overhead: ${stZen()}`:'');
@@ -1912,12 +1924,25 @@ let ctxLL=null;
 const svgLL=(svg,key,e)=>{const r=svg.node().getBoundingClientRect(),pt=zoomState[key].invert([e.clientX-r.left,e.clientY-r.top]),ll=(key==='merc'?mercProj:gProj)?.invert(pt);return ll&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90?ll:null};
 const globeLL=e=>{if(MORPH>0)return null;const r=renderer.domElement.getBoundingClientRect(),q=new THREE.Vector3((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1,.5).unproject(camera),o=camera.position,d=q.sub(o).normalize();
   const b=o.dot(d),disc=b*b-(o.lengthSq()-1);if(disc<0)return null;const p=o.clone().addScaledVector(d,-b-Math.sqrt(disc));return[Math.atan2(-p.z,p.x)/rad,Math.asin(Math.max(-1,Math.min(1,p.y)))/rad]};
-function openCtx(e,ll){e.preventDefault();if(!ll)return;ctxLL=ll;const m=$('#ctxMenu');$('#ctxPos').textContent=llTxt(ll[1],ll[0]);m.hidden=false;
+function openCtx(e,ll){e.preventDefault();if(!ll)return;ctxLL=ll;$('#ctxRemove').hidden=!obs.on;const m=$('#ctxMenu');$('#ctxPos').textContent=llTxt(ll[1],ll[0]);m.hidden=false;
   const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.min(innerWidth-w-8,e.clientX)+'px';m.style.top=Math.min(innerHeight-h-8,e.clientY)+'px';$('#ctxGround').focus()}
 const closeCtx=()=>{$('#ctxMenu').hidden=true};
 mSvg.node().addEventListener('contextmenu',e=>openCtx(e,svgLL(mSvg,'merc',e)));
 gSvg.node().addEventListener('contextmenu',e=>openCtx(e,svgLL(gSvg,'gleason',e)));
 renderer.domElement.addEventListener('contextmenu',e=>openCtx(e,globeLL(e)));
+/* drag the observer on the globe: grab the green dot (within 16 px); the globe stops rotating while you drag */
+{const el=renderer.domElement,near=e=>{if(!obs.on||MORPH>0||!obsDot.visible)return false;const r=el.getBoundingClientRect(),v=obsDot.position.clone();
+    if(v.clone().normalize().dot(camera.position.clone().sub(v))<=0)return false;v.project(camera);
+    return Math.hypot((v.x+1)/2*r.width-(e.clientX-r.left),(1-v.y)/2*r.height-(e.clientY-r.top))<16};
+  let drag=false;
+  el.addEventListener('pointerdown',e=>{if(e.button!==0||!near(e))return;e.stopImmediatePropagation();e.preventDefault();drag=true;obsDragging=true;controls.enabled=false;el.style.cursor='grabbing';try{el.setPointerCapture(e.pointerId)}catch(err){}},true);
+  el.addEventListener('pointermove',e=>{if(drag){const ll=globeLL(e);if(ll)obsDragTo(ll);return}el.style.cursor=near(e)?'grab':''});
+  const up=()=>{if(!drag)return;drag=false;controls.enabled=MORPH===0;el.style.cursor='';obsDragEnd()};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+/* remove the observer: hide its marker and close everything that belongs to it */
+function removeObs(){if(typeof gOpen!=='undefined'&&gOpen)setGround(false);if(domeOn)setDome(false);if(wxOn)setWx(false);if(prayOn)setPray(false);if(qbOn)setQibla(false);
+  obs.on=false;obsDot.visible=false;obsLabel.on=false;setObsCard(false);drawObs2D();stObs();domeMapKey='';domeMaps2D();prMapKey='x';qiblaMaps()}
+$('#obsRemove').onclick=removeObs;$('#ctxRemove').onclick=()=>{closeCtx();removeObs()};
 $('#ctxGround').onclick=()=>{closeCtx();if(!ctxLL)return;$('#obsCity').value='';setObs(ctxLL[1],ctxLL[0],'Chosen point');setGround(true)};
 $('#ctxDome').onclick=()=>{closeCtx();if(!ctxLL)return;$('#obsCity').value='';setObs(ctxLL[1],ctxLL[0],'Chosen point');setDome(true)};
 $('#ctxPray').onclick=()=>{closeCtx();if(!ctxLL)return;$('#obsCity').value='';setObs(ctxLL[1],ctxLL[0],'Chosen point');setPray(true)};
