@@ -310,7 +310,7 @@ g.qa{cursor:pointer}g.qa:hover path,g.qa:focus path{stroke:#fff}g.qa.sel path{st
     <label class="qcl" for="qcSel">Capital</label><select id="qcSel"><option value="">Click an arrow on a map, or choose…</option></select>
     <div id="qcInfo"></div>
     <div class="stRow"><button id="qcClear">Clear line</button><button id="qcClose">Close</button></div>
-    <p class="src">Each arrow points from a capital toward the Kaaba along the shortest path (great circle), measured from true north. Click an arrow, or choose a capital, to draw its line on all three maps. Capitals: Natural Earth (public domain).</p></div>
+    <p class="src">Each arrow points from a capital toward the Kaaba along the shortest path (great circle), measured from true north. Click an arrow, or choose a capital, to draw its line on all three maps. On the flat earth, red dots show the straight line on that map, which is not the real shortest path. Capitals: Natural Earth (public domain).</p></div>
   <div id="ctxMenu" role="menu" hidden><div class="ctxh" id="ctxPos"></div><button role="menuitem" id="ctxGround">Ground view here</button><button role="menuitem" id="ctxDome">Dome here</button><button role="menuitem" id="ctxPray">Prayer times here</button><button role="menuitem" id="ctxQibla">Qibla from here</button><button role="menuitem" id="ctxWx">Weather here</button><button role="menuitem" id="ctxObs">Set as observer</button><button role="menuitem" id="ctxRemove">Remove observer</button></div>
   <div id="ground" hidden><canvas id="swecv" hidden aria-label="Stellarium sky view from the observer"></canvas><canvas id="gcv" aria-label="Sky view from the observer"></canvas><div id="ghud"></div>
     <div class="gctl" role="group" aria-label="Ground view controls">
@@ -1788,6 +1788,7 @@ function qcSel3D(){if(!qcG)return;while(qcG.children.length>1){const o=qcG.child
 /* flat maps: arrows whose direction is measured on each map (Mercator keeps compass angles; the flat map does not) */
 function qcDraw2D(){for(const [svg,geo,xy,key] of [[mS,mercGeo,mercXY,'merc'],[gS,gGeo,gXY,'gleason']]){if(!svg)continue;svg.selectAll('g.qcap').remove();if(!qcOn||!geo)continue;
   const g=svg.append('g').attr('class','qcap'),gl=key==='gleason',col=gl?'#8a4f00':'#ffb000';
+  if(qcSelI>=0&&qcGC&&gl){const a=xy([qcInfo[qcSelI].lo,qcInfo[qcSelI].la]),b=xy([KAABA.lon,KAABA.lat]);if(a&&b)g.append('line').attr('class','qcflat').attr('x1',a[0]).attr('y1',a[1]).attr('x2',b[0]).attr('y2',b[1]).attr('stroke','#e0201b').attr('stroke-width',4).attr('stroke-dasharray','0.1 7').attr('stroke-linecap','round').attr('vector-effect','non-scaling-stroke')}
   if(qcSelI>=0&&qcGC){g.append('path').attr('d',geo({type:'LineString',coordinates:qcGC})).attr('fill','none').attr('stroke',gl?'#5a3a00':'#fff').attr('stroke-width',2.4).attr('vector-effect','non-scaling-stroke');
     const m=xy([KAABA.lon,KAABA.lat]);if(m){g.append('circle').attr('class','dot').attr('cx',m[0]).attr('cy',m[1]).attr('r',4.5).attr('fill','#ffd36b').attr('stroke','#2a1d00').attr('stroke-width',1.5)}}
   qcInfo.forEach((x,i)=>{if(key==='merc'&&Math.abs(x.la)>84)return;const p0=xy([x.lo,x.la]);if(!p0||x.q.km<20)return;const p1=xy(qcDest(x.la,x.lo,60,x.q.brg));if(!p1)return;
@@ -1798,11 +1799,20 @@ function qcDraw2D(){for(const [svg,geo,xy,key] of [[mS,mercGeo,mercXY,'merc'],[g
     ga.append('title').text(`${x.n}${x.c?' ('+x.c+')':''} → Makkah ${x.q.brg.toFixed(1)}°`);
     ga.on('click',e=>{e.stopPropagation();qcSelect(i)}).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();qcSelect(i)}});
     if(sel)tag(g,p0[0]+10,p0[1]-10,`${x.n} → Makkah ${x.q.brg.toFixed(1)}°`,'start',11,gl?'#5a3a00':'#ffe9a8',gl?'#f4ecd2':'#2a1d00')});
+  g.select('line.qcflat').raise();g.selectAll('g.qa.sel,text').raise();
   counterScale(g,zoomState[key].k)}}
+/* the flat earth (north-polar azimuthal equidistant, as Gleason's map and the globe-to-flat transition): a point sits at its
+   distance from the North Pole, in its longitude's direction. A straight line on that map, as lon/lat points. */
+const qcAE=(la,lo)=>{const c=(90-la)*rad,l=lo*rad;return[c*Math.cos(l),c*Math.sin(l)]};
+function qcFlatPts(x,N=120){const P=qcAE(x.la,x.lo),K=qcAE(KAABA.lat,KAABA.lon),out=[];
+  for(let i=0;i<=N;i++){const f=i/N,X=P[0]+(K[0]-P[0])*f,Y=P[1]+(K[1]-P[1])*f;out.push([Math.atan2(Y,X)/rad,90-Math.hypot(X,Y)/rad])}return out}
+function qcFlatLine(x){const P=qcAE(x.la,x.lo),K=qcAE(KAABA.lat,KAABA.lon),d=[K[0]-P[0],K[1]-P[1]],c=Math.hypot(...P),l=x.lo*rad;
+  const n=c>1e-9?[-P[0]/c,-P[1]/c]:[1,0],e=[-Math.sin(l),Math.cos(l)],b=(Math.atan2(d[0]*e[0]+d[1]*e[1],d[0]*n[0]+d[1]*n[1])/rad+360)%360;
+  return{km:Math.hypot(...d)*6371.0088,brg:b}}
 function qcRender(){const I=$('#qcInfo');$('#qcSel').value=qcSelI>=0?String(qcSelI):'';
   if(qcSelI<0){I.innerHTML='';I.append(Object.assign(document.createElement('div'),{textContent:'Capitals'}),Object.assign(document.createElement('div'),{textContent:`${qcInfo.length} arrows shown`}));return}
   const x=qcInfo[qcSelI],rh=rhumb(x.la,x.lo),turn=b=>b<=180?`${b.toFixed(0)}° clockwise from north`:`${(360-b).toFixed(0)}° anticlockwise from north`,km=v=>`${Math.round(v).toLocaleString('en')} km (${Math.round(v/1.609344).toLocaleString('en')} mi)`;
-  const rows=[['Capital',x.n+(x.c?', '+x.c:'')],['Direction',null],['Face',turn(x.q.brg)],['Distance',km(x.q.km)],['Rhumb line',`${rh.brg.toFixed(1)}° ${dCompass(rh.brg)} (constant compass bearing)`]];
+  const rows=[['Capital',x.n+(x.c?', '+x.c:'')],['Direction',null],['Face',turn(x.q.brg)],['Distance',km(x.q.km)],['Rhumb line',`${rh.brg.toFixed(1)}° ${dCompass(rh.brg)} (constant compass bearing)`],['Flat earth line',(()=>{const f=qcFlatLine(x);return`${f.brg.toFixed(1)}° ${dCompass(f.brg)} · ${km(f.km)}, straight on the flat map (red dots). The real shortest path is ${km(x.q.km)}.`})()]];
   I.innerHTML='';for(const [k,v] of rows){const a=document.createElement('div'),b=document.createElement('div');a.textContent=k;if(v===null){b.innerHTML=`<span class="big">${x.q.brg.toFixed(1)}°</span> ${dCompass(x.q.brg)}`}else b.textContent=v;I.append(a,b)}}
 function qcSelect(i){qcSelI=i;qcSel3D();qcDraw2D();qcRender();if(i>=0&&MORPH===0&&!morphAnim&&!playing){const x=qcInfo[i];camGoal=V([x.lo,x.la]).normalize()}}
 function setQc(on){qcOn=on;$('#qcCard').style.display=on?'block':'none';$('#hdrQc').classList.toggle('on',on);$('#hdrQc').setAttribute('aria-pressed',on);
@@ -1905,8 +1915,8 @@ function hideForMorph(on){tubes.forEach(t=>{t.faint.visible=!on&&trackOn});FLIGH
 let flatLines=[],flatKey='',flatM=-1;
 function clearFlatLines(){flatLines.forEach(o=>{scene.remove(o.line);o.line.geometry.dispose();o.line.material.dispose()});flatLines=[];flatKey='';flatM=-1}
 function ensureFlatLines(){const key=`${MORPH_TO}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}|${prGC&&prG?.visible?prGC[0].join(','):''}|${qcOn&&qcSelI>=0?qcSelI:''}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
-  const add=(pts,color,w)=>{const base=new Float32Array(pts.length*3);pts.forEach((v,i)=>base.set([v.x,v.y,v.z],i*3));
-    const mat=new LineMaterial({color,linewidth:w,worldUnits:false});mat.resolution.set(gp.clientWidth,gp.clientHeight);
+  const add=(pts,color,w,dots)=>{const base=new Float32Array(pts.length*3);pts.forEach((v,i)=>base.set([v.x,v.y,v.z],i*3));
+    const mat=new LineMaterial({color,linewidth:w,worldUnits:false});if(dots){mat.dashed=true;mat.dashSize=.012;mat.gapSize=.045}mat.resolution.set(gp.clientWidth,gp.clientHeight);
     const line=new Line2(new LineGeometry(),mat);line.frustumCulled=false;scene.add(line);flatLines.push({line,base})};
   const split=ll=>{if(MORPH_TO!=='merc')return[ll];const out=[[]];ll.forEach((p,i)=>{if(i&&Math.abs(p[0]-ll[i-1][0])>180)out.push([]);out.at(-1).push(p)});return out.filter(s=>s.length>1)};
   const addLL=(ll,c)=>split(ll).forEach(s=>add(s.map(p=>V(p,1.006)),c,3));
@@ -1919,17 +1929,19 @@ function ensureFlatLines(){const key=`${MORPH_TO}|${trackOn}|${issOn&&issTrack.l
   /* the Qibla great circle (observer -> Kaaba) */
   if(prGC&&prG?.visible)addLL(prGC,'#ffd36b');
   /* Qibla for capitals: the chosen capital's line */
-  if(qcOn&&qcSelI>=0&&qcGC)addLL(qcGC,'#ffb000')}
+  if(qcOn&&qcSelI>=0&&qcGC)addLL(qcGC,'#ffb000');
+  /* ...and on the way to the flat earth, the straight line on that map, in red dots */
+  if(qcOn&&qcSelI>=0&&MORPH_TO!=='merc')add(qcFlatPts(qcInfo[qcSelI]).map(p=>V(p,1.009)),'#ff2b2b',3.4,true)}
 const _a=new THREE.Vector3(),_b=new THREE.Vector3();
 function updateFlatLines(){ensureFlatLines();if(flatM===MORPH)return;flatM=MORPH;
   for(const o of flatLines){const b=o.base,out=new Float32Array(b.length);for(let i=0;i<b.length;i+=3){_a.set(b[i],b[i+1],b[i+2]);morphV(_a,_b);out[i]=_b.x;out[i+1]=_b.y;out[i+2]=_b.z}o.line.geometry.setPositions(out);o.line.computeLineDistances()}}
 /* draw with morphed copies of lines and markers, then put the true positions back */
 function renderMorphed(){earthU.morph.value=MORPH;atmo.visible=MORPH<.02;const sg=sunGroup.visible;sunGroup.visible=false;
   updateFlatLines();flatLines.forEach(o=>{o.line.visible=MORPH>0;o.line.material.resolution.set(gp.clientWidth,gp.clientHeight)});
-  const pts=[plane,sunDot,issDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
+  const pts=[plane,sunDot,issDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
   const qbLines=prG&&prG.visible?prG.children.filter(o=>o.isLine&&o.visible):[];qbLines.forEach(o=>o.visible=false);pts.forEach(o=>morphV(o.position.clone(),o.position));
-  const wraps=MORPH_TO==='merc'?[...(qcG?qcG.children:[]),issOrbit,issGroundLine,termLine,analemma,...twLines,...(stLinesObj?[stLinesObj,stZodConst,stZodObj]:[]),...(domeG?domeG.children:[]),...(plPathG?plPathG.children:[])]:[],wrapVis=wraps.map(o=>o.visible);wraps.forEach(o=>o.visible=false);
-  const lns=[gridLines,issOrbit,issGroundLine,issStem,...circles.children,...stMorphObjs(),...(domeG&&domeG.visible?domeG.children:[]),...(qcG&&qcG.visible?qcG.children:[]),...(plPathG&&plPathG.visible&&stMode==='over'?plPathG.children:[]),...(eclNowG&&eclActive?eclNowG.children:[])].filter(o=>o.geometry.attributes.position&&!wraps.includes(o)),orig=lns.map(o=>o.geometry.attributes.position.array.slice());
+  const wraps=MORPH_TO==='merc'?[...(qcG?qcG.children.filter(o=>o.isLine):[]),issOrbit,issGroundLine,termLine,analemma,...twLines,...(stLinesObj?[stLinesObj,stZodConst,stZodObj]:[]),...(domeG?domeG.children:[]),...(plPathG?plPathG.children:[])]:[],wrapVis=wraps.map(o=>o.visible);wraps.forEach(o=>o.visible=false);
+  const lns=[gridLines,issOrbit,issGroundLine,issStem,...circles.children,...stMorphObjs(),...(domeG&&domeG.visible?domeG.children:[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isLine):[]),...(plPathG&&plPathG.visible&&stMode==='over'?plPathG.children:[]),...(eclNowG&&eclActive?eclNowG.children:[])].filter(o=>o.geometry.attributes.position&&!wraps.includes(o)),orig=lns.map(o=>o.geometry.attributes.position.array.slice());
   lns.forEach(o=>{const a=o.geometry.attributes.position,arr=a.array;for(let i=0;i<arr.length;i+=3){_a.set(arr[i],arr[i+1],arr[i+2]);morphV(_a,_b);arr[i]=_b.x;arr[i+1]=_b.y;arr[i+2]=_b.z}a.needsUpdate=true});
   renderer.render(scene,camera);
   pts.forEach((o,i)=>o.position.copy(saved[i]));lns.forEach((o,i)=>{const a=o.geometry.attributes.position;a.array.set(orig[i]);a.needsUpdate=true});sunGroup.visible=sg;wraps.forEach((o,i)=>o.visible=wrapVis[i]);qbLines.forEach(o=>o.visible=true);earthU.morph.value=MORPH}
