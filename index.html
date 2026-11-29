@@ -1069,7 +1069,7 @@ function lpTip(p){const r=lpRoutes[p.cs],src=lpData?.source||'';
 function lpStat(){const st=$('#lpStat'),t=$('#lpTxt');st.hidden=!lpOn;if(!lpOn)return;st.classList.toggle('err',!!lpErr);
   if(lpErr){t.textContent=lpErr;return}if(!lpData){t.textContent='Loading live planes…';return}
   const age=Math.max(0,Math.round((Date.now()-(lpData.dataTime||lpData.fetchedAt))/1000)),ago=age<90?age+' s ago':Math.round(age/60)+' min ago';
-  t.textContent=`${lpN.toLocaleString()} planes · ${lpData.source}${lpData.area?' (250 nm around the view)':''} · ${ago}`+(lpRoute&&lpRoute.msg?` · ${lpRoute.msg}`:'')}
+  t.textContent=`${lpN.toLocaleString()} planes · ${lpData.source}${lpData.area?` (${lpData.area.label||'250 nm around the view'})`:''} · ${ago}`+(lpRoute&&lpRoute.msg?` · ${lpRoute.msg}`:'')}
 setInterval(()=>{if(lpOn)lpStat()},5000);
 function lpCentre(){const c=camera.position.clone().normalize();return[Math.atan2(-c.z,c.x)/rad,Math.asin(c.y)/rad]}
 async function lpFetch(){if(lpBusy||!lpOn)return;lpBusy=true;const [lon,lat]=lpCentre();
@@ -1079,6 +1079,10 @@ async function lpFetch(){if(lpBusy||!lpOn)return;lpBusy=true;const [lon,lat]=lpC
     if(!lpData){lpN=0;lpGeo.setDrawRange(0,0);lpDraw2D()}}
   finally{lpBusy=false;lpStat()}}
 setInterval(()=>{if(lpOn&&!document.hidden)lpFetch()},60e3);
+/* website: when the view moves well away from the area last fetched, fetch the new area (after the globe settles for 1.5 s) */
+let lpMovedAt=0,lpMovedC=null;setInterval(()=>{if(!LP_SITE||!lpOn||document.hidden||!lpData?.area)return;const [lon,lat]=lpCentre(),a=lpData.area,R=Math.PI/180;
+  const km=12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((lat-a.lat)*R/2)**2+Math.cos(lat*R)*Math.cos(a.lat*R)*Math.sin((lon-a.lon)*R/2)**2)));
+  if(km<600){lpMovedAt=0;return}const c=`${lat.toFixed(1)},${lon.toFixed(1)}`;if(c!==lpMovedC){lpMovedC=c;lpMovedAt=Date.now();return}if(lpMovedAt&&Date.now()-lpMovedAt>1500){lpMovedAt=0;lpFetch()}},500);
 document.addEventListener('visibilitychange',()=>{if(lpOn&&!document.hidden&&Date.now()-lpLast>60e3)lpFetch()});
 /* globe: one Points object whose buffers are rewritten in place */
 function lpApply(){const P=lpData.planes;lpN=Math.min(P.length,LP_MAX);lpV=new Array(lpN);
