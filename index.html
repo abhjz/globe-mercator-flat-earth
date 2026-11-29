@@ -16,6 +16,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#070b14;color:#e8eefc;font:14px/1.4 -apple-system,Segoe UI,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
 header,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#0d1424}
+footer{padding-block:6px}
 h1{font-size:15px;margin-right:auto}
 button{background:#18233b;color:#e8eefc;border:1px solid #2b3a5e;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
 button.on{background:#2f6bff;border-color:#2f6bff}
@@ -180,6 +181,7 @@ main.sunon,main.rulon{padding-right:140px}
 main.all #issCard{bottom:14px}
 #issMore{display:none;background:none;border:0;color:#7fb0ff;padding:4px 0 0;font-size:12px;text-decoration:underline}
 @media(max-width:600px){#issCard{left:auto;right:10px;top:10px;bottom:auto;width:min(250px,calc(100% - 20px));padding:8px 10px;max-height:calc(100% - 20px);overflow:auto}#issCard p,#issCard .isstime{display:none}#issCard.open p{display:block}#issCard.open .isstime{display:grid}#issMore{display:inline-block}}
+#contactLink{margin-left:auto;color:#7fd0ff;font-size:12.5px;text-decoration:none;border:1px solid #2b5a7e;border-radius:8px;padding:5px 10px;white-space:nowrap}#contactLink:hover{background:#12304a}
 #err{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:#ff9a9a;z-index:20;text-align:center}
 #wxCard{position:absolute;left:14px;bottom:14px;width:330px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#06101cf4;border:1px solid #6fc3ff;border-radius:10px;padding:10px 12px;display:none;z-index:46;font-size:12px}
 #prayCard{position:absolute;right:14px;bottom:14px;width:340px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#071a12f4;border:1px solid #ffd36b;border-radius:10px;padding:10px 12px;display:none;z-index:47;font-size:12px;font-variant-numeric:tabular-nums}
@@ -342,7 +344,8 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
 <footer>
   <button id="play">▶ Play</button>
   <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Flight progress">
-  <div id="read"></div><a href="https://github.com/abhjz/globe-mercator-flat-earth" target="_blank" rel="noopener" style="color:#7d8fb3;font-size:11px;margin-left:auto;white-space:nowrap">Source code (AGPL)</a>
+  <div id="read"></div>
+  <a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram">✉ Contact us on Telegram</a><a href="https://github.com/abhjz/globe-mercator-flat-earth" target="_blank" rel="noopener" style="color:#7d8fb3;font-size:11px;white-space:nowrap">Source code (AGPL)</a>
 </footer>
 
 <!--SWE--><script data-local-swe src="./swe/stellarium-web-engine.js"></script>
@@ -572,7 +575,7 @@ let following=false,trackOn=false;
 /* everything that belongs to One More Orbit appears only while its button is on */
 function applyOmo(){const on=trackOn,b=$('#trackBtn');flLabel();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
   document.querySelector('#p-globe .tools').classList.toggle('omo-off',!on);$('#main').classList.toggle('hide-omo',!on);$('#legend').hidden=!on;
-  document.querySelector('footer').hidden=!on;$('#zoomBtn').hidden=!on;$('#recBtn').hidden=!on;
+  for(const id of ['#play','#scrub','#read'])$(id).hidden=!on;$('#zoomBtn').hidden=!on;$('#recBtn').hidden=!on;
   if(!on){showInset(false);showRec(false);if(playing)setPlay(false)}
   following=on;$('#follow').classList.toggle('on',on);
   for(const s of ['[data-sunmode="flight"]','[data-issmode="flight"]','#issPass'])document.querySelector(s).hidden=!on;
