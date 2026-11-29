@@ -1804,15 +1804,23 @@ function qcRender(){const I=$('#qcInfo');$('#qcSel').value=qcSelI>=0?String(qcSe
   const x=qcInfo[qcSelI],rh=rhumb(x.la,x.lo),turn=b=>b<=180?`${b.toFixed(0)}° clockwise from north`:`${(360-b).toFixed(0)}° anticlockwise from north`,km=v=>`${Math.round(v).toLocaleString('en')} km (${Math.round(v/1.609344).toLocaleString('en')} mi)`;
   const rows=[['Capital',x.n+(x.c?', '+x.c:'')],['Direction',null],['Face',turn(x.q.brg)],['Distance',km(x.q.km)],['Rhumb line',`${rh.brg.toFixed(1)}° ${dCompass(rh.brg)} (constant compass bearing)`]];
   I.innerHTML='';for(const [k,v] of rows){const a=document.createElement('div'),b=document.createElement('div');a.textContent=k;if(v===null){b.innerHTML=`<span class="big">${x.q.brg.toFixed(1)}°</span> ${dCompass(x.q.brg)}`}else b.textContent=v;I.append(a,b)}}
-function qcSelect(i){qcSelI=i;qcSel3D();qcDraw2D();qcRender();if(i>=0){const x=qcInfo[i];if(MORPH===0&&!playing)camGoal=V([x.lo,x.la]).normalize()}}
+function qcSelect(i){qcSelI=i;qcSel3D();qcDraw2D();qcRender();if(i>=0&&MORPH===0&&!morphAnim&&!playing){const x=qcInfo[i];camGoal=V([x.lo,x.la]).normalize()}}
 function setQc(on){qcOn=on;$('#qcCard').style.display=on?'block':'none';$('#hdrQc').classList.toggle('on',on);$('#hdrQc').setAttribute('aria-pressed',on);
   if(on)qcBuild3D();if(qcG)qcG.visible=on;qcRender();qcDraw2D()}
 $('#hdrQc').onclick=()=>setQc(!qcOn);$('#qcClose').onclick=()=>setQc(false);$('#qcClear').onclick=()=>qcSelect(-1);
 $('#qcSel').onchange=e=>qcSelect(e.target.value===''?-1:+e.target.value);
-/* click an arrow on the globe: the nearest capital within 14 px on the visible side */
-renderer.domElement.addEventListener('click',e=>{if(!qcOn||MORPH>0||picking)return;const r=renderer.domElement.getBoundingClientRect(),eye=camera.position;let best=-1,bd=14;
-  qcInfo.forEach((x,i)=>{const v=V([x.lo,x.la],1.005);if(v.dot(eye.clone().sub(v))<=0)return;const t=v.clone().project(camera),d=Math.hypot((t.x+1)/2*r.width-(e.clientX-r.left),(1-t.y)/2*r.height-(e.clientY-r.top));if(d<bd){bd=d;best=i}});
-  if(best>=0)qcSelect(best)});
+/* click an arrow in the globe panel (round globe, or after a transition to the flat earth / Mercator): the arrow nearest the pointer,
+   measured along the whole arrow (base, middle, tip) as it is drawn right now, within 16 px */
+const qcHit=(e)=>{const el=renderer.domElement,r=el.getBoundingClientRect(),eye=camera.position,mv=new THREE.Vector3(),tmp=new THREE.Vector3(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  const scr=(ll)=>{const v=morphV(V(ll,1.005),mv);if(MORPH<.35&&v.dot(tmp.copy(eye).sub(v))<=0)return null;tmp.copy(v).project(camera);if(tmp.z>1)return null;return[(tmp.x+1)/2*r.width,(1-tmp.y)/2*r.height]};
+  let best=-1,bd=16;
+  qcInfo.forEach((x,i)=>{if(MORPH>0&&MORPH_TO==='merc'&&Math.abs(x.la)>84)return;const pts=[[x.lo,x.la],qcDest(x.la,x.lo,225,x.q.brg),qcDest(x.la,x.lo,450,x.q.brg)];
+    for(const ll of pts){const s=scr(ll);if(!s)continue;const d=Math.hypot(s[0]-mx,s[1]-my);if(d<bd){bd=d;best=i}}});
+  return best};
+{const el=renderer.domElement;let down=null;
+  el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]},true);
+  el.addEventListener('click',e=>{if(!qcOn||picking||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const i=qcHit(e);if(i>=0)qcSelect(i)});
+  el.addEventListener('pointermove',e=>{if(!qcOn||e.buttons)return;if(qcHit(e)>=0)el.style.cursor='pointer';else if(el.style.cursor==='pointer')el.style.cursor=''})}
 $('#obsPray').onclick=()=>setPray(!prayOn);$('#hdrPray').onclick=()=>setPray(!prayOn);$('#hdrWx').onclick=()=>setWx(!wxOn);$('#prClose').onclick=()=>setPray(false);
 
 
