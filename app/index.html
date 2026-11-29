@@ -137,7 +137,7 @@ main.sunon,main.rulon{padding-right:140px}
 @media(max-width:600px){#ruler{display:none!important}}
 #dock{display:flex;flex-wrap:wrap;gap:6px;padding:5px 10px 6px;background:#0b1120;border-bottom:1px solid #1c2844}
 #dock>.card>b{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0!important}
-#dock>.card{display:flex!important;align-items:center;gap:8px;padding:4px 6px 4px 10px!important}#dock>.card>.cardMin{position:static;order:2;flex:none}#dock:empty{display:none}
+#dock>.card:not([hidden]):not([style*="display: none"]){display:flex!important}#dock>.card{align-items:center;gap:8px;padding:4px 6px 4px 10px!important}#dock>.card>.cardMin{position:static;order:2;flex:none}#dock:empty{display:none}
 #dock>.card{position:relative!important;inset:auto!important;transform:none!important;max-height:none!important;pointer-events:auto;margin:0!important}
 .cardMin{position:absolute;top:6px;right:6px;width:26px;height:24px;padding:0;font-size:16px;line-height:1;border-radius:6px}
 .card>b{display:block;padding-right:30px}
@@ -2427,8 +2427,9 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details
   let dockFull=false;const dockSize=()=>{const f=[...dock.children].some(c=>!c.hidden&&getComputedStyle(c).display!=='none');dock.hidden=!f;if(f!==dockFull){dockFull=f;setTimeout(resize,30)}};
   const cards=[...document.querySelectorAll('.card')].filter(c=>c.querySelector(':scope>.cardMin'));
   const shown=c=>!c.hidden&&getComputedStyle(c).display!=='none',stamp=new Map(),was=new Map();
-  const place=c=>{if(c.classList.contains('min')){if(c.parentNode!==dock)dock.append(c)}else if(c.parentNode===dock)main.append(c);dockSize()};
-  for(const c of cards){place(c);new MutationObserver(()=>place(c)).observe(c,{attributes:true,attributeFilter:['class']})}
+  const place=c=>{if(c.classList.contains('min')&&!shown(c)){c.querySelector(':scope>.cardMin').click();return}/* a shrunk card whose option is switched off closes too (and opens full next time) */
+  if(c.classList.contains('min')){if(c.parentNode!==dock)dock.append(c)}else if(c.parentNode===dock)main.append(c);dockSize()};
+  for(const c of cards){place(c);new MutationObserver(()=>place(c)).observe(c,{attributes:true,attributeFilter:['class','style','hidden']})}
   setInterval(()=>{dockSize();const open=[];
     for(const c of cards){const o=shown(c)&&!c.classList.contains('min');if(o&&!was.get(c))stamp.set(c,performance.now());was.set(c,o);if(o)open.push(c)}
     open.sort((a,b)=>stamp.get(b)-stamp.get(a));
