@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Globe vs Mercator vs Flat earth: one flight on three maps</title>
-<meta name="description" content="Follow a real flight over both poles on the globe, the Mercator map and Gleason's 1892 flat map at once, with the Sun, the ISS, the planets and the sky above you.">
+<title>Globe vs Mercator vs Flat earth: compare map projections</title>
+<meta name="description" content="A tool to compare the globe, Mercator and Gleason's flat earth map side by side, with flights, day and night, stars, eclipses and the Qibla on all three.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Globe vs Mercator vs Flat earth: one flight on three maps">
-<meta property="og:description" content="One real flight over both poles, drawn on the globe, Mercator and Gleason's flat map side by side.">
+<meta property="og:title" content="Globe vs Mercator vs Flat earth: compare map projections">
+<meta property="og:description" content="The same Earth on three maps at once: see what each projection bends.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -117,12 +117,12 @@
   <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Globe, Mercator and flat earth flight maps</h1>
-        <p class="hero__lead">Follow one real flight over both poles on three maps at once. The globe keeps its true shape; Mercator and Gleason's 1892 flat map stretch it in different places.</p>
+        <h1 id="hero-h">Map projection tool: globe, Mercator, flat earth</h1>
+        <p class="hero__lead">Put the same Earth on three maps at once and see what each one bends. Flights, sunlight, stars, eclipses and the Qibla move on all three together.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/app/">Open the map<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#maps">See the maps</a></div>
-        <p class="hero__proof">One More Orbit flew 40,193 km over both poles in 46 h 40 m 22 s.</p>
+        <p class="hero__proof">Test it on One More Orbit: 40,193 km over both poles in 46 h 40 m 22 s.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="The app showing the One More Orbit flight on the globe, the Mercator map and Gleason's flat map side by side">
+      <div class="hero__art span-6 start-7" role="img" aria-label="The app comparing the globe, the Mercator map and Gleason's flat map side by side, with the One More Orbit flight on each">
         <div class="ly-piece ly-piece--main a-win" aria-hidden="true">
           <div class="a-win__bar"><span class="a-win__dots"><i></i><i></i><i></i></span><b>Globe vs Mercator vs Flat earth</b><span>One More Orbit, 2019</span></div>
           <div class="a-win__tabs"><span class="is-on">All three</span><span>Globe</span><span>Mercator</span><span>Flat earth</span></div>
@@ -142,30 +142,30 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="maps-h">One flight on three maps. <span class="muted">Turn one and the others follow.</span></h2>
+          <h2 id="maps-h">Three projections, side by side. <span class="muted">Change one and all three follow.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row span-6" id="globe">
-            <h3>Turns the globe</h3>
-            <p>Drag the Earth to any side. The ISS flies its live orbit, read from CelesTrak.</p>
+            <h3>Shows the true shape</h3>
+            <p>The globe is the reference. Spin it to any side and follow the ISS on its live orbit.</p>
             <div class="panel panel--flush"><img class="frame__img" src="/lp/img/globe-iss.jpg" alt="The globe with the North Pole leg of the flight and the day and night line" loading="lazy" width="900" height="753"></div>
           </article>
           <article class="card card--row span-6" id="mercator">
             <h3>Stretches the poles</h3>
-            <p>Mercator cuts at 84 degrees, so the route leaves the top of the map and comes back.</p>
+            <p>Mercator keeps angles but swells the poles, so a polar route leaves the top and comes back.</p>
             <div class="panel panel--flush"><img class="frame__img" src="/lp/img/mercator.jpg" alt="The Mercator map with the route running off the top and bottom edges" loading="lazy" width="900" height="774"></div>
           </article>
         </div>
       </div>
       <div class="grid">
         <article class="card card--row span-6" id="flat">
-          <h3>Draws Gleason's flat map</h3>
-          <p>The 1892 layout puts the North Pole in the middle. Its whole outer rim is the South Pole.</p>
+          <h3>Opens Gleason's flat map</h3>
+          <p>The 1892 layout centres the North Pole and spreads the South Pole around the whole rim.</p>
           <div class="panel panel--flush"><img class="frame__img" src="/lp/img/flat-sun.jpg" alt="Gleason's flat map with the sunlit half and twilight bands" loading="lazy" width="900" height="823"></div>
         </article>
         <article class="card card--row span-6" id="planets">
-          <h3>Plots the planets</h3>
-          <p>Mercury to Saturn, the Sun and the Moon, each over the place on Earth where it stands overhead.</p>
+          <h3>Tracks stars and planets</h3>
+          <p>Stars, planets, the Sun and the Moon each sit over the spot on Earth where they stand overhead.</p>
           <div class="panel panel--flush"><img class="frame__img" src="/lp/img/planets.jpg" alt="The globe with the Sun and the Moon and their overhead points" loading="lazy" width="900" height="774"></div>
         </article>
       </div>
@@ -176,8 +176,8 @@
     <div class="wrap">
       <div class="grid fill">
         <div class="span-5 stack-5">
-          <h2 id="sky-h">The sky tools: Sun, Moon and stars at your place</h2>
-          <p class="t-lead">Set the time and watch sunlight and twilight cross all three maps. Pick your place for its sky dome, a ground view of the stars, the weather, prayer times and the Hijri date.</p>
+          <h2 id="sky-h">Sky tools: eclipses, day, night and the Qibla</h2>
+          <p class="t-lead">Run time forward and watch daylight, twilight and eclipse shadows sweep across all three maps. Pick your place for its sky dome, a ground view of the stars, weather, prayer times, the Qibla line and the Hijri date.</p>
           <p><a class="link" href="/app/">Open the map</a></p>
         </div>
         <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="/lp/img/day-night.jpg" alt="Sunlight and twilight bands on the globe, Mercator and the flat map at the same moment" loading="lazy" width="1600" height="740"></div>
@@ -198,11 +198,10 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>How do I get the map's access code?</h3><p>The map needs an access code. Ask for it on Telegram at @abhjz.</p></div>
+          <div class="faq__item"><h3>Why do the three maps disagree?</h3><p>Every flat map bends the round Earth somewhere. Mercator stretches the poles, Gleason's map stretches the south, and the globe keeps the true shape.</p></div>
           <div class="faq__item"><h3>Is Gleason's flat earth map real?</h3><p>It is a projection: Gleason's 1892 layout of the globe, redrawn from today's coastlines. Distances grow wrong toward the rim.</p></div>
-          <div class="faq__item"><h3>Where does the map data come from?</h3><p>NASA Earth images, CelesTrak for the ISS, Open-Meteo for weather and Stellarium for the stars.</p></div>
-          <div class="faq__item"><h3>Why does the route change shape on each map?</h3><p>Each map flattens the round Earth its own way. The globe shows the true path; the others bend it.</p></div>
-          <div class="faq__item"><h3>Is the map free?</h3><p>Yes, for personal use. Some of its data sources are free for non-commercial use only.</p></div>
-          <div class="faq__item"><h3>Does the map work on a phone?</h3><p>Yes. Install it from the browser menu and it opens like an app.</p></div>
+          <div class="faq__item"><h3>Can I see eclipses on the maps?</h3><p>Yes. Pick an eclipse and its shadow crosses the globe, Mercator and the flat map at the same moment.</p></div>
+          <div class="faq__item"><h3>How do the Qibla tools work?</h3><p>Pick a place and a line points to the Kaaba on every map, or show arrows from every capital. They open with their own code.</p></div>
         </div>
       </div>
     </div>
@@ -222,7 +221,7 @@
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Globe vs Mercator vs Flat earth</a>
-          <p class="footer__lede">One flight on three maps.</p>
+          <p class="footer__lede">A tool to compare map projections.</p>
         </div>
         <div class="span-2 footer__col"><h3>Maps</h3><ul><li><a href="#globe">Globe</a></li><li><a href="#mercator">Mercator</a></li><li><a href="#flat">Flat earth</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Sky</h3><ul><li><a href="#sky">Day and night</a></li><li><a href="#planets">Planets</a></li></ul></div>
