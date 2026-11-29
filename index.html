@@ -1589,7 +1589,7 @@ $('#obsWx').onclick=()=>setWx(!wxOn);$('#wxClose').onclick=()=>setWx(false);
 /* ---------- Prayer times, Qibla and Hijri date (ported from Sky Globe) ---------- */
 /* Follows the map's observer (obs) and clock (sunTime()). Times are computed for the observer's local mean solar day
    (midnight to midnight at UTC + lon/15 h), so the five prayers come out in order for any longitude, and shown in UTC. */
-var prayOn=false,prMethod='uae',prAsr=1,prMaps=true,prHigh='none',prKey='',prMapKey='',prG=null,prC={k:null},hjView=null,hjKey='';
+var prGC=null,prayOn=false,prMethod='uae',prAsr=1,prMaps=true,prHigh='none',prKey='',prMapKey='',prG=null,prC={k:null},hjView=null,hjKey='';
 try{const v=JSON.parse(localStorage.getItem('gvmg.prayer')||'{}');if(v.method)prMethod=v.method;if(v.asr===2)prAsr=2;if(v.qiblaMaps===false)prMaps=false;if(v.highLat)prHigh=v.highLat}catch(e){}
 const prSave=()=>{try{localStorage.setItem('gvmg.prayer',JSON.stringify({method:prMethod,asr:prAsr,qiblaMaps:prMaps,highLat:prHigh}))}catch(e){}};
 // Fajr / Isha when the sun's centre reaches −angle (or Isha = Maghrib + minutes); Sunrise / Maghrib at the standard rise/set;
@@ -1624,12 +1624,12 @@ function rhumb(lat,lon){const p1=lat*rad,p2=KAABA.lat*rad;let dl=(KAABA.lon-lon)
   const dpsi=Math.log(Math.tan(Math.PI/4+p2/2)/Math.tan(Math.PI/4+p1/2));return{brg:(Math.atan2(dl,dpsi)/rad+360)%360,dl,dpsi}}
 const prPole=()=>obs.lat>=89.99?'every direction is south':obs.lat<=-89.99?'every direction is north':null;
 /* the Qibla on the three maps: great circle (globe, Mercator, Gleason) plus the rhumb line on Mercator */
-function qiblaMaps(){const show=qbOn||(prayOn&&prMaps),key=show?`${obs.lat},${obs.lon}`:'';if(key===prMapKey&&(!show||prG))return;prMapKey=key;
+function qiblaMaps(){const show=qbOn||(prayOn&&prMaps),key=show?`${obs.lat},${obs.lon}`:'';if(key===prMapKey&&(!show||prG))return;prMapKey=key;prGC=null;
   if(prG){for(const o of [...prG.children]){prG.remove(o);o.geometry.dispose();o.material.dispose()}prG.visible=false}
   for(const svg of [mS,gS])svg&&svg.selectAll('g.qibla').remove();if(!show)return;
   const o=[obs.lon,obs.lat],K=[KAABA.lon,KAABA.lat],q=qibla(obs.lat,obs.lon),N=Math.max(2,Math.ceil(q.c/rad)),ip=d3.geoInterpolate(o,K),gc=d3.range(N+1).map(i=>ip(i/N));
   if(!prG){prG=new THREE.Group();scene.add(prG)}prG.visible=true;
-  if(q.km>=.5)prG.add(eclLine3(gc,0xffd36b,.95,1.006));
+  if(q.km>=.5){prG.add(eclLine3(gc,0xffd36b,.95,1.006));prGC=gc}
   const kb=new THREE.Mesh(new THREE.BoxGeometry(.016,.016,.016),new THREE.MeshBasicMaterial({color:0xffd36b}));kb.position.copy(V(K,1.008));prG.add(kb);
   const pole=prPole(),rh=pole?null:rhumb(obs.lat,obs.lon),psi0=Math.log(Math.tan(Math.PI/4+obs.lat*rad/2));
   const rPts=rh&&q.km>=.5?d3.range(161).map(i=>{const f=i/160,la=(2*Math.atan(Math.exp(psi0+f*rh.dpsi))-Math.PI/2)/rad,lo=obs.lon+f*rh.dl/rad;return[((lo+540)%360)-180,la]}):null;
@@ -1798,7 +1798,7 @@ function hideForMorph(on){tubes.forEach(t=>{t.faint.visible=!on&&trackOn});FLIGH
 /* fat 2D-style lines for every visible path while unrolled */
 let flatLines=[],flatKey='',flatM=-1;
 function clearFlatLines(){flatLines.forEach(o=>{scene.remove(o.line);o.line.geometry.dispose();o.line.material.dispose()});flatLines=[];flatKey='';flatM=-1}
-function ensureFlatLines(){const key=`${MORPH_TO}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
+function ensureFlatLines(){const key=`${MORPH_TO}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}|${prGC&&prG?.visible?prGC[0].join(','):''}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
   const add=(pts,color,w)=>{const base=new Float32Array(pts.length*3);pts.forEach((v,i)=>base.set([v.x,v.y,v.z],i*3));
     const mat=new LineMaterial({color,linewidth:w,worldUnits:false});mat.resolution.set(gp.clientWidth,gp.clientHeight);
     const line=new Line2(new LineGeometry(),mat);line.frustumCulled=false;scene.add(line);flatLines.push({line,base})};
@@ -1809,19 +1809,22 @@ function ensureFlatLines(){const key=`${MORPH_TO}|${trackOn}|${issOn&&issTrack.l
   /* the route of a clicked live plane stays through the transition: flown part bright, the rest dimmer */
   if(lpOn&&lpRoute?.legs?.length)lpRoute.legs.forEach(([pts,op])=>addLL(pts,op<1?'#3f9c80':'#7ff5c8'));
   /* the ISS ground track: its 3D line is hidden in the Mercator unroll (it would streak across the date line), so draw it here, cut at ±180° */
-  if(issOn&&issTrack.length&&MORPH_TO==='merc')addLL(issTrack.map(q=>q.p),'#22c7e6')}
+  if(issOn&&issTrack.length&&MORPH_TO==='merc')addLL(issTrack.map(q=>q.p),'#22c7e6');
+  /* the Qibla great circle (observer -> Kaaba) */
+  if(prGC&&prG?.visible)addLL(prGC,'#ffd36b')}
 const _a=new THREE.Vector3(),_b=new THREE.Vector3();
 function updateFlatLines(){ensureFlatLines();if(flatM===MORPH)return;flatM=MORPH;
   for(const o of flatLines){const b=o.base,out=new Float32Array(b.length);for(let i=0;i<b.length;i+=3){_a.set(b[i],b[i+1],b[i+2]);morphV(_a,_b);out[i]=_b.x;out[i+1]=_b.y;out[i+2]=_b.z}o.line.geometry.setPositions(out);o.line.computeLineDistances()}}
 /* draw with morphed copies of lines and markers, then put the true positions back */
 function renderMorphed(){earthU.morph.value=MORPH;atmo.visible=MORPH<.02;const sg=sunGroup.visible;sunGroup.visible=false;
   updateFlatLines();flatLines.forEach(o=>{o.line.visible=MORPH>0;o.line.material.resolution.set(gp.clientWidth,gp.clientHeight)});
-  const pts=[plane,sunDot,issDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now)],saved=pts.map(o=>o.position.clone());pts.forEach(o=>morphV(o.position.clone(),o.position));
+  const pts=[plane,sunDot,issDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
+  const qbLines=prG&&prG.visible?prG.children.filter(o=>o.isLine&&o.visible):[];qbLines.forEach(o=>o.visible=false);pts.forEach(o=>morphV(o.position.clone(),o.position));
   const wraps=MORPH_TO==='merc'?[issOrbit,issGroundLine,termLine,analemma,...twLines,...(stLinesObj?[stLinesObj,stZodConst,stZodObj]:[]),...(domeG?domeG.children:[]),...(plPathG?plPathG.children:[])]:[],wrapVis=wraps.map(o=>o.visible);wraps.forEach(o=>o.visible=false);
   const lns=[gridLines,issOrbit,issGroundLine,issStem,...circles.children,...stMorphObjs(),...(domeG&&domeG.visible?domeG.children:[]),...(plPathG&&plPathG.visible&&stMode==='over'?plPathG.children:[]),...(eclNowG&&eclActive?eclNowG.children:[])].filter(o=>o.geometry.attributes.position&&!wraps.includes(o)),orig=lns.map(o=>o.geometry.attributes.position.array.slice());
   lns.forEach(o=>{const a=o.geometry.attributes.position,arr=a.array;for(let i=0;i<arr.length;i+=3){_a.set(arr[i],arr[i+1],arr[i+2]);morphV(_a,_b);arr[i]=_b.x;arr[i+1]=_b.y;arr[i+2]=_b.z}a.needsUpdate=true});
   renderer.render(scene,camera);
-  pts.forEach((o,i)=>o.position.copy(saved[i]));lns.forEach((o,i)=>{const a=o.geometry.attributes.position;a.array.set(orig[i]);a.needsUpdate=true});sunGroup.visible=sg;wraps.forEach((o,i)=>o.visible=wrapVis[i]);earthU.morph.value=MORPH}
+  pts.forEach((o,i)=>o.position.copy(saved[i]));lns.forEach((o,i)=>{const a=o.geometry.attributes.position;a.array.set(orig[i]);a.needsUpdate=true});sunGroup.visible=sg;wraps.forEach((o,i)=>o.visible=wrapVis[i]);qbLines.forEach(o=>o.visible=true);earthU.morph.value=MORPH}
 $('#morphBtn').onclick=e=>transitionTo(e.currentTarget.dataset.to);
 $('#morphMercBtn').onclick=e=>transitionTo(e.currentTarget.dataset.to);
 /* pan and zoom on the flat map */
