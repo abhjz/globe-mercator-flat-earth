@@ -76,6 +76,7 @@
   /* the four screens of the maps section */
   #maps .panel { --p-h: 300px; background: #070b14; }
   #maps .panel > img { object-fit: cover; }
+  #maps .card { scroll-margin-top: 96px; }
   @media (min-width: 1024px) and (max-width: 1279px) { #maps .panel { --p-h: 250px; } }
   @media (max-width: 639px) { #maps .panel { --p-h: 160px; } #sky .frame { --ratio: 100%; } #sky .frame > img { object-position: 20% 50%; }
     .closing .close__word { white-space: normal; font-size: 34px; } }
@@ -144,12 +145,12 @@
           <h2 id="maps-h">One flight on three maps. <span class="muted">Turn one and the others follow.</span></h2>
         </div>
         <div class="grid">
-          <article class="card card--row span-6">
+          <article class="card card--row span-6" id="globe">
             <h3>Turns the globe</h3>
             <p>Drag the Earth to any side. The ISS flies its live orbit, read from CelesTrak.</p>
             <div class="panel panel--flush"><img class="frame__img" src="/lp/img/globe-iss.jpg" alt="The globe with the North Pole leg of the flight and the day and night line" loading="lazy" width="900" height="753"></div>
           </article>
-          <article class="card card--row span-6">
+          <article class="card card--row span-6" id="mercator">
             <h3>Stretches the poles</h3>
             <p>Mercator cuts at 84 degrees, so the route leaves the top of the map and comes back.</p>
             <div class="panel panel--flush"><img class="frame__img" src="/lp/img/mercator.jpg" alt="The Mercator map with the route running off the top and bottom edges" loading="lazy" width="900" height="774"></div>
@@ -157,12 +158,12 @@
         </div>
       </div>
       <div class="grid">
-        <article class="card card--row span-6">
+        <article class="card card--row span-6" id="flat">
           <h3>Draws Gleason's flat map</h3>
           <p>The 1892 layout puts the North Pole in the middle. Its whole outer rim is the South Pole.</p>
           <div class="panel panel--flush"><img class="frame__img" src="/lp/img/flat-sun.jpg" alt="Gleason's flat map with the sunlit half and twilight bands" loading="lazy" width="900" height="823"></div>
         </article>
-        <article class="card card--row span-6">
+        <article class="card card--row span-6" id="planets">
           <h3>Plots the planets</h3>
           <p>Mercury to Saturn, the Sun and the Moon, each over the place on Earth where it stands overhead.</p>
           <div class="panel panel--flush"><img class="frame__img" src="/lp/img/planets.jpg" alt="The globe with the Sun and the Moon and their overhead points" loading="lazy" width="900" height="774"></div>
@@ -223,8 +224,8 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Globe vs Mercator vs Flat earth</a>
           <p class="footer__lede">One flight on three maps.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Maps</h3><ul><li><a href="#maps">Globe</a></li><li><a href="#maps">Mercator</a></li><li><a href="#maps">Flat earth</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Sky</h3><ul><li><a href="#sky">Day and night</a></li><li><a href="#maps">Planets</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Maps</h3><ul><li><a href="#globe">Globe</a></li><li><a href="#mercator">Mercator</a></li><li><a href="#flat">Flat earth</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Sky</h3><ul><li><a href="#sky">Day and night</a></li><li><a href="#planets">Planets</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#faq">Questions</a></li><li><a href="https://t.me/abhjz">Contact</a></li><li><a href="https://www.tiktok.com/@abhjz_ai">Follow me on TikTok</a></li></ul></div>
       </div>
       <div class="footer__legal">
