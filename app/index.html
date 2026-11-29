@@ -15,7 +15,7 @@
 <title>Globe vs Mercator vs Flat earth</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#070b14;color:#e8eefc;font:14px/1.4 -apple-system,Segoe UI,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body{background:#070b14;color:#e8eefc;font:14px/1.4 -apple-system,Segoe UI,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#0d1424}
 footer{padding-block:6px}
 h1{font-size:15px;margin-right:auto}
@@ -134,7 +134,11 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 .rbubble b{font-size:18px;line-height:1.2}
 /* the date scale floats over the right edge of the maps, so turning on Day & night never resizes or moves the Earth */main.sunon .panel.show:not(:has(~ .panel.show)) .zoomctl,main.rulon .panel.show:not(:has(~ .panel.show)) .zoomctl{right:136px}
 @media(max-width:600px){main.sunon,main.rulon{padding-right:6px}}
-@media(max-width:600px){#ruler{display:none!important}}
+/* phones: the date and time scale stays, narrower, between the map's title and its zoom buttons */
+@media(max-width:600px){#ruler{width:92px;right:6px;top:64px;bottom:58px;gap:6px}.rmodes{flex-wrap:wrap}.rmodes button{padding:3px 6px}
+.rbubble{left:8px;right:8px}.rbubble b{font-size:15px}
+main.sunon .panel.show:not(:has(~ .panel.show)) .zoomctl,main.rulon .panel.show:not(:has(~ .panel.show)) .zoomctl{right:104px}
+main:is(.sunon,.rulon) .panel .card,main:is(.sunon,.rulon)>.card{left:8px!important;right:104px!important;width:auto!important;max-width:none!important}}
 #dock{display:flex;flex-wrap:wrap;gap:6px;padding:5px 10px 6px;background:#0b1120;border-bottom:1px solid #1c2844}
 #dock>.card>b{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0!important}
 #dock>.card:not([hidden]):not([style*="display: none"]){display:flex!important}#dock>.card{align-items:center;gap:8px;padding:4px 6px 4px 10px!important}#dock>.card>.cardMin{position:static;order:2;flex:none}#dock:empty{display:none}
