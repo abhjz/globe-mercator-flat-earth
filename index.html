@@ -79,6 +79,7 @@ main.sunon #eclCard{top:auto;bottom:52px}
 #sunCard p{color:#e6d6ae;margin-top:5px}
 #sunCard a{color:#ffd76a}
 #sunAtPlane{margin-top:4px}
+#sunCard details.about{margin-top:6px;color:#e6d6ae}#sunCard details.about summary{cursor:pointer;color:#ffd76a;font-size:11.5px;width:max-content}#sunCard details.about[open] summary{margin-bottom:4px}
 @media(max-width:600px){#sunCard{top:auto;bottom:56px;left:10px;right:10px;width:auto;padding:7px 10px}#sunCard p{display:none}}
 .card{position:absolute}
 #obsCard{right:14px;top:14px;width:min(330px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:#0c1d14f2;border:1px solid #3ddc84;border-radius:10px;padding:10px 12px;z-index:9;font-size:12px}
@@ -98,6 +99,7 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 #gcv,#swecv{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 #gTime{font:600 13px ui-monospace,monospace;padding:4px 8px;border-radius:6px;background:#0b1730cc;border:1px solid #3b82f655;transition:background .25s}#gTime.flash{background:#2563eb}
 #ghud{position:absolute;left:12px;top:10px;right:12px;font-size:13px;line-height:1.45;text-shadow:0 0 4px #000,0 0 4px #000;pointer-events:none}
+#ghud a{pointer-events:auto;color:#9fc4ff}
 #ghud b{font-size:15px}
 .gctl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .gctl button{font-size:12px;padding:4px 9px;background:#101a30e6}
@@ -323,7 +325,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
     <div class="row"><button data-sunmode="flight" class="on">Flight time</button><button data-sunmode="now">Now</button><button data-sunmode="iss">ISS time</button><button data-sunmode="custom" title="Set with the Date/Time ruler on the globe">Chosen</button></div>
     <div class="row"><span class="gl">Show</span><button data-sunopt="path">Sun-Path</button><button data-sunopt="beam">Sun-Beam</button><button data-sunopt="subsolar">Sub-Solar</button><button data-sunopt="twilight">Twilight</button><button data-sunopt="eq">Equator</button><button data-sunopt="tropics">Tropics</button><button data-sunopt="polar">Circles</button><button data-sunopt="stars">Stars</button></div>
     <div class="row"><button id="sunView">View from the Sun</button></div>
-    <p>Globe styled after Andrew Marsh’s Earth/Sun model: cream land and blue sea by day, city lights by night, and twilight bands where the Sun is 0.8°, 6°, 12° and 18° below the horizon. Sun-Path shows the Sun’s track across the day’s sky over the plane. Sub-Solar adds the analemma: where the Sun is overhead at this time of day through the year. Flat maps: day, twilight bands, then night. Calculated in your browser with NOAA's solar formulas, the method behind day/night maps like <a href="https://www.timeanddate.com/worldclock/sunearth.html" target="_blank" rel="noopener">timeanddate.com's</a>.</p></div>
+    <details class="about"><summary>About</summary>Globe styled after Andrew Marsh’s Earth/Sun model: cream land and blue sea by day, city lights by night, and twilight bands where the Sun is 0.8°, 6°, 12° and 18° below the horizon. Sun-Path shows the Sun’s track across the day’s sky over the plane. Sub-Solar adds the analemma: where the Sun is overhead at this time of day through the year. Flat maps: day, twilight bands, then night. Calculated in your browser with NOAA's solar formulas, the method behind day/night maps like <a href="https://www.timeanddate.com/worldclock/sunearth.html" target="_blank" rel="noopener">timeanddate.com's</a>.</details></div>
   <div id="hoverTip" role="tooltip"></div><div id="hoverRing"></div>
   <div id="inset"></div>
   <div id="record">
@@ -345,7 +347,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
   <button id="play">▶ Play</button>
   <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Flight progress">
   <div id="read"></div>
-  <a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram">✉ Contact us on Telegram</a><a href="https://github.com/abhjz/globe-mercator-flat-earth" target="_blank" rel="noopener" style="color:#7d8fb3;font-size:11px;white-space:nowrap">Source code (AGPL)</a>
+  <a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram">✉ Contact us on Telegram</a>
 </footer>
 
 <!--SWE--><script data-local-swe src="./swe/stellarium-web-engine.js"></script>
@@ -2120,7 +2122,7 @@ function drawGround(){if(!gOpen)return;const dpr=Math.min(devicePixelRatio,2),cw
   gx.textAlign='left';
   if(gPick){const q=gPick.xy;gx.strokeStyle='#ffd76a';gx.lineWidth=2*dpr;gx.beginPath();gx.arc(q[0],q[1],12*dpr,0,7);gx.stroke();gx.fillStyle='#ffe9a8';gx.font=`600 ${13*dpr}px system-ui,sans-serif`;gx.fillText(gPick.name,q[0]+16*dpr,q[1]-10*dpr)}
   }
-  const hudHTML=`<b>📍 ${obs.name}</b> · ${llTxt(obs.lat,obs.lon)}<br>${fmtMs(ms)} · Sun ${h.toFixed(1)}° (${phase(h)}), bearing ${Math.round(sun.az)}° · Moon ${moon.alt.toFixed(1)}°, ${Math.round(mn.k*100)}% lit<br>${(useSWE&&sweState==='ready'?gSel:gPick?.label)?`<span style="color:#ffe9a8">⭐ ${useSWE&&sweState==='ready'?gSel:gPick.label}</span><br>`:'<span style="color:#cfd8ea">Click a star to see its name</span><br>'}<span style="color:#9fb2dd">Looking ${Math.round(((gView.az%360)+360)%360)}° · ${Math.round(gView.alt)}° up · field of view ${Math.round(gView.fov)}° · drag to look around, scroll to zoom · ${useSWE&&sweState==='ready'?'Stellarium Web Engine with its sample sky data (AGPL-3.0)':useSWE&&sweState==='failed'?'Stellarium engine could not start here ('+sweErr+'), showing the built-in sky':'built-in sky: bright stars only'}</span>${sweMsg?`<br><span style="color:#ffb4a0">${sweMsg}</span>`:''}`;if(hudHTML!==gHudLast){gHudLast=hudHTML;$('#ghud').innerHTML=hudHTML}}
+  const hudHTML=`<b>📍 ${obs.name}</b> · ${llTxt(obs.lat,obs.lon)}<br>${fmtMs(ms)} · Sun ${h.toFixed(1)}° (${phase(h)}), bearing ${Math.round(sun.az)}° · Moon ${moon.alt.toFixed(1)}°, ${Math.round(mn.k*100)}% lit<br>${(useSWE&&sweState==='ready'?gSel:gPick?.label)?`<span style="color:#ffe9a8">⭐ ${useSWE&&sweState==='ready'?gSel:gPick.label}</span><br>`:'<span style="color:#cfd8ea">Click a star to see its name</span><br>'}<span style="color:#9fb2dd">Looking ${Math.round(((gView.az%360)+360)%360)}° · ${Math.round(gView.alt)}° up · field of view ${Math.round(gView.fov)}° · drag to look around, scroll to zoom · ${useSWE&&sweState==='ready'?'Stellarium Web Engine with its sample sky data (AGPL-3.0, <a href="https://github.com/abhjz/globe-mercator-flat-earth" target="_blank" rel="noopener">source code</a>)':useSWE&&sweState==='failed'?'Stellarium engine could not start here ('+sweErr+'), showing the built-in sky':'built-in sky: bright stars only'}</span>${sweMsg?`<br><span style="color:#ffb4a0">${sweMsg}</span>`:''}`;if(hudHTML!==gHudLast){gHudLast=hudHTML;$('#ghud').innerHTML=hudHTML}}
 let gHudLast='';
 let sunPending=false;function sunSoon(){if(gOpen){sunPending=true;obsRefresh()}else sunUpdate()}
 let gPlayOn=false,gPrevT=0;
