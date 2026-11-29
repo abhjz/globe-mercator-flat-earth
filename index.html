@@ -43,6 +43,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px}
 #legend{display:contents}
 .legend span{white-space:normal}
+header .grp.place{gap:6px;padding:0 0 0 8px;border-left:1px solid #2b3a5e}
+#obsBtn #obsBtnTxt{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+#timeChip{font-variant-numeric:tabular-nums;font-size:12.5px;background:#0d1424;border-color:#2b3a5e;white-space:nowrap}#timeChip b{color:#ffd76a;font-weight:600}#timeChip.chosen b{color:#ff9f6b}
+button.icb{padding:6px 9px}button.icb .ic{margin:0}
+#ddSky .ddm button{display:block}
 .gl{font-size:11px;color:#8ea0c8;text-transform:uppercase;letter-spacing:.07em;margin-right:2px}
 button.tog::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px;opacity:.35}
 button.tog.on{background:#1d2a47;border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
@@ -130,6 +135,9 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 main.sunon,main.rulon{padding-right:140px}
 @media(max-width:600px){main.sunon,main.rulon{padding-right:6px}}
 @media(max-width:600px){#ruler{display:none!important}}
+#dock{position:absolute;left:10px;bottom:56px;z-index:50;display:flex;flex-wrap:wrap-reverse;gap:6px;max-width:min(52%,calc(100% - 380px));min-width:200px;pointer-events:none}
+#dock>.card>b{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dock:empty{display:none}
+#dock>.card{position:static!important;inset:auto!important;transform:none!important;max-height:none!important;pointer-events:auto;margin:0!important}
 .cardMin{position:absolute;top:6px;right:6px;width:26px;height:24px;padding:0;font-size:16px;line-height:1;border-radius:6px}
 .card>b{display:block;padding-right:30px}
 .card.min{width:auto!important;padding-block:7px!important}
@@ -138,8 +146,9 @@ main.sunon,main.rulon{padding-right:140px}
 #hoverTip b{font-size:13px}
 #hoverTip .sub{color:#b9c8ea}
 #hoverRing{position:absolute;z-index:11;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000;display:none}
-@media(max-width:600px){header{gap:6px;padding:8px 10px}header h1{font-size:13px;flex-basis:100%;margin:0}header button,.dd>summary{padding:5px 9px;font-size:13px}.grp>.gl{display:none}footer{padding:4px 10px}#socialLinks a{padding:4px 8px;font-size:12px}.card{max-height:calc(100% - 20px)!important}}
-@media(pointer:coarse){.card button,.zoomctl button,.ddm button{min-height:36px}}
+@media(max-width:600px){header{gap:5px;padding:7px 8px}header h1{font-size:13px;flex-basis:100%;margin:0}header button,.dd>summary{padding:4px 8px;font-size:12.5px;min-height:34px!important}.dd>summary>span:not(.gl){display:none}header .grp.place{border:0;padding:0;gap:5px}#timeChip .tcd{display:none}.grp>.gl{display:none}footer{padding:4px 10px}#socialLinks a{padding:4px 8px;font-size:12px}.card{max-height:calc(100% - 20px)!important}}
+@media(pointer:coarse){.card button,.zoomctl button,.ddm button,header button,.dd>summary{min-height:38px}}
+canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 @media(max-width:900px){main.all{grid-template-columns:1fr;grid-template-rows:repeat(var(--cols,3),1fr)}}
 .panel{position:relative;min-height:0;min-width:0;border:1px solid #1c2844;border-radius:10px;overflow:hidden;display:none;background:#050912}
 .panel.show{display:block}
@@ -225,7 +234,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-dome" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0z"/><path d="M12 9v4"/><path d="M2.5 20h19"/></symbol><symbol id="i-cloudsun" viewBox="0 0 24 24"><path d="M7.5 19h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7.5 19z"/><path d="M16 3.5v1.5M20.8 5.6l-1.1 1.1M22.5 10H21"/></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><path d="M6 20v-6a6 6 0 0 1 12 0v6z"/><path d="M12 6V3.5"/><path d="M3.5 20h17"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></symbol><symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13 21 3"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.6 2.6 2.6 4 5 4"/></symbol><symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M3 15h18"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 19z"/></symbol><symbol id="i-eclipse" viewBox="0 0 24 24"><circle cx="10" cy="12" r="7"/><circle cx="14.5" cy="12" r="6" fill="#0b0f1c"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-dome" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0z"/><path d="M12 9v4"/><path d="M2.5 20h19"/></symbol><symbol id="i-cloudsun" viewBox="0 0 24 24"><path d="M7.5 19h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7.5 19z"/><path d="M16 3.5v1.5M20.8 5.6l-1.1 1.1M22.5 10H21"/></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><path d="M6 20v-6a6 6 0 0 1 12 0v6z"/><path d="M12 6V3.5"/><path d="M3.5 20h17"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></symbol><symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13 21 3"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.6 2.6 2.6 4 5 4"/></symbol><symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M3 15h18"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 19z"/></symbol><symbol id="i-eclipse" viewBox="0 0 24 24"><circle cx="10" cy="12" r="7"/><circle cx="14.5" cy="12" r="6" fill="#0b0f1c"/></symbol></svg>
 <header>
   <h1>Globe vs Mercator vs Flat earth</h1>
   <details class="dd" id="ddMap"><summary><span class="gl">Map</span> <span id="ddMapLabel">Globe</span> ▾</summary>
@@ -233,11 +242,12 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
       <span class="ddh" id="trHead">Transitions</span><button id="morphBtn" aria-pressed="false">Globe → Flat earth</button><button id="morphMercBtn" aria-pressed="false">Globe → Mercator</button></div></details>
   <details class="dd" id="ddFlights"><summary><span class="gl">Flights</span> <span id="ddFlLabel">none shown</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Flight paths"><button id="trackBtn" class="tog" aria-pressed="false" style="--c:#ffb000">One More Orbit</button><button id="fbtn-pa" class="tog" aria-pressed="false" style="--c:#ff1a1a">Pan Am 50</button><button id="fbtn-la" class="tog" aria-pressed="false" style="--c:#c77dff">LA801</button><button id="fbtn-ek" class="tog" aria-pressed="false" style="--c:#7fa8ff">EK416</button><button id="fbtn-qf" class="tog" aria-pressed="false" style="--c:#ffe14d">QF646</button><button id="fbtn-sa" class="tog" aria-pressed="false" style="--c:#f4f4f4">SA281</button><button id="fbtn-s2" class="tog" aria-pressed="false" style="--c:#ff6ec7">SA226</button><button id="fbtn-a7" class="tog" aria-pressed="false" style="--c:#c6ff3d">A77i 01</button>
-      <button id="flAllOff">Hide all flights</button></div></details>
-  <button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer">Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer">Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details">Qibla</button>
-  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><button id="barsBtn" aria-pressed="false" title="Hide the title, tools and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg>Hide bars</button><button id="fsBtn" aria-pressed="false" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg>Full screen</button>
-  <div class="grp" role="group" aria-label="Tools"><span class="gl">Tools</span>
-    <button id="sunBtn" aria-pressed="false">Day &amp; night</button><button id="smBtn" aria-pressed="false" title="Show where the Sun and the Moon are overhead at the chosen date and time">Sun &amp; Moon</button><button id="plBtn" aria-pressed="false" title="Mercury, Venus, Mars, Jupiter and Saturn for the chosen time">Planets</button><button id="starBtn" aria-pressed="false" title="Real stars for the chosen time: on the sky, or where each one is overhead">Stars</button><button id="mphBtn" aria-pressed="false" title="Moon phase for the chosen date, with the month calendar">Moon phases</button><button id="obsBtn" aria-pressed="false">Ground view</button><button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button></div>
+      <button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button><button id="flAllOff">Hide all flights</button></div></details>
+  <details class="dd" id="ddSky"><summary><span class="gl">Sky</span> <span id="ddSkyLabel">none shown</span> ▾</summary>
+    <div class="ddm" role="group" aria-label="Sky layers"><span class="ddh">Show on the maps · pick any</span><button id="sunBtn" aria-pressed="false">Day &amp; night</button><button id="smBtn" aria-pressed="false" title="Show where the Sun and the Moon are overhead at the chosen date and time">Sun &amp; Moon</button><button id="plBtn" aria-pressed="false" title="Mercury, Venus, Mars, Jupiter and Saturn for the chosen time">Planets</button><button id="starBtn" aria-pressed="false" title="Real stars for the chosen time: on the sky, or where each one is overhead">Stars</button><button id="mphBtn" aria-pressed="false" title="Moon phase for the chosen date, with the month calendar">Moon phases</button></div></details>
+  <button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button><div class="grp place" role="group" aria-label="Your place"><button id="obsBtn" aria-pressed="false" title="Choose the place used by Weather, Prayer, Qibla, the dome and the ground view"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="obsBtnTxt">Your place</span></button><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer">Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer">Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details">Qibla</button></div>
+  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><button id="timeChip" title="The time every map, card and the sky show right now. Click to go back to the current time."></button><button id="barsBtn" class="icb" aria-pressed="false" aria-label="Hide bars" title="Hide the title, tools and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button><button id="fsBtn" class="icb" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg></button>
+
   <div class="legend" style="width:100%"><span id="legend"></span><span id="leg-la" hidden><s style="background:#c77dff"></s>LA801 · LATAM Santiago → Auckland, 28–29 Nov 2026 (approximate)</span><span id="leg-ek" hidden><s style="background:#7fa8ff"></s>EK416 · Emirates Dubai → Sydney, 28–29 Nov 2026 (approximate)</span><span id="leg-qf" hidden><s style="background:#ffe14d"></s>QF646 · Qantas Perth → Sydney, 28 Nov 2026 (great-circle route)</span><span id="leg-sa" hidden><s style="background:#f4f4f4"></s>SA281 · South African Airways Perth → Johannesburg, 27–28 Nov 2026 (great-circle route)</span><span id="leg-s2" hidden><s style="background:#ff6ec7"></s>SA226 · South African Airways Cape Town → São Paulo, 28 Nov 2026 (great-circle route)</span><span id="leg-a7" hidden><s style="background:#c6ff3d"></s>A77i 01 · Cairo → Dubai → London → Shanghai → Sydney (great-circle legs)</span><span id="leg-pa" hidden><s style="background:#ff1a1a"></s>Pan Am Flight 50 · 747SP pole-to-pole, 28–30 Oct 1977 · 54 h 07 min 12 s</span></div>
 </header>
 <main id="main">
@@ -1741,9 +1751,10 @@ $('#obsQibla').onclick=()=>setQibla(!qbOn);$('#hdrQibla').onclick=()=>setQibla(!
 {const d=document,el=d.documentElement,can=d.fullscreenEnabled||d.webkitFullscreenEnabled,b=$('#fsBtn');
   if(!can)b.hidden=true;
   const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
-  const sync=()=>{const on=isFs();b.innerHTML=(on?'<svg class="ic" aria-hidden="true"><use href="#i-max"/></svg>Exit full screen':'<svg class="ic" aria-hidden="true"><use href="#i-max"/></svg>Full screen');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);setTimeout(resize,50)};
+  const sync=()=>{const on=isFs();b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (Esc)':'Full screen (Esc to leave)';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);setTimeout(resize,50)};
   b.onclick=()=>{if(isFs())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}};
   d.addEventListener('fullscreenchange',sync);d.addEventListener('webkitfullscreenchange',sync)}
+
 $('#obsPray').onclick=()=>setPray(!prayOn);$('#hdrPray').onclick=()=>setPray(!prayOn);$('#hdrWx').onclick=()=>setWx(!wxOn);$('#prClose').onclick=()=>setPray(false);
 
 
@@ -2270,6 +2281,45 @@ setView(q.get('view')||'globe');if(q.has('sm'))setTimeout(()=>setSM(true),0);if(
 d3.json('./assets/countries-50m.json').then(w=>{
   land=topojson.feature(w,w.objects.land);borders=topojson.mesh(w,w.objects.countries,(a,b)=>a!==b);resize();
 }).catch(()=>$('#err').textContent='Map data did not load. Check the internet connection and reload.');
+
+/* ---------- header helpers: Sky menu label, Your place label, time chip ---------- */
+{const SKY=[['sunBtn','Day & night'],['smBtn','Sun & Moon'],['plBtn','Planets'],['starBtn','Stars'],['mphBtn','Moon phases']],MODE={flight:'Flight time',now:'Now',iss:'ISS time',custom:'Chosen time'};
+  const chip=$('#timeChip');let last='';
+  const tick=()=>{const on=SKY.filter(([id])=>$('#'+id).classList.contains('on')).map(([,n])=>n);
+    $('#ddSkyLabel').textContent=on.length?on.length>2?on.length+' shown':on.join(', '):'none shown';
+    $('#obsBtnTxt').textContent=obs.on?obs.name:'Your place';
+    const k=`${sunMode}|${Math.floor(sunTime()/6e4)}`;if(k!==last){last=k;const t=new Date(sunTime()).toISOString().slice(0,16).replace('T',' ');
+      chip.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><b></b> <span class="tcd">'+t.slice(0,10)+' </span>'+t.slice(11)+' UTC';chip.querySelector('b').textContent=MODE[sunMode]||sunMode;chip.classList.toggle('chosen',sunMode==='custom');
+      chip.setAttribute('aria-label',`Map time: ${MODE[sunMode]||sunMode}, ${t} UTC.`+(sunMode==='now'?'':' Click to go back to the current time.'))}};
+  setInterval(tick,500);tick();
+  chip.onclick=()=>{if(sunMode!=='now')document.querySelector('[data-sunmode="now"]').click();last=''}}
+/* ---------- cards: when two open cards overlap, the one opened last stays and the other shrinks; shrunk cards line up in a dock ---------- */
+{const main=$('#main'),dock=document.createElement('div');dock.id='dock';dock.setAttribute('aria-label','Shrunk cards');main.append(dock);
+  const cards=[...document.querySelectorAll('.card')].filter(c=>c.querySelector(':scope>.cardMin'));
+  const shown=c=>!c.hidden&&getComputedStyle(c).display!=='none',stamp=new Map(),was=new Map();
+  const place=c=>{if(c.classList.contains('min')){if(c.parentNode!==dock)dock.append(c)}else if(c.parentNode===dock)main.insertBefore(c,dock)};
+  for(const c of cards){place(c);new MutationObserver(()=>place(c)).observe(c,{attributes:true,attributeFilter:['class']})}
+  setInterval(()=>{const open=[];
+    for(const c of cards){const o=shown(c)&&!c.classList.contains('min');if(o&&!was.get(c))stamp.set(c,performance.now());was.set(c,o);if(o)open.push(c)}
+    open.sort((a,b)=>stamp.get(b)-stamp.get(a));
+    for(let i=0;i<open.length;i++)for(let j=i+1;j<open.length;j++){const a=open[i].getBoundingClientRect(),b=open[j].getBoundingClientRect();
+      const w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+      if(w>12&&h>12&&!open[j].classList.contains('min')){open[j].querySelector(':scope>.cardMin').click();was.set(open[j],false)}}},400)}
+/* ---------- keyboard on the globe: arrows rotate, + / − zoom ---------- */
+{const el=renderer.domElement;el.tabIndex=0;el.setAttribute('role','application');el.setAttribute('aria-label','Globe. Arrow keys rotate it, plus and minus zoom.');
+  el.addEventListener('keydown',e=>{if(MORPH>0)return;const k=e.key,step=6*Math.PI/180;
+    if(k==='+'||k==='='||k==='-'||k==='_'){e.preventDefault();document.querySelector(`#p-globe .zoomctl [data-z="${k==='+'||k==='='?'in':'out'}"]`).click();return}
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))return;e.preventDefault();camGoal=null;
+    if(typeof following!=='undefined'&&following){following=false;$('#follow')?.classList.remove('on')}
+    if(k==='ArrowLeft'||k==='ArrowRight')camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),k==='ArrowLeft'?-step:step);
+    else{const ax=new THREE.Vector3().crossVectors(camera.position,new THREE.Vector3(0,1,0)).normalize(),p=camera.position.clone().applyAxisAngle(ax,k==='ArrowUp'?step:-step);
+      if(Math.abs(p.clone().normalize().y)<.985)camera.position.copy(p)}
+    camera.lookAt(0,0,0);if(controls)controls.update()})}
+/* ---------- touch: a tap on a map shows the same tip a mouse hover shows ---------- */
+for(const el of [mSvg.node(),gSvg.node(),renderer.domElement]){let d=null;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')d=[e.clientX,e.clientY]});
+  el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||!d)return;const moved=Math.hypot(e.clientX-d[0],e.clientY-d[1]);d=null;if(moved>10)return;
+    el.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY,buttons:0,pointerType:'mouse',bubbles:true}))})}
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script>
 </body>
