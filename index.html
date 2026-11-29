@@ -327,7 +327,7 @@ g.qa{cursor:pointer}g.qa:hover path,g.qa:focus path{stroke:#fff}g.qa.sel path{st
       <span class="gsep"></span><button id="gNames" class="on" aria-pressed="true">Names</button><button id="gLines" class="on" aria-pressed="true">Constellations</button><button id="gEngine" class="on" aria-pressed="true" title="Switch between the Stellarium Web Engine and the simple built-in sky">Stellarium engine</button><button id="gClose">Close ground view</button></div></div>
   <div id="ruler" hidden>
       <div class="rmodes" role="group" aria-label="Ruler controls"><button data-rmode="time" aria-pressed="false" title="Control the time of day">Time</button><button data-rmode="date" class="on" aria-pressed="true" title="Control the day of the year">Date</button><button id="rplay" aria-label="Animate" title="Animate">▶</button></div>
-      <label class="rspeed" title="How fast time runs when you press ▶"><span>Speed</span><select id="rspeed" aria-label="Play speed"><option value="1">Real time</option><option value="60">1 min / s</option><option value="600">10 min / s</option><option value="3600">1 h / s</option><option value="21600">6 h / s</option><option value="86400">1 day / s</option><option value="604800">1 week / s</option><option value="2592000">1 month / s</option></select></label>
+      <label class="rspeed" title="How fast time runs when you press ▶"><span>Speed</span><select id="rspeed" aria-label="Play speed"><option value="1">Real time</option><option value="60">1 min / s</option><option value="600" selected>10 min / s</option><option value="3600">1 h / s</option><option value="21600">6 h / s</option><option value="86400">1 day / s</option><option value="604800">1 week / s</option><option value="2592000">1 month / s</option></select></label>
       <div id="smRead" hidden></div><div class="rtrack" id="rtrack" role="slider" tabindex="0" aria-label="Day of the year"><div class="rticks" id="rticks"></div><div class="rbubble" id="rbubble"><small></small><b></b></div></div>
     </div>
   <div id="issCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide ISS details">–</button><b>ISS · International Space Station</b><div id="issModeTxt">Live: now</div><div id="issNow">Calculating…</div>
@@ -934,8 +934,9 @@ function rStep(n){toCustom();sunCustom+=n*(rMode==='date'?864e5:6e5);sunUpdate()
  tr.addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowUp:-1,PageDown:10,PageUp:-10}[e.key];if(k){e.preventDefault();rStep(k)}});}
 document.querySelectorAll('[data-rmode]').forEach(b=>b.onclick=()=>{rMode=b.dataset.rmode;document.querySelectorAll('[data-rmode]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});rBuild();rRender()});
 /* play: time runs at the chosen speed (simulated seconds per real second), measured from the real clock so it stays even when frames are slow */
-let rSpeedSet=false;const rSpeedDefault=()=>rMode==='date'?604800:3600;
+let rSpeedSet=false;const rSpeedDefault=()=>600;
 function rSpeed(){return +$('#rspeed').value||rSpeedDefault()}
+$('#rspeed').value=String(rSpeedDefault());
 $('#rspeed').onchange=()=>{rSpeedSet=true};
 $('#rplay').onclick=()=>{if(rPlay){clearInterval(rPlay);rPlay=null;$('#rplay').textContent='▶';$('#rplay').setAttribute('aria-label','Animate');return}
   if(!rSpeedSet)$('#rspeed').value=String(rSpeedDefault());
