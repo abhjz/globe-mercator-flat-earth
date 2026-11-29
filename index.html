@@ -59,7 +59,7 @@ main.hide-omo .omo{display:none}
 #plCard{position:absolute;right:14px;bottom:56px;width:min(290px,calc(100% - 28px));background:#120d06f2;border:1px solid #f3d7a8;border-radius:10px;padding:10px 12px;display:none;z-index:8;font-size:12px;max-height:calc(100% - 90px);overflow:auto}
 #plCard>b{color:#f3d7a8;font-size:13px}#plSpan{flex:1;background:#0a1020;color:#e8eefc;border:1px solid #5a4a30;border-radius:6px;font-size:12px}#plCard .plPick{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.plPick button{font-size:11px;padding:3px 7px}.plPick button.on{background:#3a2c12;border-color:#f3d7a8;color:#fff3dc}
 #plPathNote{font-size:11px;color:#cdbf9f;margin-top:6px;line-height:1.4}#plInfo{margin-top:6px;line-height:1.5;color:#e8dcc6}#plCard .src{font-size:12px;color:#a89c86;margin:6px 0 0}
-main.sunon #plCard,main.rulon #plCard{right:150px}main.st-on #plCard{right:330px}main.sunon.st-on #plCard,main.rulon.st-on #plCard{right:466px}
+main.sunon #plCard,main.rulon #plCard{right:min(150px,calc(100% - 304px))}main.st-on #plCard{right:min(330px,calc(100% - 304px))}main.sunon.st-on #plCard,main.rulon.st-on #plCard{right:min(466px,calc(100% - 304px))}
 #starCard{position:absolute;right:14px;bottom:56px;width:min(300px,calc(100% - 28px));background:#0b1020f2;border:1px solid #9fb6ff;border-radius:10px;padding:10px 12px;display:none;z-index:8;font-size:12px;max-height:calc(100% - 90px);overflow:auto}
 main.sunon #starCard,main.rulon #starCard{right:150px}#starCard>b{color:#dfe6ff;font-size:13px}.stRow{display:flex;gap:4px;margin-top:6px}.stRow button{flex:1;font-size:12px;padding:4px 6px}#starCard .stSl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:8px;font-size:12px;color:#cfd8ea}.stSl input{grid-column:1/3;width:100%;accent-color:#9fb6ff}.stSl output{color:#9fb6ff;font-variant-numeric:tabular-nums}
 #stInfo{margin-top:6px;line-height:1.45;color:#cfd8ea}#starCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}
@@ -135,8 +135,9 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 main.sunon,main.rulon{padding-right:140px}
 @media(max-width:600px){main.sunon,main.rulon{padding-right:6px}}
 @media(max-width:600px){#ruler{display:none!important}}
-#dock{position:absolute;left:10px;bottom:56px;z-index:50;display:flex;flex-wrap:wrap-reverse;gap:6px;max-width:min(52%,calc(100% - 380px));min-width:200px;pointer-events:none}
-#dock>.card>b{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dock:empty{display:none}
+#dock{display:flex;flex-wrap:wrap;gap:6px;padding:5px 10px 6px;background:#0b1120;border-bottom:1px solid #1c2844}
+#dock>.card>b{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:0!important}
+#dock>.card{display:flex!important;align-items:center;gap:8px;padding:4px 6px 4px 10px!important}#dock>.card>.cardMin{position:static;order:2;flex:none}#dock:empty{display:none}
 #dock>.card{position:relative!important;inset:auto!important;transform:none!important;max-height:none!important;pointer-events:auto;margin:0!important}
 .cardMin{position:absolute;top:6px;right:6px;width:26px;height:24px;padding:0;font-size:16px;line-height:1;border-radius:6px}
 .card>b{display:block;padding-right:30px}
@@ -2411,12 +2412,14 @@ function qUnlocked(){try{return sessionStorage.getItem('gvmg.qkey')==='042c11a9e
   setInterval(tick,500);tick();
   chip.onclick=()=>{if(sunMode!=='now')document.querySelector('[data-sunmode="now"]').click();last=''}}
 /* ---------- cards: when two open cards overlap, the one opened last stays and the other shrinks; shrunk cards line up in a dock ---------- */
-{const main=$('#main'),dock=document.createElement('div');dock.id='dock';dock.setAttribute('aria-label','Shrunk cards');main.append(dock);
+{const main=$('#main'),dock=document.createElement('div');dock.id='dock';dock.setAttribute('aria-label','Shrunk cards');main.before(dock);
+  /* the dock is its own bar between the top bar and the maps, so it never covers a card; the maps resize when it appears or empties */
+  let dockFull=false;const dockSize=()=>{const f=[...dock.children].some(c=>!c.hidden&&getComputedStyle(c).display!=='none');dock.hidden=!f;if(f!==dockFull){dockFull=f;setTimeout(resize,30)}};
   const cards=[...document.querySelectorAll('.card')].filter(c=>c.querySelector(':scope>.cardMin'));
   const shown=c=>!c.hidden&&getComputedStyle(c).display!=='none',stamp=new Map(),was=new Map();
-  const place=c=>{if(c.classList.contains('min')){if(c.parentNode!==dock)dock.append(c)}else if(c.parentNode===dock)main.insertBefore(c,dock)};
+  const place=c=>{if(c.classList.contains('min')){if(c.parentNode!==dock)dock.append(c)}else if(c.parentNode===dock)main.append(c);dockSize()};
   for(const c of cards){place(c);new MutationObserver(()=>place(c)).observe(c,{attributes:true,attributeFilter:['class']})}
-  setInterval(()=>{const open=[];
+  setInterval(()=>{dockSize();const open=[];
     for(const c of cards){const o=shown(c)&&!c.classList.contains('min');if(o&&!was.get(c))stamp.set(c,performance.now());was.set(c,o);if(o)open.push(c)}
     open.sort((a,b)=>stamp.get(b)-stamp.get(a));
     for(let i=0;i<open.length;i++)for(let j=i+1;j<open.length;j++){const a=open[i].getBoundingClientRect(),b=open[j].getBoundingClientRect();
