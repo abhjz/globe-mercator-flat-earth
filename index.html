@@ -194,6 +194,8 @@ main.sunon #prayCard,main.rulon #prayCard{right:150px}
 #prayCard .hjC{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;margin-top:6px;font-size:11px;color:#9fb2dd}#hjConvOut{font-size:11.5px;margin-top:3px;min-height:1em}
 #prayCard .src{font-size:10.5px;color:#8f98aa;margin:6px 0 0}#prMapsBtn.on{background:#3a2c0a;border-color:#ffd36b;color:#ffe9a8}
 #sunWhen small.hjSun{font-size:10.5px;color:#e6d6ae;font-weight:400}
+/* ground view open: keep the bottom cards above its control bar */
+main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCard,main:has(#ground:not([hidden])) #domeCard{bottom:calc(var(--gctl,40px) + 18px);max-height:calc(100% - var(--gctl,40px) - 32px)}
 #wxCard.besideDome{left:358px}@media(max-width:760px){#wxCard.besideDome{left:14px}}
 #wxCard>b{color:#bfe3ff;font-size:13px}#wxWhen{color:#9fb2dd;font-size:11.5px;margin-top:2px}
 #wxCard .wxModelRow{display:flex;gap:4px;margin-top:6px;align-items:center}#wxCard select{flex:1;background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:11.5px;padding:3px 4px}#wxReload{font-size:12px;padding:3px 8px}
@@ -212,7 +214,7 @@ main.sunon #prayCard,main.rulon #prayCard{right:150px}
   <details class="dd" id="ddFlights"><summary><span class="gl">Flights</span> <span id="ddFlLabel">none shown</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Flight paths"><button id="trackBtn" class="tog" aria-pressed="false" style="--c:#ffb000">One More Orbit</button><button id="fbtn-pa" class="tog" aria-pressed="false" style="--c:#ff1a1a">Pan Am 50</button><button id="fbtn-la" class="tog" aria-pressed="false" style="--c:#c77dff">LA801</button><button id="fbtn-ek" class="tog" aria-pressed="false" style="--c:#7fa8ff">EK416</button><button id="fbtn-qf" class="tog" aria-pressed="false" style="--c:#ffe14d">QF646</button><button id="fbtn-sa" class="tog" aria-pressed="false" style="--c:#f4f4f4">SA281</button><button id="fbtn-s2" class="tog" aria-pressed="false" style="--c:#ff6ec7">SA226</button><button id="fbtn-a7" class="tog" aria-pressed="false" style="--c:#c6ff3d">A77i 01</button>
       <button id="flAllOff">Hide all flights</button></div></details>
-  <button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button>
+  <button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer">Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer">Prayer</button>
   <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span>
   <div class="grp" role="group" aria-label="Tools"><span class="gl">Tools</span>
     <button id="sunBtn" aria-pressed="false">Day &amp; night</button><button id="smBtn" aria-pressed="false" title="Show where the Sun and the Moon are overhead at the chosen date and time">Sun &amp; Moon</button><button id="plBtn" aria-pressed="false" title="Mercury, Venus, Mars, Jupiter and Saturn for the chosen time">Planets</button><button id="starBtn" aria-pressed="false" title="Real stars for the chosen time: on the sky, or where each one is overhead">Stars</button><button id="mphBtn" aria-pressed="false" title="Moon phase for the chosen date, with the month calendar">Moon phases</button><button id="obsBtn" aria-pressed="false">Ground view</button><button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button></div>
@@ -1570,7 +1572,7 @@ $('#wxReload').onclick=()=>scheduleWx(0);
 const wxDomeBtn=()=>{const b=$('#wxDomeBtn');b.classList.toggle('on',wxDome);b.setAttribute('aria-pressed',wxDome)};
 $('#wxDomeBtn').onclick=()=>{wxDome=!wxDome;wxSave();wxDomeBtn();if(typeof domeKey!=='undefined')domeKey=''};wxDomeBtn();
 function wxPlace(){$('#wxCard').classList.toggle('besideDome',domeOn)}
-function setWx(on){wxOn=on;$('#wxCard').style.display=on?'block':'none';$('#obsWx').classList.toggle('on',on);$('#obsWx').setAttribute('aria-pressed',on);wxPlace();
+function setWx(on){wxOn=on;$('#wxCard').style.display=on?'block':'none';$('#hdrWx').classList.toggle('on',on);$('#hdrWx').setAttribute('aria-pressed',on);$('#obsWx').classList.toggle('on',on);$('#obsWx').setAttribute('aria-pressed',on);wxPlace();
   if(on){if(!obs.on)setObs(obs.lat,obs.lon,obs.name);wxRKey='';wxDayKey='';if(wxStale())scheduleWx(0);wxRender()}
   else{clearTimeout(wx.timer);wx.timer=null}if(typeof domeKey!=='undefined')domeKey=''}
 $('#obsWx').onclick=()=>setWx(!wxOn);$('#wxClose').onclick=()=>setWx(false);
@@ -1684,9 +1686,10 @@ $('#hjConv').addEventListener('input',()=>{const o=$('#hjConvOut'),s=$('#hjConv'
 setInterval(()=>{if(!prayOn)return;const k=`${Math.round(sunTime()/1e3)}|${obs.lat},${obs.lon}|${prMethod}|${prAsr}|${prHigh}|${prMaps}|${hjView?hjView.y+'-'+hjView.m:''}`;if(k!==prKey){prKey=k;prRender()}},250);
 const prMapsBtn=()=>{const b=$('#prMapsBtn');b.classList.toggle('on',prMaps);b.setAttribute('aria-pressed',prMaps)};
 $('#prMapsBtn').onclick=()=>{prMaps=!prMaps;prSave();prMapsBtn();prMapKey='x';qiblaMaps();if(domeOn)domeKey=''};prMapsBtn();
-function setPray(on){prayOn=on;$('#prayCard').style.display=on?'block':'none';$('#obsPray').classList.toggle('on',on);$('#obsPray').setAttribute('aria-pressed',on);
+function setPray(on){prayOn=on;$('#prayCard').style.display=on?'block':'none';$('#hdrPray').classList.toggle('on',on);$('#hdrPray').setAttribute('aria-pressed',on);$('#obsPray').classList.toggle('on',on);$('#obsPray').setAttribute('aria-pressed',on);
   if(on){if(!obs.on)setObs(obs.lat,obs.lon,obs.name);prKey='';hjKey='';prRender()}else qiblaMaps();if(domeOn)domeKey=''}
-$('#obsPray').onclick=()=>setPray(!prayOn);$('#prClose').onclick=()=>setPray(false);
+new ResizeObserver(()=>{const h=$('.gctl').offsetHeight;if(h)$('#main').style.setProperty('--gctl',h+'px')}).observe($('.gctl'));
+$('#obsPray').onclick=()=>setPray(!prayOn);$('#hdrPray').onclick=()=>setPray(!prayOn);$('#hdrWx').onclick=()=>setWx(!wxOn);$('#prClose').onclick=()=>setPray(false);
 
 
 
