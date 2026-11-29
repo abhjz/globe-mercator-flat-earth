@@ -298,10 +298,10 @@ g.qa{cursor:pointer}g.qa:hover path,g.qa:focus path{stroke:#fff}g.qa.sel path{st
     <div class="prSel"><select id="prMethod" aria-label="Calculation method"></select><select id="prAsr" aria-label="Asr rule"><option value="1">Asr: standard (shadow ×1)</option><option value="2">Asr: Hanafi (shadow ×2)</option></select></div>
     <label class="prH">High-latitude rule <select id="prHigh"></select></label>
     <div id="prOut"></div><div id="prNext"></div>
-    <h2 class="sec"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</h2><div id="qbOut"></div>
+    <h2 class="sec"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</h2><button id="prQbUnlock" class="locked" hidden><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Show Qibla (needs a code)</button><div id="qbOut" class="qlock"></div>
     <h2 class="sec">Hijri date</h2><div id="hjOut"></div><div id="hjGrid"></div>
     <label class="hjC">Convert <input id="hjConv" placeholder="2024-08-05 or 1446-02-01" autocomplete="off"></label><div id="hjConvOut" aria-live="polite"></div>
-    <div class="stRow"><button id="prMapsBtn" aria-pressed="true" class="on" title="Qibla great circle on the globe and flat maps (plus the rhumb line on Mercator) and on the dome">Show Qibla on maps</button><button id="prClose">Close</button></div>
+    <div class="stRow"><button id="prMapsBtn" aria-pressed="true" class="on qlock" title="Qibla great circle on the globe and flat maps (plus the rhumb line on Mercator) and on the dome">Show Qibla on maps</button><button id="prClose">Close</button></div>
     <p class="src">Times for the observer's local solar day, shown in UTC with local mean solar time (UTC + longitude/15 h), not a time zone. "≈ rule" marks a time from the high-latitude rule, not the sun. Sun events: astronomy-engine. Hijri: Umm al-Qura table 1343–1500 AH (hijridate, MIT), algorithm ported from hijri-cli (Waqf Public License); arithmetic estimate outside the table.</p></div>
   <div id="brightPop" role="dialog" aria-label="Brightness" hidden><b><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Brightness</b>
     <label class="stSl"><span>Stars &amp; planets brightness</span><input id="stBright" type="range" min="0.3" max="3" step="0.05" value="1"><output id="stBrightV">100%</output></label>
@@ -1671,7 +1671,7 @@ function rhumb(lat,lon){const p1=lat*rad,p2=KAABA.lat*rad;let dl=(KAABA.lon-lon)
   const dpsi=Math.log(Math.tan(Math.PI/4+p2/2)/Math.tan(Math.PI/4+p1/2));return{brg:(Math.atan2(dl,dpsi)/rad+360)%360,dl,dpsi}}
 const prPole=()=>obs.lat>=89.99?'every direction is south':obs.lat<=-89.99?'every direction is north':null;
 /* the Qibla on the three maps: great circle (globe, Mercator, Gleason) plus the rhumb line on Mercator */
-function qiblaMaps(){const show=qbOn||(prayOn&&prMaps),key=show?`${obs.lat},${obs.lon}`:'';if(key===prMapKey&&(!show||prG))return;prMapKey=key;prGC=null;
+function qiblaMaps(){const show=qbOn||(prayOn&&prMaps&&qUnlocked()),key=show?`${obs.lat},${obs.lon}`:'';if(key===prMapKey&&(!show||prG))return;prMapKey=key;prGC=null;
   if(prG){for(const o of [...prG.children]){prG.remove(o);o.geometry.dispose();o.material.dispose()}prG.visible=false}
   for(const svg of [mS,gS])svg&&svg.selectAll('g.qibla').remove();if(!show)return;
   const o=[obs.lon,obs.lat],K=[KAABA.lon,KAABA.lat],q=qibla(obs.lat,obs.lon),N=Math.max(2,Math.ceil(q.c/rad)),ip=d3.geoInterpolate(o,K),gc=d3.range(N+1).map(i=>ip(i/N));
@@ -1687,7 +1687,7 @@ function qiblaMaps(){const show=qbOn||(prayOn&&prMaps),key=show?`${obs.lat},${ob
     if(q.km>=.5&&(key!=='merc'||Math.abs(obs.lat)<=84)){const om=xy(o);if(om)tag(g,om[0]+10,om[1]+18,pole?`Qibla: ${pole}`:key==='merc'?`Qibla: great circle ${q.brg.toFixed(1)}° · rhumb ${rh.brg.toFixed(1)}°`:`Qibla ${q.brg.toFixed(1)}° (great circle)`,'start',10,tf,th)}
     counterScale(g,zoomState[key].k)}}
 /* on the dome: from the zenith to the horizon at the Qibla bearing */
-function qiblaDome(){if(!(qbOn||(prayOn&&prMaps))||prPole())return;const q=qibla(obs.lat,obs.lon);if(q.km<.5)return;const [x,y]=dXY(0,q.brg);
+function qiblaDome(){if(!(qbOn||(prayOn&&prMaps&&qUnlocked()))||prPole())return;const q=qibla(obs.lat,obs.lon);if(q.km<.5)return;const [x,y]=dXY(0,q.brg);
   dctx.strokeStyle='#ffd36b';dctx.lineWidth=1.5;dctx.setLineDash([6,3]);dctx.beginPath();dctx.moveTo(DC,DC);dctx.lineTo(x,y);dctx.stroke();dctx.setLineDash([]);
   dctx.fillStyle='#ffd36b';dctx.fillRect(x-3.5,y-3.5,7,7);const [lx,ly]=dRadial(x,y,-24);dctx.font='600 9.5px system-ui';dctx.textAlign='center';dctx.textBaseline='middle';
   dctx.fillText(`Qibla ${q.brg.toFixed(0)}°`,lx,ly);dctx.textAlign='left';dctx.textBaseline='alphabetic'}
@@ -2371,6 +2371,7 @@ d3.json('./assets/countries-50m.json').then(w=>{
 }).catch(()=>$('#err').textContent='Map data did not load. Check the internet connection and reload.');
 
 
+function qUnlocked(){try{return localStorage.getItem('gvmg.qkey')==='042c11a9e610c975812a0398553983ffe41b880af90b7913d9ded628ec4f886e'}catch(e){return false}}
 /* ---------- code lock: Qibla and Qibla for capitals open only after the code; remembered on this device ----------
    The page only stores a SHA-256 hash of the code. This keeps the tabs closed for casual visitors; it is not real security
    (the site's code is public, so a determined person can get around it). */
@@ -2379,7 +2380,9 @@ d3.json('./assets/countries-50m.json').then(w=>{
   const LOCKED=['#hdrQibla','#hdrQc','#obsQibla'];
   const mark=()=>{for(const id of LOCKED){const b=$(id);if(!b)continue;const on=!unlocked();b.classList.toggle('locked',on);let l=b.querySelector('.lk');
     if(on&&!l)b.insertAdjacentHTML('beforeend','<svg class="ic lk" aria-hidden="true"><use href="#i-lock"/></svg>');if(!on&&l)l.remove();
-    b.title=(b.title||'').replace(/ \(needs a code\)$/,'')+(on?' (needs a code)':'')}};
+    b.title=(b.title||'').replace(/ \(needs a code\)$/,'')+(on?' (needs a code)':'')}
+    /* the Qibla part of the Prayer card */
+    const ok=unlocked();document.querySelectorAll('#prayCard .qlock').forEach(el=>el.hidden=!ok);$('#prQbUnlock').hidden=ok;prMapKey='x';qiblaMaps();if(typeof domeKey!=='undefined')domeKey=''};
   const dlg=$('#codeDlg'),inp=$('#codeIn'),err=$('#codeErr');let pending=null,back=null;
   const close=()=>{dlg.hidden=true;pending=null;inp.value='';err.textContent='';back?.focus?.()};
   window.qGate=(what,fn)=>{if(unlocked()){fn();return}pending=fn;back=document.activeElement;$('#codeWhat').textContent=`${what} needs a code.`;err.textContent='';dlg.hidden=false;inp.value='';setTimeout(()=>inp.focus(),0)};
@@ -2387,6 +2390,7 @@ d3.json('./assets/countries-50m.json').then(w=>{
     let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gvmg:'+v));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){err.textContent="This browser can't check the code here.";return}
     if(h!==HASH){err.textContent='That code is not right. Try again.';inp.select();return}
     try{localStorage.setItem(KEY,HASH)}catch(x){}const fn=pending;close();mark();fn&&fn()};
+  $('#prQbUnlock').onclick=()=>qGate('Qibla',()=>{});
   $('#codeCancel').onclick=close;dlg.addEventListener('click',e=>{if(e.target===dlg)close()});dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
   $('#hdrQibla').onclick=$('#obsQibla').onclick=()=>qbOn?setQibla(false):qGate('Qibla',()=>setQibla(true));
   $('#hdrQc').onclick=()=>qcOn?setQc(false):qGate('Qibla for capitals',()=>setQc(true));
