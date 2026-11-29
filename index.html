@@ -78,7 +78,7 @@
   #maps .panel > img { object-fit: cover; }
   #maps .card { scroll-margin-top: 96px; }
   @media (min-width: 1024px) and (max-width: 1279px) { #maps .panel { --p-h: 250px; } }
-  @media (max-width: 639px) { #maps .panel { --p-h: 160px; } #sky .frame { --ratio: 100%; } #sky .frame > img { object-position: 20% 50%; }
+  @media (max-width: 639px) { #maps .panel { --p-h: 160px; }
     .closing .close__word { white-space: normal; font-size: 34px; } }
   .nav__short { display: none; }
   @media (max-width: 1279px) { .nav .nav__long { display: none; } .nav .nav__short { display: inline; } }
@@ -87,6 +87,9 @@
   .contact-row .btn { gap: 10px; } .contact-row .ic { width: 22px; height: 22px; }
   /* the sky section's screen */
   #sky .frame { background: #070b14; }
+  .sky-frame { --ratio: 35.625%; margin-top: var(--s-7); }
+  .sky-frame > .sky-tall { display: none; }
+  @media (max-width: 639px) { .sky-frame { --ratio: 105%; } .sky-frame > .sky-wide { display: none; } .sky-frame > .sky-tall { display: block; } }
   /* the name across the wrap: 31 letters, set by hand per width */
   .closing .close__word { line-height: 1.1; padding-top: .08em; }
   @media (min-width: 640px) { .closing .close__word { font-size: clamp(30px, 6.1vw, 84px); white-space: nowrap; } }
@@ -174,13 +177,16 @@
 
   <section class="section ground-inverse" id="sky" aria-labelledby="sky-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
     <div class="wrap">
-      <div class="grid fill">
-        <div class="span-5 stack-5">
-          <h2 id="sky-h">Sky tools: eclipses, day, night and the Qibla</h2>
+      <div class="grid">
+        <h2 id="sky-h" class="span-5">Sky tools: eclipses, day, night and the Qibla</h2>
+        <div class="span-6 start-7 stack-5">
           <p class="t-lead">Run time forward and watch daylight, twilight and eclipse shadows sweep across all three maps. Pick your place for its sky dome, a ground view of the stars, weather, prayer times, the Qibla line and the Hijri date.</p>
           <p><a class="link" href="/app/">Open the map</a></p>
         </div>
-        <div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="/lp/img/day-night.jpg" alt="Sunlight and twilight bands on the globe, Mercator and the flat map at the same moment" loading="lazy" width="1600" height="740"></div>
+      </div>
+      <div class="frame frame--photo sky-frame">
+        <img class="frame__img sky-wide" src="/lp/img/day-night.jpg" alt="Sunlight and twilight bands on the globe, Mercator and the flat map side by side at the same moment" loading="lazy" width="1600" height="570">
+        <img class="frame__img sky-tall" src="/lp/img/day-night-tall.jpg" alt="Sunlight and twilight bands on the globe, Mercator and the flat map at the same moment" loading="lazy" width="800" height="840">
       </div>
     </div>
   </section>
