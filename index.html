@@ -2372,12 +2372,14 @@ d3.json('./assets/countries-50m.json').then(w=>{
 }).catch(()=>$('#err').textContent='Map data did not load. Check the internet connection and reload.');
 
 
-function qUnlocked(){try{return localStorage.getItem('gvmg.qkey')==='042c11a9e610c975812a0398553983ffe41b880af90b7913d9ded628ec4f886e'}catch(e){return false}}
-/* ---------- code lock: Qibla and Qibla for capitals open only after the code; remembered on this device ----------
+function qUnlocked(){try{return sessionStorage.getItem('gvmg.qkey')==='042c11a9e610c975812a0398553983ffe41b880af90b7913d9ded628ec4f886e'}catch(e){return false}}
+/* ---------- code lock: Qibla and Qibla for capitals open only after the code; asked again on every new visit ----------
    The page only stores a SHA-256 hash of the code. This keeps the tabs closed for casual visitors; it is not real security
    (the site's code is public, so a determined person can get around it). */
 {const HASH='042c11a9e610c975812a0398553983ffe41b880af90b7913d9ded628ec4f886e',KEY='gvmg.qkey';
-  const unlocked=()=>{try{return localStorage.getItem(KEY)===HASH}catch(e){return false}};
+  /* the unlock lasts only for this visit (this tab); an older saved unlock is removed */
+  try{localStorage.removeItem(KEY)}catch(e){}
+  const unlocked=()=>{try{return sessionStorage.getItem(KEY)===HASH}catch(e){return false}};
   const LOCKED=['#hdrQibla','#hdrQc','#obsQibla'];
   const mark=()=>{for(const id of LOCKED){const b=$(id);if(!b)continue;const on=!unlocked();b.classList.toggle('locked',on);let l=b.querySelector('.lk');
     if(on&&!l)b.insertAdjacentHTML('beforeend','<svg class="ic lk" aria-hidden="true"><use href="#i-lock"/></svg>');if(!on&&l)l.remove();
@@ -2390,7 +2392,7 @@ function qUnlocked(){try{return localStorage.getItem('gvmg.qkey')==='042c11a9e61
   $('#codeForm').onsubmit=async e=>{e.preventDefault();const v=inp.value.trim().toLowerCase();if(!v){err.textContent='Type the code.';return}
     let h='';try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gvmg:'+v));h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(x){err.textContent="This browser can't check the code here.";return}
     if(h!==HASH){err.textContent='That code is not right. Try again.';inp.select();return}
-    try{localStorage.setItem(KEY,HASH)}catch(x){}const fn=pending;close();mark();fn&&fn()};
+    try{sessionStorage.setItem(KEY,HASH)}catch(x){}const fn=pending;close();mark();fn&&fn()};
   $('#prQbUnlock').onclick=()=>qGate('Qibla',()=>{});
   $('#codeCancel').onclick=close;dlg.addEventListener('click',e=>{if(e.target===dlg)close()});dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
   $('#hdrQibla').onclick=$('#obsQibla').onclick=()=>qbOn?setQibla(false):qGate('Qibla',()=>setQibla(true));
