@@ -183,7 +183,8 @@ main.sunon,main.rulon{padding-right:140px}
 main.all #issCard{bottom:14px}
 #issMore{display:none;background:none;border:0;color:#7fb0ff;padding:4px 0 0;font-size:12px;text-decoration:underline}
 @media(max-width:600px){#issCard{left:auto;right:10px;top:10px;bottom:auto;width:min(250px,calc(100% - 20px));padding:8px 10px;max-height:calc(100% - 20px);overflow:auto}#issCard p,#issCard .isstime{display:none}#issCard.open p{display:block}#issCard.open .isstime{display:grid}#issMore{display:inline-block}}
-#contactLink{margin-left:auto;color:#7fd0ff;font-size:12.5px;text-decoration:none;border:1px solid #2b5a7e;border-radius:8px;padding:5px 10px;white-space:nowrap}#contactLink:hover{background:#12304a}
+#socialLinks{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}#tiktokLink{color:#ff8fb1;font-size:12.5px;text-decoration:none;border:1px solid #6e2d48;border-radius:8px;padding:5px 10px;white-space:nowrap}#tiktokLink:hover{background:#3a1526}
+#contactLink{color:#7fd0ff;font-size:12.5px;text-decoration:none;border:1px solid #2b5a7e;border-radius:8px;padding:5px 10px;white-space:nowrap}#contactLink:hover{background:#12304a}
 #err{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:#ff9a9a;z-index:20;text-align:center}
 #wxCard{position:absolute;left:14px;bottom:14px;width:330px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#06101cf4;border:1px solid #6fc3ff;border-radius:10px;padding:10px 12px;display:none;z-index:46;font-size:12px}
 #prayCard{position:absolute;right:14px;bottom:14px;width:340px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#071a12f4;border:1px solid #ffd36b;border-radius:10px;padding:10px 12px;display:none;z-index:47;font-size:12px;font-variant-numeric:tabular-nums}
@@ -347,7 +348,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
   <button id="play">▶ Play</button>
   <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Flight progress">
   <div id="read"></div>
-  <a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram">✉ Contact us on Telegram</a>
+  <span id="socialLinks"><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram">✉ Contact us on Telegram</a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok">♪ Follow us on TikTok</a></span>
 </footer>
 
 <!--SWE--><script data-local-swe src="./swe/stellarium-web-engine.js"></script>
