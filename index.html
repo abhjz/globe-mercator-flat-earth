@@ -19,8 +19,12 @@ body{background:#070b14;color:#e8eefc;font:14px/1.4 -apple-system,Segoe UI,sans-
 header,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#0d1424}
 footer{padding-block:6px}
 h1{font-size:15px;margin-right:auto}
-button{background:#18233b;color:#e8eefc;border:1px solid #2b3a5e;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
-button.on{background:#2f6bff;border-color:#2f6bff}
+button{background:#18233b;color:#e8eefc;border:1px solid #2b3a5e;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out}
+button:hover{background:#22305a}button.on:hover{background:#2a5ee8}
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em;margin-right:5px;flex:none}
+::selection{background:#2559d9;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+button.on{background:#2559d9;border-color:#2559d9}
 [hidden]{display:none!important}
 .dd{position:relative}
 .dd>summary{list-style:none;cursor:pointer;background:#18233b;border:1px solid #2b3a5e;border-radius:8px;padding:6px 12px;user-select:none;white-space:nowrap}
@@ -31,7 +35,7 @@ button.on{background:#2f6bff;border-color:#2f6bff}
 .ddm button{text-align:left;width:100%}
 .ddh{font-size:11px;color:#8ea0c8;text-transform:uppercase;letter-spacing:.07em;padding:4px 2px 0}
 #flAllOff{margin-top:4px;font-size:12px;color:#b9c8ea}
-#lpStat{display:flex;flex-direction:column;font-size:11.5px;line-height:1.3;color:#bdf7e2;max-width:300px}#lpStat[hidden]{display:none}#lpStat small{font-size:10px;color:#7d8fb3}#lpStat.err #lpTxt{color:#ffcf9a}
+#lpStat{display:flex;flex-direction:column;font-size:12px;line-height:1.3;color:#bdf7e2;max-width:300px}#lpStat[hidden]{display:none}#lpStat small{font-size:11px;color:#7d8fb3}#lpStat.err #lpTxt{color:#ffcf9a}
 #ddFlights .ddm{left:auto;right:0}
 .tools.omo-off{display:none!important}
 button:disabled{opacity:.4;cursor:not-allowed}
@@ -48,29 +52,29 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:1fr;gap:6px;padding:
 main.all{grid-template-columns:repeat(var(--cols,3),1fr)}
 main.hide-omo .omo{display:none}
 #plCard{position:absolute;right:14px;bottom:56px;width:min(290px,calc(100% - 28px));background:#120d06f2;border:1px solid #f3d7a8;border-radius:10px;padding:10px 12px;display:none;z-index:8;font-size:12px;max-height:calc(100% - 90px);overflow:auto}
-#plCard>b{color:#f3d7a8;font-size:13px}#plSpan{flex:1;background:#0a1020;color:#e8eefc;border:1px solid #5a4a30;border-radius:6px;font-size:11.5px}#plCard .plPick{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.plPick button{font-size:11px;padding:3px 7px}.plPick button.on{background:#3a2c12;border-color:#f3d7a8;color:#fff3dc}
-#plPathNote{font-size:11px;color:#cdbf9f;margin-top:6px;line-height:1.4}#plInfo{margin-top:6px;line-height:1.5;color:#e8dcc6}#plCard .src{font-size:10.5px;color:#a89c86;margin:6px 0 0}
+#plCard>b{color:#f3d7a8;font-size:13px}#plSpan{flex:1;background:#0a1020;color:#e8eefc;border:1px solid #5a4a30;border-radius:6px;font-size:12px}#plCard .plPick{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.plPick button{font-size:11px;padding:3px 7px}.plPick button.on{background:#3a2c12;border-color:#f3d7a8;color:#fff3dc}
+#plPathNote{font-size:11px;color:#cdbf9f;margin-top:6px;line-height:1.4}#plInfo{margin-top:6px;line-height:1.5;color:#e8dcc6}#plCard .src{font-size:12px;color:#a89c86;margin:6px 0 0}
 main.sunon #plCard,main.rulon #plCard{right:150px}main.st-on #plCard{right:330px}main.sunon.st-on #plCard,main.rulon.st-on #plCard{right:466px}
 #starCard{position:absolute;right:14px;bottom:56px;width:min(300px,calc(100% - 28px));background:#0b1020f2;border:1px solid #9fb6ff;border-radius:10px;padding:10px 12px;display:none;z-index:8;font-size:12px;max-height:calc(100% - 90px);overflow:auto}
-main.sunon #starCard,main.rulon #starCard{right:150px}#starCard>b{color:#dfe6ff;font-size:13px}.stRow{display:flex;gap:4px;margin-top:6px}.stRow button{flex:1;font-size:11.5px;padding:4px 6px}#starCard .stSl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:8px;font-size:11.5px;color:#cfd8ea}.stSl input{grid-column:1/3;width:100%;accent-color:#9fb6ff}.stSl output{color:#9fb6ff;font-variant-numeric:tabular-nums}
-#stInfo{margin-top:6px;line-height:1.45;color:#cfd8ea}#starCard .src{font-size:10.5px;color:#8f98aa;margin:6px 0 0}
+main.sunon #starCard,main.rulon #starCard{right:150px}#starCard>b{color:#dfe6ff;font-size:13px}.stRow{display:flex;gap:4px;margin-top:6px}.stRow button{flex:1;font-size:12px;padding:4px 6px}#starCard .stSl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:8px;font-size:12px;color:#cfd8ea}.stSl input{grid-column:1/3;width:100%;accent-color:#9fb6ff}.stSl output{color:#9fb6ff;font-variant-numeric:tabular-nums}
+#stInfo{margin-top:6px;line-height:1.45;color:#cfd8ea}#starCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}
 #domeCard{position:absolute;left:14px;bottom:14px;width:330px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#070b16f4;border:1px solid #7dffb0;border-radius:10px;padding:10px 12px;display:none;z-index:45;font-size:12px}
-#domeCard>b{color:#bfffd9;font-size:13px}#domeWhen{color:#9fb2dd;font-size:11.5px;margin-top:2px}#domeCv{width:300px;height:300px;display:block;margin:6px auto 2px}
+#domeCard>b{color:#bfffd9;font-size:13px}#domeWhen{color:#9fb2dd;font-size:12px;margin-top:2px}#domeCv{width:300px;height:300px;display:block;margin:6px auto 2px}
 #domeStrip{width:300px;height:22px;display:block;margin:6px auto 4px;cursor:ew-resize;border-radius:4px}#domeStrip:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .domeH{display:block;font-size:11px;color:#9fb2dd;margin:4px 0}.domeH input{width:56px;background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:5px;padding:2px 4px}
-#domeOut{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px;line-height:1.35}#domeOut div:nth-child(odd){color:#9fb2dd}#domeCard .src{font-size:10.5px;color:#8f98aa;margin:6px 0 0}
+#domeOut{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;line-height:1.35}#domeOut div:nth-child(odd){color:#9fb2dd}#domeCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}
 #domeSunBtn.on{background:#5a4510;border-color:#ffd36b;color:#ffe9a8}
 #mphCard{position:absolute;left:14px;top:62px;width:min(318px,calc(100% - 28px));background:#0e1424f2;border:1px solid #cfd2dc;border-radius:10px;padding:10px 12px;display:none;z-index:9;font-size:12px;font-variant-numeric:tabular-nums;max-height:calc(100% - 80px);overflow:auto}
 #mphCard>b{color:#eceef5;font-size:13px}main.sunon #mphCard{left:auto;right:150px;top:auto;bottom:14px}
 .mphTop{display:flex;gap:12px;align-items:center;margin:8px 0}#mphTxt{line-height:1.5}#mphTxt b{font-size:15px;color:#fff}
 #mphNext{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:4px 0 8px;color:#cfd6e6}#mphNext span:nth-child(odd){color:#9aa3b8}
 .mphNav{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.mphNav button{padding:1px 9px}#mphMonth{font-weight:600;color:#eceef5}
-#mphCal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}#mphCal .dh{font-size:10px;color:#8f98aa}
-#mphCal button{display:flex;flex-direction:column;align-items:center;padding:2px 0 1px;border-radius:6px;background:transparent;border:1px solid transparent;font-size:10px;color:#cfd6e6;min-height:38px}
+#mphCal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}#mphCal .dh{font-size:11px;color:#8f98aa}
+#mphCal button{display:flex;flex-direction:column;align-items:center;padding:2px 0 1px;border-radius:6px;background:transparent;border:1px solid transparent;font-size:11px;color:#cfd6e6;min-height:38px}
 #mphCal button:hover{border-color:#5a6680}#mphCal button.sel{border-color:#ffd76a;background:#2a2410}#mphCal button.key{color:#ffd76a;font-weight:700}
-#mphCard .src{font-size:10.5px;color:#8f98aa;margin:6px 0 0}
+#mphCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}
 #eclCard{position:absolute;left:14px;top:62px;width:min(310px,calc(100% - 28px));background:#120d1cf2;border:1px solid #b48cff;border-radius:10px;padding:10px 12px;display:none;z-index:9;font-size:12px;font-variant-numeric:tabular-nums;max-height:calc(100% - 80px);overflow:auto}
-#eclCard b{color:#d9c4ff;font-size:13px}#eclCard p{margin:6px 0 0;color:#cbc3dc;line-height:1.4}#eclCard .src{font-size:10.5px;color:#9a90b0}
+#eclCard b{color:#d9c4ff;font-size:13px}#eclCard p{margin:6px 0 0;color:#cbc3dc;line-height:1.4}#eclCard .src{font-size:12px;color:#9a90b0}
 #eclNow{margin:6px 0;line-height:1.45}#eclInset{margin:4px 0}.eclJump{display:flex;flex-wrap:wrap;gap:4px}.eclJump button{font-size:11px;padding:3px 6px}
 main.sunon #eclCard{top:auto;bottom:52px}
 #sunCard{position:absolute;left:14px;top:62px;width:min(300px,calc(100% - 28px));background:#1c1608f2;border:1px solid #ffc94d;border-radius:10px;padding:10px 12px;display:none;z-index:8;font-size:12px;font-variant-numeric:tabular-nums}
@@ -80,7 +84,7 @@ main.sunon #eclCard{top:auto;bottom:52px}
 #sunCard p{color:#e6d6ae;margin-top:5px}
 #sunCard a{color:#ffd76a}
 #sunAtPlane{margin-top:4px}
-#sunCard details.about{margin-top:6px;color:#e6d6ae}#sunCard details.about summary{cursor:pointer;color:#ffd76a;font-size:11.5px;width:max-content}#sunCard details.about[open] summary{margin-bottom:4px}
+#sunCard details.about{margin-top:6px;color:#e6d6ae}#sunCard details.about summary{cursor:pointer;color:#ffd76a;font-size:12px;width:max-content}#sunCard details.about[open] summary{margin-bottom:4px}
 @media(max-width:600px){#sunCard{top:auto;bottom:56px;left:10px;right:10px;width:auto;padding:7px 10px}#sunCard p{display:none}}
 .card{position:absolute}
 #obsCard{right:14px;top:14px;width:min(330px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:#0c1d14f2;border:1px solid #3ddc84;border-radius:10px;padding:10px 12px;z-index:9;font-size:12px}
@@ -105,11 +109,11 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 .gctl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .gctl button{font-size:12px;padding:4px 9px;background:#101a30e6}
 .gsep{width:10px}
-#smRead{font-size:10.5px;line-height:1.35;background:#0b1730dd;border:1px solid #2a3a5c;border-radius:7px;padding:5px 6px;color:#cfd8ea}#smRead b{font-weight:600}
+#smRead{font-size:12px;line-height:1.35;background:#0b1730dd;border:1px solid #2a3a5c;border-radius:7px;padding:5px 6px;color:#cfd8ea}#smRead b{font-weight:600}
 #ruler{position:absolute;right:10px;top:14px;bottom:14px;width:118px;z-index:5;display:flex;flex-direction:column;gap:8px;font-variant-numeric:tabular-nums}
 #ruler[hidden]{display:none!important}
 .rmodes{display:flex;gap:4px;justify-content:center}
-.rspeed{display:flex;flex-direction:column;gap:2px;font-size:10px;color:#8f98aa;text-align:center}.rspeed select{background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:11px;padding:3px 2px;width:100%}
+.rspeed{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#8f98aa;text-align:center}.rspeed select{background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:11px;padding:3px 2px;width:100%}
 .rmodes button{font-size:11px;padding:3px 8px}
 .rtrack{position:relative;flex:1;cursor:ns-resize;touch-action:none;outline:none;margin-block:10px}
 .rtrack:focus-visible{box-shadow:0 0 0 2px #fff}
@@ -134,6 +138,8 @@ main.sunon,main.rulon{padding-right:140px}
 #hoverTip b{font-size:13px}
 #hoverTip .sub{color:#b9c8ea}
 #hoverRing{position:absolute;z-index:11;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000;display:none}
+@media(max-width:600px){header{gap:6px;padding:8px 10px}header h1{font-size:13px;flex-basis:100%;margin:0}header button,.dd>summary{padding:5px 9px;font-size:13px}.grp>.gl{display:none}footer{padding:4px 10px}#socialLinks a{padding:4px 8px;font-size:12px}.card{max-height:calc(100% - 20px)!important}}
+@media(pointer:coarse){.card button,.zoomctl button,.ddm button{min-height:36px}}
 @media(max-width:900px){main.all{grid-template-columns:1fr;grid-template-rows:repeat(var(--cols,3),1fr)}}
 .panel{position:relative;min-height:0;min-width:0;border:1px solid #1c2844;border-radius:10px;overflow:hidden;display:none;background:#050912}
 .panel.show{display:block}
@@ -146,9 +152,9 @@ main.sunon,main.rulon{padding-right:140px}
 .zoomctl{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;z-index:4}
 .zoomctl button{min-width:34px;padding:4px 10px;font-size:15px;line-height:1.2}
 .zoomctl button[data-z=reset],.zoomctl button[data-z=bright]{font-size:12px}
-.zoomctl button[data-z=bright][aria-expanded=true]{background:#2f6bff;border-color:#2f6bff}
+.zoomctl button[data-z=bright][aria-expanded=true]{background:#2559d9;border-color:#2559d9}
 #brightPop{position:absolute;z-index:70;width:250px;background:#0b1020f7;border:1px solid #9fb6ff;border-radius:10px;padding:10px 12px;font-size:12px;box-shadow:0 10px 30px #000b}#brightPop>b{color:#dfe6ff;font-size:13px}
-#brightPop .stSl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:8px;font-size:11.5px;color:#cfd8ea}#brightPop .stSl input{grid-column:1/3;width:100%;accent-color:#9fb6ff}#brightPop .stSl output{color:#9fb6ff;font-variant-numeric:tabular-nums}
+#brightPop .stSl{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:8px;font-size:12px;color:#cfd8ea}#brightPop .stSl input{grid-column:1/3;width:100%;accent-color:#9fb6ff}#brightPop .stSl output{color:#9fb6ff;font-variant-numeric:tabular-nums}
 #merc,#gleason{touch-action:none;cursor:grab}
 #merc:active,#gleason:active{cursor:grabbing}
 #merc *,#gleason *{vector-effect:non-scaling-stroke}
@@ -192,33 +198,34 @@ body.focus>header,body.focus>footer{display:none!important}
 #wxCard{position:absolute;left:14px;bottom:14px;width:330px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#06101cf4;border:1px solid #6fc3ff;border-radius:10px;padding:10px 12px;display:none;z-index:46;font-size:12px}
 #prayCard{position:absolute;right:14px;bottom:14px;width:340px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#071a12f4;border:1px solid #ffd36b;border-radius:10px;padding:10px 12px;display:none;z-index:47;font-size:12px;font-variant-numeric:tabular-nums}
 main.sunon #prayCard,main.rulon #prayCard{right:150px}
-#prayCard>b{color:#ffe9a8;font-size:13px}#prWhen{color:#9fb2dd;font-size:11.5px;margin-top:2px}#prayCard h4{font-size:12px;color:#ffe9a8;margin:9px 0 3px}
-#prayCard .prSel{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}#prayCard select,#prayCard input{background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:11.5px;padding:3px 4px;width:100%;min-width:0}
+#prayCard>b{color:#ffe9a8;font-size:13px}#prWhen{color:#9fb2dd;font-size:12px;margin-top:2px}#prayCard h2.sec{font-size:12px;color:#ffe9a8;margin:9px 0 3px}
+#prayCard .prSel{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}#prayCard select,#prayCard input{background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:12px;padding:3px 4px;width:100%;min-width:0}
 #prayCard label.prH{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;margin-top:4px;font-size:11px;color:#9fb2dd}
-#prOut,#qbOut,#hjOut{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px;line-height:1.35;margin-top:6px}#prOut>div:nth-child(odd),#qbOut>div:nth-child(odd),#hjOut>div:nth-child(odd){color:#9fb2dd}
-#prOut .now{color:#ffd36b!important;font-weight:700}#prOut .ls{color:#8fa0bf;font-size:10.5px}#prOut .rl{color:#ffb86b;font-size:10.5px}#prNext{margin-top:4px;color:#7dffb0;font-weight:600}
+#prOut,#qbOut,#hjOut{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;line-height:1.35;margin-top:6px}#prOut>div:nth-child(odd),#qbOut>div:nth-child(odd),#hjOut>div:nth-child(odd){color:#9fb2dd}
+#prOut .now{color:#ffd36b!important;font-weight:700}#prOut .ls{color:#8fa0bf;font-size:12px}#prOut .rl{color:#ffb86b;font-size:12px}#prNext{margin-top:4px;color:#7dffb0;font-weight:600}
 #hjGrid .hh{display:flex;align-items:center;justify-content:space-between;margin:6px 0 3px}#hjGrid .hh button{padding:1px 9px}#hjGrid .hh span{font-size:11px;color:#e8eefc}
-#hjGrid .hg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:10.5px}#hjGrid .hg b{font-size:9.5px;color:#8f98aa;font-weight:400}#hjGrid .hg span{border:1px solid transparent;border-radius:5px;padding:1px 0}#hjGrid .hg span i{display:block;font-style:normal;font-size:8.5px;color:#8f98aa}#hjGrid .hg span.today{border-color:#ffd36b;background:#2a2410}
-#prayCard .hjC{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;margin-top:6px;font-size:11px;color:#9fb2dd}#hjConvOut{font-size:11.5px;margin-top:3px;min-height:1em}
-#prayCard .src{font-size:10.5px;color:#8f98aa;margin:6px 0 0}#prMapsBtn.on{background:#3a2c0a;border-color:#ffd36b;color:#ffe9a8}
-#sunWhen small.hjSun{font-size:10.5px;color:#e6d6ae;font-weight:400}
+#hjGrid .hg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px}#hjGrid .hg b{font-size:11px;color:#8f98aa;font-weight:400}#hjGrid .hg span{border:1px solid transparent;border-radius:5px;padding:1px 0}#hjGrid .hg span i{display:block;font-style:normal;font-size:11px;color:#8f98aa}#hjGrid .hg span.today{border-color:#ffd36b;background:#2a2410}
+#prayCard .hjC{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;margin-top:6px;font-size:11px;color:#9fb2dd}#hjConvOut{font-size:12px;margin-top:3px;min-height:1em}
+#prayCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}#prMapsBtn.on{background:#3a2c0a;border-color:#ffd36b;color:#ffe9a8}
+#sunWhen small.hjSun{font-size:12px;color:#e6d6ae;font-weight:400}
 /* keep the bottom cards above each map's zoom buttons and the globe's camera buttons (and above the ground view's control bar) */
 #wxCard,#prayCard,#domeCard{bottom:58px;max-height:calc(100% - 72px)}
 /* ground view open: keep the bottom cards above its control bar */
 main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCard,main:has(#ground:not([hidden])) #domeCard{bottom:calc(var(--gctl,40px) + 18px);max-height:calc(100% - var(--gctl,40px) - 32px)}
 #qbCard{position:absolute;left:14px;top:14px;width:320px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow:auto;background:#1a1405f4;border:1px solid #ffd36b;border-radius:10px;padding:10px 12px;display:none;z-index:44;font-size:12px;font-variant-numeric:tabular-nums}
-#qbCard>b{color:#ffe9a8;font-size:13px}#qbWhen{color:#c9b98f;font-size:11.5px;margin-top:2px}#qbInfo{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:8px;line-height:1.35}#qbInfo>div:nth-child(odd){color:#c9b98f}#qbInfo .big{font-size:18px;font-weight:700;color:#ffd36b}
-#qbCard .src{font-size:10.5px;color:#a89c86;margin:6px 0 0}#obsQibla.on{background:#3a2c0a;border-color:#ffd36b;color:#ffe9a8}
+#qbCard>b{color:#ffe9a8;font-size:13px}#qbWhen{color:#c9b98f;font-size:12px;margin-top:2px}#qbInfo{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:8px;line-height:1.35}#qbInfo>div:nth-child(odd){color:#c9b98f}#qbInfo .big{font-size:18px;font-weight:700;color:#ffd36b}
+#qbCard .src{font-size:12px;color:#a89c86;margin:6px 0 0}#obsQibla.on{background:#3a2c0a;border-color:#ffd36b;color:#ffe9a8}
 #wxCard.besideDome{left:358px}@media(max-width:760px){#wxCard.besideDome{left:14px}}
-#wxCard>b{color:#bfe3ff;font-size:13px}#wxWhen{color:#9fb2dd;font-size:11.5px;margin-top:2px}
-#wxCard .wxModelRow{display:flex;gap:4px;margin-top:6px;align-items:center}#wxCard select{flex:1;background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:11.5px;padding:3px 4px}#wxReload{font-size:12px;padding:3px 8px}
-#wxOut{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:11.5px;line-height:1.35;margin-top:6px}#wxOut>div:nth-child(odd){color:#9fb2dd}.wxErr{color:#ffcf7a}
+#wxCard>b{color:#bfe3ff;font-size:13px}#wxWhen{color:#9fb2dd;font-size:12px;margin-top:2px}
+#wxCard .wxModelRow{display:flex;gap:4px;margin-top:6px;align-items:center}#wxCard select{flex:1;background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:6px;font-size:12px;padding:3px 4px}#wxReload{font-size:12px;padding:3px 8px}
+#wxOut{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px;line-height:1.35;margin-top:6px}#wxOut>div:nth-child(odd){color:#9fb2dd}.wxErr{color:#ffcf7a}
 #wxChart{width:300px;height:100px;display:block;margin:7px auto 2px;border-radius:6px;cursor:ew-resize;touch-action:none;outline:none}#wxChart:focus-visible{box-shadow:0 0 0 2px #fff}
-#wxDays{display:grid;grid-template-columns:auto auto 1fr auto;gap:1px 8px;font-size:11.5px;margin-top:6px;font-variant-numeric:tabular-nums}#wxDays>div{cursor:pointer;padding:1px 0}#wxDays>div.sel{color:#ffd36b}#wxDays .lo{color:#8fa3c8}#wxDays .rain{color:#7fb8ff}
-#wxCard .src{font-size:10.5px;color:#8f98aa;margin:6px 0 0}#wxCard .src a{color:#9fd0ff}
+#wxDays{display:grid;grid-template-columns:auto auto 1fr auto;gap:1px 8px;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}#wxDays>div{cursor:pointer;padding:1px 0}#wxDays>div.sel{color:#ffd36b}#wxDays .lo{color:#8fa3c8}#wxDays .rain{color:#7fb8ff}
+#wxCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}#wxCard .src a{color:#9fd0ff}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-dome" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0z"/><path d="M12 9v4"/><path d="M2.5 20h19"/></symbol><symbol id="i-cloudsun" viewBox="0 0 24 24"><path d="M7.5 19h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7.5 19z"/><path d="M16 3.5v1.5M20.8 5.6l-1.1 1.1M22.5 10H21"/></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><path d="M6 20v-6a6 6 0 0 1 12 0v6z"/><path d="M12 6V3.5"/><path d="M3.5 20h17"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></symbol><symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13 21 3"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.6 2.6 2.6 4 5 4"/></symbol><symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M3 15h18"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 19z"/></symbol><symbol id="i-eclipse" viewBox="0 0 24 24"><circle cx="10" cy="12" r="7"/><circle cx="14.5" cy="12" r="6" fill="#0b0f1c"/></symbol></svg>
 <header>
   <h1>Globe vs Mercator vs Flat earth</h1>
   <details class="dd" id="ddMap"><summary><span class="gl">Map</span> <span id="ddMapLabel">Globe</span> ▾</summary>
@@ -228,7 +235,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
     <div class="ddm" role="group" aria-label="Flight paths"><button id="trackBtn" class="tog" aria-pressed="false" style="--c:#ffb000">One More Orbit</button><button id="fbtn-pa" class="tog" aria-pressed="false" style="--c:#ff1a1a">Pan Am 50</button><button id="fbtn-la" class="tog" aria-pressed="false" style="--c:#c77dff">LA801</button><button id="fbtn-ek" class="tog" aria-pressed="false" style="--c:#7fa8ff">EK416</button><button id="fbtn-qf" class="tog" aria-pressed="false" style="--c:#ffe14d">QF646</button><button id="fbtn-sa" class="tog" aria-pressed="false" style="--c:#f4f4f4">SA281</button><button id="fbtn-s2" class="tog" aria-pressed="false" style="--c:#ff6ec7">SA226</button><button id="fbtn-a7" class="tog" aria-pressed="false" style="--c:#c6ff3d">A77i 01</button>
       <button id="flAllOff">Hide all flights</button></div></details>
   <button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer">Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer">Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details">Qibla</button>
-  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><button id="barsBtn" aria-pressed="false" title="Hide the title, tools and bottom bar so the maps fill the page">▭ Hide bars</button><button id="fsBtn" aria-pressed="false" title="Full screen (Esc to leave)">⛶ Full screen</button>
+  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><button id="barsBtn" aria-pressed="false" title="Hide the title, tools and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg>Hide bars</button><button id="fsBtn" aria-pressed="false" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg>Full screen</button>
   <div class="grp" role="group" aria-label="Tools"><span class="gl">Tools</span>
     <button id="sunBtn" aria-pressed="false">Day &amp; night</button><button id="smBtn" aria-pressed="false" title="Show where the Sun and the Moon are overhead at the chosen date and time">Sun &amp; Moon</button><button id="plBtn" aria-pressed="false" title="Mercury, Venus, Mars, Jupiter and Saturn for the chosen time">Planets</button><button id="starBtn" aria-pressed="false" title="Real stars for the chosen time: on the sky, or where each one is overhead">Stars</button><button id="mphBtn" aria-pressed="false" title="Moon phase for the chosen date, with the month calendar">Moon phases</button><button id="obsBtn" aria-pressed="false">Ground view</button><button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button></div>
   <div class="legend" style="width:100%"><span id="legend"></span><span id="leg-la" hidden><s style="background:#c77dff"></s>LA801 · LATAM Santiago → Auckland, 28–29 Nov 2026 (approximate)</span><span id="leg-ek" hidden><s style="background:#7fa8ff"></s>EK416 · Emirates Dubai → Sydney, 28–29 Nov 2026 (approximate)</span><span id="leg-qf" hidden><s style="background:#ffe14d"></s>QF646 · Qantas Perth → Sydney, 28 Nov 2026 (great-circle route)</span><span id="leg-sa" hidden><s style="background:#f4f4f4"></s>SA281 · South African Airways Perth → Johannesburg, 27–28 Nov 2026 (great-circle route)</span><span id="leg-s2" hidden><s style="background:#ff6ec7"></s>SA226 · South African Airways Cape Town → São Paulo, 28 Nov 2026 (great-circle route)</span><span id="leg-a7" hidden><s style="background:#c6ff3d"></s>A77i 01 · Cairo → Dubai → London → Shanghai → Sydney (great-circle legs)</span><span id="leg-pa" hidden><s style="background:#ff1a1a"></s>Pan Am Flight 50 · 747SP pole-to-pole, 28–30 Oct 1977 · 54 h 07 min 12 s</span></div>
@@ -236,50 +243,50 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
 <main id="main">
   <div class="panel show" id="p-globe">
     <div class="cap"><b>Globe</b>True shape. Drag to rotate; scroll, pinch or + to zoom.</div>
-    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button data-z="bright" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness">☀ Brightness</button></div>
+    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button data-z="bright" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Brightness</button></div>
     <div id="labels"></div>
     <div class="tools"><button data-cam="-80,28">Start</button><button data-cam="20,89">North Pole</button><button data-cam="20,-89">South Pole</button><button data-cam="65,5">Asia side</button><button id="follow" class="on">Follow plane</button></div>
   </div>
-  <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button data-z="bright" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness">☀ Brightness</button></div></div>
-  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button data-z="bright" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness">☀ Brightness</button></div></div>
-  <div id="obsCard" class="card" hidden aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide observer details">–</button><b>📍 Observer · place, date and time</b>
+  <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button data-z="bright" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Brightness</button></div></div>
+  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button data-z="bright" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Brightness</button></div></div>
+  <div id="obsCard" class="card" hidden aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide observer details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Observer · place, date and time</b>
     <div class="ofield"><label for="obsCity">Place</label><select id="obsCity"><option value="">Choose a city…</option><option value="25.2048,55.2708">Dubai</option><option value="24.4539,54.3773">Abu Dhabi</option><option value="24.7136,46.6753">Riyadh</option><option value="21.3891,39.8579">Mecca</option><option value="30.0444,31.2357">Cairo</option><option value="19.076,72.8777">Mumbai</option><option value="1.3521,103.8198">Singapore</option><option value="31.2304,121.4737">Shanghai</option><option value="35.6762,139.6503">Tokyo</option><option value="55.7558,37.6173">Moscow</option><option value="51.1694,71.4491">Astana</option><option value="51.5072,-0.1276">London</option><option value="48.8566,2.3522">Paris</option><option value="64.1466,-21.9426">Reykjavík</option><option value="69.6492,18.9553">Tromsø</option><option value="78.2232,15.6267">Longyearbyen (Svalbard)</option><option value="90,0">North Pole</option><option value="40.7128,-74.006">New York</option><option value="34.0522,-118.2437">Los Angeles</option><option value="28.5729,-80.649">Kennedy Space Center</option><option value="-23.5505,-46.6333">São Paulo</option><option value="-33.4489,-70.6693">Santiago</option><option value="-53.1638,-70.9171">Punta Arenas</option><option value="-54.8019,-68.303">Ushuaia</option><option value="-33.9249,18.4241">Cape Town</option><option value="-26.2041,28.0473">Johannesburg</option><option value="-20.1609,57.5012">Port Louis (Mauritius)</option><option value="-31.9523,115.8613">Perth</option><option value="-33.8688,151.2093">Sydney</option><option value="-36.8485,174.7633">Auckland</option><option value="-77.8419,166.6863">McMurdo Station</option><option value="-90,0">South Pole (Amundsen–Scott)</option></select></div>
     <div class="ofield two"><span><label for="obsLat">Latitude (°N +, °S −)</label><input id="obsLat" type="number" step="0.0001" min="-90" max="90" value="25.2048"></span><span><label for="obsLon">Longitude (°E +, °W −)</label><input id="obsLon" type="number" step="0.0001" min="-180" max="180" value="55.2708"></span></div>
     <div class="row"><button id="obsSet">Set location</button><button id="obsPick" aria-pressed="false">Pick on map</button><button id="obsPlane">Plane position</button></div>
     <div class="ofield"><label for="obsTime">Date and time (UTC)</label><input id="obsTime" type="datetime-local" step="60"></div>
     <div class="row"><button id="obsTimeSet">Use this time</button><button id="obsNow">Now</button></div>
     <div id="obsInfo"></div>
-    <div class="row"><button id="obsView" class="on">View ground</button><button id="obsDome" title="All-sky dome for this place and time, with an optional sun path">🔭 Dome</button><button id="obsWx" aria-pressed="false" title="Hourly model forecast for this place (Open-Meteo)">🌦 Weather</button><button id="obsPray" aria-pressed="false" title="Prayer times, Qibla direction and the Hijri date for this place">🕌 Prayer</button><button id="obsRemove" title="Remove the observer point and close its cards">✕ Remove observer</button><button id="obsQibla" aria-pressed="false" title="Draw the direction from this place to the Kaaba in Makkah on all three maps">🕋 Qibla</button></div></div>
-  <div id="domeCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide sky dome">–</button><b>🔭 Sky dome · <span id="domeWhere"></span></b>
+    <div class="row"><button id="obsView" class="on">View ground</button><button id="obsDome" title="All-sky dome for this place and time, with an optional sun path"><svg class="ic" aria-hidden="true"><use href="#i-dome"/></svg>Dome</button><button id="obsWx" aria-pressed="false" title="Hourly model forecast for this place (Open-Meteo)"><svg class="ic" aria-hidden="true"><use href="#i-cloudsun"/></svg>Weather</button><button id="obsPray" aria-pressed="false" title="Prayer times, Qibla direction and the Hijri date for this place"><svg class="ic" aria-hidden="true"><use href="#i-mosque"/></svg>Prayer</button><button id="obsRemove" title="Remove the observer point and close its cards"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Remove observer</button><button id="obsQibla" aria-pressed="false" title="Draw the direction from this place to the Kaaba in Makkah on all three maps"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</button></div></div>
+  <div id="domeCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide sky dome">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-dome"/></svg>Sky dome · <span id="domeWhere"></span></b>
     <div id="domeWhen"></div>
     <canvas id="domeCv" role="img" aria-label="The whole sky above the observer: zenith in the centre, horizon at the rim, north up, east left"></canvas>
-    <div class="stRow"><button id="domeSunBtn" aria-pressed="false">☀ Sun path</button><button id="domeMapsBtn" aria-pressed="true" class="on" title="Show this observer's horizon and today's sunrise and sunset bearings on the three maps">Show on maps</button><button id="domeClose">Close</button></div>
+    <div class="stRow"><button id="domeSunBtn" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Sun path</button><button id="domeMapsBtn" aria-pressed="true" class="on" title="Show this observer's horizon and today's sunrise and sunset bearings on the three maps">Show on maps</button><button id="domeClose">Close</button></div>
     <div id="domeSunPanel" hidden><canvas id="domeStrip" tabindex="0" aria-label="Daylight timeline for the UTC day. Drag, or click and use the left and right arrow keys, to change the time."></canvas>
       <label class="domeH">Object height for the shadow <input id="domeObjH" type="number" value="1" min="0.01" step="0.1"> m</label><div id="domeOut"></div></div>
     <p class="src">Zenith in the centre, horizon at the rim, N up, E left (stereographic). Times are UTC. Sun times, positions and seasons: astronomy-engine; stars and planets: the map's own star layer.</p></div>
-  <div id="wxCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide weather forecast">–</button><b>🌦 Weather · <span id="wxWhere"></span></b>
+  <div id="wxCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide weather forecast">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-cloudsun"/></svg>Weather · <span id="wxWhere"></span></b>
     <div id="wxWhen"></div>
     <div class="wxModelRow"><select id="wxModel" aria-label="Forecast model"><option value="best_match">Best match</option><option value="ecmwf_ifs025">ECMWF IFS 0.25°</option><option value="ecmwf_aifs025_single">ECMWF AIFS (AI model)</option><option value="gfs_graphcast025">GraphCast (AI model, DeepMind)</option><option value="gfs_seamless">NOAA GFS</option><option value="icon_seamless">DWD ICON</option></select><button id="wxReload" title="Fetch the forecast again" aria-label="Reload forecast">↻</button></div>
     <div id="wxOut"></div>
     <canvas id="wxChart" tabindex="0" aria-label="Hourly forecast for the UTC day: temperature line, chance-of-rain bars, cloud along the top. Drag, or click and use the left and right arrow keys, to change the time."></canvas>
     <div id="wxDays" aria-label="Daily forecast, UTC days. Click a day to go to its noon."></div>
-    <div class="stRow"><button id="wxDomeBtn" aria-pressed="true" class="on" title="Grey the dome by the forecast cloud cover and fade the stars behind it">☁ Clouds on dome</button><button id="wxClose">Close</button></div>
+    <div class="stRow"><button id="wxDomeBtn" aria-pressed="true" class="on" title="Grey the dome by the forecast cloud cover and fade the stars behind it"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg>Clouds on dome</button><button id="wxClose">Close</button></div>
     <p class="src" id="wxNote"></p></div>
-  <div id="prayCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide prayer times">–</button><b>🕌 Prayer · <span id="prWhere"></span></b>
+  <div id="prayCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide prayer times">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-mosque"/></svg>Prayer · <span id="prWhere"></span></b>
     <div id="prWhen"></div>
     <div class="prSel"><select id="prMethod" aria-label="Calculation method"></select><select id="prAsr" aria-label="Asr rule"><option value="1">Asr: standard (shadow ×1)</option><option value="2">Asr: Hanafi (shadow ×2)</option></select></div>
     <label class="prH">High-latitude rule <select id="prHigh"></select></label>
     <div id="prOut"></div><div id="prNext"></div>
-    <h4>🕋 Qibla</h4><div id="qbOut"></div>
-    <h4>Hijri date</h4><div id="hjOut"></div><div id="hjGrid"></div>
+    <h2 class="sec"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</h2><div id="qbOut"></div>
+    <h2 class="sec">Hijri date</h2><div id="hjOut"></div><div id="hjGrid"></div>
     <label class="hjC">Convert <input id="hjConv" placeholder="2024-08-05 or 1446-02-01" autocomplete="off"></label><div id="hjConvOut" aria-live="polite"></div>
     <div class="stRow"><button id="prMapsBtn" aria-pressed="true" class="on" title="Qibla great circle on the globe and flat maps (plus the rhumb line on Mercator) and on the dome">Show Qibla on maps</button><button id="prClose">Close</button></div>
     <p class="src">Times for the observer's local solar day, shown in UTC with local mean solar time (UTC + longitude/15 h), not a time zone. "≈ rule" marks a time from the high-latitude rule, not the sun. Sun events: astronomy-engine. Hijri: Umm al-Qura table 1343–1500 AH (hijridate, MIT), algorithm ported from hijri-cli (Waqf Public License); arithmetic estimate outside the table.</p></div>
-  <div id="brightPop" role="dialog" aria-label="Brightness" hidden><b>☀ Brightness</b>
+  <div id="brightPop" role="dialog" aria-label="Brightness" hidden><b><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Brightness</b>
     <label class="stSl"><span>Stars &amp; planets brightness</span><input id="stBright" type="range" min="0.3" max="3" step="0.05" value="1"><output id="stBrightV">100%</output></label>
     <label class="stSl"><span>Map brightness</span><input id="mapBright" type="range" min="0.15" max="1" step="0.05" value="1"><output id="mapBrightV">100%</output></label>
   </div>
-  <div id="qbCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Qibla details">–</button><b>🕋 Qibla · <span id="qbWhere"></span></b>
+  <div id="qbCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Qibla details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla · <span id="qbWhere"></span></b>
     <div id="qbWhen"></div><div id="qbInfo"></div>
     <div class="stRow"><button id="qbClose">Close</button></div>
     <p class="src">Bearings are from true north (not magnetic north; a compass needs the local magnetic declination). Great circle: the shortest path, drawn solid on all three maps; it curves on Mercator and on the flat map. Rhumb line: one constant compass bearing, dashed, straight only on Mercator. Kaaba 21.4225°N 39.8262°E.</p></div>
@@ -301,19 +308,19 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
     <div id="issWarn" hidden></div>
     <p>Its orbit is tilted 51.6°, so the ISS never flies over either pole. The jet flew over both.</p>
     <p id="issSrc"></p><button id="issMore" aria-expanded="false">Time and details</button></div>
-  <div id="plCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide planet details">–</button><b>🪐 Planets · <span id="plWhen"></span></b>
+  <div id="plCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide planet details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg>Planets · <span id="plWhen"></span></b>
     <div class="stRow" role="group" aria-label="How planets and stars are shown on the globe"><button data-stmode="sky" class="on" aria-pressed="true">Sky</button><button data-stmode="over" aria-pressed="false">Overhead points</button></div>
     <div class="plPick" role="group" aria-label="Which planets to show (click one to show only it; Shift- or ⌘-click to add or remove)"><button data-plsel="all" class="on" aria-pressed="true">All</button><button data-plsel="Mercury" aria-pressed="true" title="Mercury">☿︎ Mercury</button><button data-plsel="Venus" aria-pressed="true" title="Venus">♀︎ Venus</button><button data-plsel="Mars" aria-pressed="true" title="Mars">♂︎ Mars</button><button data-plsel="Jupiter" aria-pressed="true" title="Jupiter">♃︎ Jupiter</button><button data-plsel="Saturn" aria-pressed="true" title="Saturn">♄︎ Saturn</button></div>
     <div class="stRow"><button id="plPathBtn" aria-pressed="false" title="Each planet's track through the sky before and after the chosen date">Paths</button><select id="plSpan" aria-label="Path time span"><option value="30">± 1 month</option><option value="91">± 3 months</option><option value="182" selected>± 6 months</option><option value="365">± 1 year</option></select></div>
     <div id="plPathNote" hidden>Solid: before the chosen date · dashed: after · dots every 30 days (hover a dot on the flat maps for its date). Paths are drawn among the stars for the chosen moment, so the loops are the planets' retrograde motion.</div>
     <div id="plInfo"></div>
-    <p class="src">Overhead point: where on Earth the planet is straight up. Positions (light-time and aberration corrected) and brightness: astronomy-engine. The Sky / Overhead choice is shared with the stars; size follows the ☀ Brightness slider (next to the zoom buttons).</p></div>
-  <div id="starCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide star details">–</button><b>✦ Stars · <span id="stWhen"></span></b>
+    <p class="src">Overhead point: where on Earth the planet is straight up. Positions (light-time and aberration corrected) and brightness: astronomy-engine. The Sky / Overhead choice is shared with the stars; size follows the <svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Brightness slider (next to the zoom buttons).</p></div>
+  <div id="starCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide star details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Stars · <span id="stWhen"></span></b>
     <div class="stRow" role="group" aria-label="How stars are shown on the globe"><button data-stmode="sky" class="on" aria-pressed="true">Sky</button><button data-stmode="over" aria-pressed="false">Overhead points</button></div>
     <div class="stRow"><button id="stLines" class="on" aria-pressed="true">Constellation lines</button><button id="stNames" class="on" aria-pressed="true">Names</button><button id="stZod" aria-pressed="false" title="Ecliptic, the 12 zodiac signs (30° each from the spring equinox) and the zodiac constellations">Zodiac</button></div>
     <div id="stInfo"></div>
     <p class="src">Overhead point: where on Earth the star is straight up (latitude = declination, longitude = RA − sidereal time). Stars: d3-celestial (Hipparcos, to magnitude 6); flat maps show magnitude 4.5 and brighter. Precession, nutation and sidereal time: astronomy-engine. Planets have their own button; the Sun and Moon come with Sun &amp; Moon.</p></div>
-  <div id="mphCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Moon phase details">–</button><b>🌙 Moon phase · <span id="mphWhen"></span></b>
+  <div id="mphCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Moon phase details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Moon phase · <span id="mphWhen"></span></b>
     <div class="mphTop"><div id="mphBig"></div><div id="mphTxt"></div></div>
     <div id="mphNext"></div>
     <div class="mphNav"><button id="mphPrev" aria-label="Previous month">‹</button><span id="mphMonth"></span><button id="mphNextM" aria-label="Next month">›</button></div>
@@ -324,7 +331,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
     <div class="eclJump"><button id="eclPlay">▶ Watch it pass</button></div>
     <p id="eclInfo"></p>
     <p class="src">Eclipse data: Fred Espenak, EclipseWise.com (JPL ephemerides). Eclipse list and timeline: timeanddate.com.</p></div>
-  <div id="sunCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Sun details">–</button><b>☀ Sun · <span id="sunWhen"></span></b>
+  <div id="sunCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Sun details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Sun · <span id="sunWhen"></span></b>
     <div id="sunSub"></div><div id="sunAtPlane"></div>
     <div class="row"><button data-sunmode="flight" class="on">Flight time</button><button data-sunmode="now">Now</button><button data-sunmode="iss">ISS time</button><button data-sunmode="custom" title="Set with the Date/Time ruler on the globe">Chosen</button></div>
     <div class="row"><span class="gl">Show</span><button data-sunopt="path">Sun-Path</button><button data-sunopt="beam">Sun-Beam</button><button data-sunopt="subsolar">Sub-Solar</button><button data-sunopt="twilight">Twilight</button><button data-sunopt="eq">Equator</button><button data-sunopt="tropics">Tropics</button><button data-sunopt="polar">Circles</button><button data-sunopt="stars">Stars</button></div>
@@ -351,7 +358,7 @@ main:has(#ground:not([hidden])) #wxCard,main:has(#ground:not([hidden])) #prayCar
   <button id="play">▶ Play</button>
   <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Flight progress">
   <div id="read"></div>
-  <span id="socialLinks"><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram">✉ Contact us on Telegram</a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok">♪ Follow us on TikTok</a></span>
+  <span id="socialLinks"><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Contact us on Telegram</a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Follow us on TikTok</a></span>
 </footer>
 
 <!--SWE--><script data-local-swe src="./swe/stellarium-web-engine.js"></script>
@@ -1725,14 +1732,14 @@ function setQibla(on){qbOn=on;$('#hdrQibla').classList.toggle('on',on);$('#hdrQi
   if(on){if(!obs.on)setObs(obs.lat,obs.lon,obs.name);qbKey='';qbRender()}prMapKey='x';qiblaMaps();if(domeOn)domeKey=''}
 $('#obsQibla').onclick=()=>setQibla(!qbOn);$('#hdrQibla').onclick=()=>setQibla(!qbOn);$('#qbClose').onclick=()=>setQibla(false);
 /* ▭ Hide bars: hide the title, tools and bottom bar so the maps fill the page; a small "Show bars" button brings them back */
-{const b=$('#barsBtn'),x=document.createElement('button');x.id='fsExit';x.textContent='▭ Show bars';x.title='Show the title, tools and bottom bar again';$('#main').append(x);
+{const b=$('#barsBtn'),x=document.createElement('button');x.id='fsExit';x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg>Show bars';x.title='Show the title, tools and bottom bar again';$('#main').append(x);
   const set=on=>{document.body.classList.toggle('focus',on);b.setAttribute('aria-pressed',on);setTimeout(resize,30)};
   b.onclick=()=>set(true);x.onclick=()=>set(false)}
 /* ⛶ Full screen: the whole screen (hidden where the browser can't do it, e.g. iPhone Safari); Esc or the button again leaves */
 {const d=document,el=d.documentElement,can=d.fullscreenEnabled||d.webkitFullscreenEnabled,b=$('#fsBtn');
   if(!can)b.hidden=true;
   const isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
-  const sync=()=>{const on=isFs();b.textContent=on?'⛶ Exit full screen':'⛶ Full screen';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);setTimeout(resize,50)};
+  const sync=()=>{const on=isFs();b.innerHTML=(on?'<svg class="ic" aria-hidden="true"><use href="#i-max"/></svg>Exit full screen':'<svg class="ic" aria-hidden="true"><use href="#i-max"/></svg>Full screen');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);setTimeout(resize,50)};
   b.onclick=()=>{if(isFs())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}};
   d.addEventListener('fullscreenchange',sync);d.addEventListener('webkitfullscreenchange',sync)}
 $('#obsPray').onclick=()=>setPray(!prayOn);$('#hdrPray').onclick=()=>setPray(!prayOn);$('#hdrWx').onclick=()=>setWx(!wxOn);$('#prClose').onclick=()=>setPray(false);
@@ -2079,7 +2086,7 @@ function eclUpdate(){const ms=sunTime(),st=eclState(ms);if(!st&&!eclActive)retur
   if(!eclNowG){eclNowG=new THREE.Group();scene.add(eclNowG)}
   for(const o of [...eclNowG.children]){eclNowG.remove(o);o.geometry.dispose();o.material.dispose()}
   if(st){const E=st.E,f=d=>new Date(d).toISOString().slice(11,19);
-    if(E!==eclLastE){eclLastE=E;$('#eclTitle').textContent=(E.kind==='lunar'?'🌕 ':'🌑 ')+E.name;$('#eclInfo').textContent=E.info+' Times are UTC.';$('#eclInset').hidden=E.kind!=='lunar'}
+    if(E!==eclLastE){eclLastE=E;$('#eclTitle').innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-eclipse"/></svg>';$('#eclTitle').append(E.name);$('#eclInfo').textContent=E.info+' Times are UTC.';$('#eclInset').hidden=E.kind!=='lunar'}
     if(E.kind==='lunar'){const tot=st.lun.phase==='total',part=st.lun.phase==='partial';
       eclNowG.add(eclCap(st.sub,90,tot?0xb5482f:part?0x9a6a5a:0x9aa3b8,tot?.24:.16));eclNowG.add(eclLine3(st.ring,tot?0xff8a6a:0xcfd8ea,.8,1.004));
       $('#eclNow').innerHTML=`<b style="font-size:12px;color:${tot?'#ff9a7a':'#e8e6da'}">${LUNTXT[st.lun.phase]}</b> · ${f(ms)} UTC<br>Moon overhead at ${ll(st.sub)}. The eclipse can be seen wherever the Moon is up (the shaded half of the Earth).`;
