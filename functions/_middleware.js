@@ -1,10 +1,11 @@
-// Site lock: every page, file and /api call needs the access code first.
+// Site lock: the landing page (/, /lp/*) is public; the map app (/app/), its files and every /api call need the access code first.
 // The code itself is NOT in this repository: it is the Cloudflare secret SITE_CODE
 // (set with `npx wrangler pages secret put SITE_CODE --project-name globe-mercator-flat-earth`).
 // After the right code, the visitor gets a cookie (30 days) holding a hash of the code, so it can't be guessed from the cookie.
 
 const COOKIE = 'gvmg_site';
-const OPEN = new Set(['/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-180.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']);
+const OPEN = new Set(['/', '/index.html', '/favicon.svg', '/share.jpg', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-180.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']);
+const isOpen = (p) => OPEN.has(p) || p.startsWith('/lp/');
 
 async function token(code) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gvmg-site:' + code));
@@ -17,7 +18,7 @@ const cookieOf = (req, name) => {
   }
   return '';
 };
-const safeNext = (n) => (typeof n === 'string' && n.startsWith('/') && !n.startsWith('//') ? n : '/');
+const safeNext = (n) => (typeof n === 'string' && n.startsWith('/') && !n.startsWith('//') && !n.startsWith('/\\') ? n : '/app/');
 
 function page(next, wrong) {
   const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,9 +35,9 @@ input:focus-visible,button:focus-visible{outline:2px solid #ffd76a;outline-offse
 button{margin-top:12px;width:100%;background:#2559d9;color:#fff;border:1px solid #2559d9;border-radius:8px;padding:10px 12px;font:inherit;font-weight:600;cursor:pointer;transition:background-color .15s ease-out}
 button:hover{background:#2a5ee8}.err{color:#ff9f6b;font-size:13px;margin:8px 0 0;min-height:1em}
 </style></head><body>
-<form method="post" action="/__unlock"><h1>Globe vs Mercator vs Flat earth</h1><p>This site is private. Enter the access code to continue.</p>
+<form method="post" action="/__unlock"><h1>Globe vs Mercator vs Flat earth</h1><p>The map is private. Enter the access code to continue. No code? Ask <a href="https://t.me/abhjz" style="color:#9fc0ff">@abhjz on Telegram</a>.</p>
 <label for="c">Access code</label><input id="c" name="code" type="password" autocomplete="current-password" autofocus required>
-<input type="hidden" name="next" value="${esc(next)}"><button type="submit">Open the site</button>
+<input type="hidden" name="next" value="${esc(next)}"><button type="submit">Open the map</button>
 <p class="err" role="alert">${wrong ? 'That code is not right. Try again.' : ''}</p></form></body></html>`;
 }
 const html = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
@@ -45,13 +46,13 @@ export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
   if (!env.SITE_CODE) return html('<!doctype html><title>Locked</title><p style="font:15px sans-serif;padding:20px">This site is locked and not set up yet.</p>', 503); // fail closed
-  if (OPEN.has(url.pathname)) return next();
+  if (isOpen(url.pathname)) return next();
   const good = await token(env.SITE_CODE);
 
   if (url.pathname === '/__unlock' && request.method === 'POST') {
     const form = await request.formData();
     const code = String(form.get('code') || '').trim().toLowerCase();
-    const to = safeNext(String(form.get('next') || '/'));
+    const to = safeNext(String(form.get('next') || '/app/'));
     if (code && (await token(code)) === good) {
       return new Response(null, { status: 303, headers: { Location: to, 'Cache-Control': 'no-store',
         'Set-Cookie': `${COOKIE}=${good}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } });
@@ -62,7 +63,7 @@ export async function onRequest(ctx) {
 
   if (cookieOf(request, COOKIE) === good) {
     const res = await next();
-    if (request.method === 'GET' && (url.pathname === '/' || url.pathname.endsWith('.html'))) {
+    if (request.method === 'GET' && (url.pathname === '/app/' || url.pathname.endsWith('.html'))) {
       const r = new Response(res.body, res); r.headers.set('Cache-Control', 'no-cache'); r.headers.set('X-Robots-Tag', 'noindex'); return r;
     }
     return res;

@@ -4,7 +4,7 @@ An interactive map that shows the same flights, sky and places on three maps sid
 
 Features: flights over both poles (One More Orbit, Pan Am 50 and others), live planes, the ISS, day and night, Sun and Moon, planets, stars, Moon phases, eclipses, a ground view (Stellarium Web Engine), an all-sky dome, weather, prayer times, Qibla direction and the Hijri date.
 
-The site is static (`index.html`, `assets/`, `swe/`) plus three small Cloudflare Pages Functions in `functions/api/` for live data:
+The site is static: the public landing page (`index.html`, `lp/`, built with the Taste Skill kit), the map app at `app/index.html` (locked by `functions/_middleware.js`), `assets/` and `swe/`, plus three small Cloudflare Pages Functions in `functions/api/` for live data:
 
 | Endpoint | Data | Cache |
 |---|---|---|
