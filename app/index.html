@@ -1020,6 +1020,9 @@ const historicalMaps={
   gleason1892:{title:'Alexander Gleason (1892)',image:'/assets/gleason-1892.webp',sheet:'/assets/gleason-1892-sheet.webp',width:4773/6794*960,pole:[336.4,481.4],radius:255.2,rotation:90,note:'Aligned to the printed Greenwich meridian and latitude circles.'},
   monte1587:{title:'Urbano Monte (1587)',image:'/assets/monte-1587.webp',sheet:'/assets/monte-1587-sheet.webp',width:7759/7770*960,pole:[479,480.5],radius:452.5,rotation:18,note:'Aligned to the historical grid, using about 18° W for the Canary Islands meridian. Drawings retain their historical positions.'}
 };
+// Phones and tablets load smaller copies: the full scans (up to 27 megapixels) are too large for them to decode.
+if(matchMedia('(pointer:coarse)').matches||renderer.capabilities.maxTextureSize<=4096||navigator.connection?.saveData)
+  for(const scan of Object.values(historicalMaps))for(const part of ['image','sheet'])scan[part]=scan[part].replace('.webp','-phone.webp');
 const layouts={gleason:'earth',merc:'earth'},surfaces={};
 const mercCaption=$('#p-merc .cap'),originalMercCaption=mercCaption.innerHTML;
 const flatCaption=$('#p-gleason .cap'),gleasonCaption=flatCaption.innerHTML;
