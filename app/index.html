@@ -415,8 +415,8 @@ g.qa{cursor:pointer}g.qa:hover path,g.qa:focus path{stroke:#fff}g.qa.sel path{st
     <div class="eclJump"><button id="eclPlay">▶ Watch it pass</button></div>
     <p id="eclInfo"></p>
     <p class="src">Eclipse data: Fred Espenak, EclipseWise.com (JPL ephemerides). Eclipse catalog and additional shadow paths: <a href="https://github.com/angristan/eclipse">Eclipse Tracker</a> and Astronomy Engine.</p></div></div>
-  <div id="sunCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Sun details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Sun · <span id="sunWhen"></span></b>
-    <div id="sunSub"></div><div id="sunAtPlane"></div>
+  <div id="sunCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Sun and Moon details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Sun &amp; Moon · <span id="sunWhen"></span></b>
+    <div id="sunSub"></div><div id="sunMoon"></div><div id="sunAtPlane"></div>
     <div class="row"><button data-sunmode="flight" class="on">Flight time</button><button data-sunmode="now">Now</button><button data-sunmode="iss">ISS time</button><button data-sunmode="custom" title="Set with the Date/Time ruler on the globe">Chosen</button></div>
     <div class="row"><span class="gl">Show</span><button data-sunopt="path">Sun-Path</button><button data-sunopt="beam">Sun-Beam</button><button data-sunopt="subsolar">Sub-Solar</button><button data-sunopt="twilight">Twilight</button><button data-sunopt="eq">Equator</button><button data-sunopt="tropics">Tropics</button><button data-sunopt="polar">Circles</button><button data-sunopt="stars">Stars</button></div>
     <div class="row"><button id="sunView">View from the Sun</button></div>
@@ -1389,7 +1389,8 @@ function sunUpdate(){const ms=sunTime();sunSS=subsolar(ms);smUpdate();eclUpdate(
   buildSunPath(path[idxAt(T)].p,ms);
   drawNight();
   {const w=$('#sunWhen');w.textContent=new Date(ms).toISOString().slice(0,16).replace('T',' ')+' UTC';const h=absToHijri(Math.floor(ms/864e5)+719163),sm=document.createElement('small');sm.className='hjSun';sm.textContent=` · ${h.d} ${HIJRI_MONTHS[h.m-1]} ${h.y} AH`;w.append(sm)}
-  $('#sunSub').textContent=`Overhead at ${ll(sunSS)}`;
+  $('#sunSub').textContent=`☀ Sun overhead: ${ll(sunSS)}`;
+  {const mn=moonSub(ms);$('#sunMoon').textContent=`☾ Moon overhead: ${ll(mn.sub)} · ${Math.round(mn.k*100)}% lit`}
   const pp=path[idxAt(T)].p,s=sunAlt(pp,sunSS);
   rRender();if(!$('#obsCard').hidden)obsRefresh();
   $('#sunAtPlane').textContent=trackOn?`At the plane (${ll(pp)}): Sun ${s.alt.toFixed(1)}° ${s.alt>=0?'above':'below'} the horizon, bearing ${Math.round(s.az)}° · ${phase(s.alt)}`+(sunMode==='flight'?'':' (plane shown at the slider time)'):'';
