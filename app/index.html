@@ -661,7 +661,7 @@ document.querySelectorAll('.zoomctl [data-z]').forEach(b=>b.onclick=()=>{if(b.da
   if(key==='globe'&&MORPH===1&&!morphAnim){flatCam.D=z==='reset'?FLAT_D:Math.min(16,Math.max(.3,flatCam.D*(z==='in'?.6:1/.6)));if(z==='reset')flatCam.cx=flatCam.cz=0;return}
   if(key==='globe'&&morphAnim)return;
   if(key==='globe'){camGoal=null;const d=camera.position.length(),nd=z==='reset'?4:Math.min(8,Math.max(1.06,z==='in'?1+(d-1)*.6:1+(d-1)/.6));camera.position.multiplyScalar(nd/d);return}
-  if(key==='gleason'&&z==='reset')flatAngle=0;
+  if(key==='gleason'&&z==='reset'){flatAngle=0;sheetArrival=null;if(historicalMaps[layouts.gleason])lastSheetFit=currentSheetFit()}
   const zz=zoomers[key];if(!zz)return;const s=zz.svg.transition().duration(300);
   z==='reset'?s.call(zz.z.transform,key==='gleason'&&historicalMaps[layouts.gleason]&&lastSheetFit?lastSheetFit:d3.zoomIdentity):s.call(zz.z.scaleBy,z==='in'?1.8:1/1.8);
 });
@@ -966,9 +966,20 @@ function drawFlatSurface(projection){
   f.renderer.render(f.scene,f.camera);
 }
 
-let lastSheetFit=null;
+let lastSheetFit=null,sheetArrival=null;// sheetArrival: the centre and zoom the sheet was fitted from, restored when leaving it
+function currentSheetFit(){
+  const w=gSvg.node().clientWidth,h=gSvg.node().clientHeight;
+  return sheetFit(historicalMaps[layouts.gleason],w,h,projectionScale('gleason',w,h)*Math.PI);
+}
+function fitSheetOnArrival(view){
+  // A close-up stays where it is; a whole-map view eases out to the full sheet.
+  if(!historicalMaps[layouts.gleason]||view.zoom>1.2||!views.has('gleason')||!zoomers.gleason)return;
+  sheetArrival=view;lastSheetFit=currentSheetFit();
+  const {svg,z}=zoomers.gleason;
+  svg.transition().duration(reduceMotion.matches?0:600).call(z.transform,lastSheetFit);
+}
 function sheetFit(scan,w,h,radius){
-  const angle=scan.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
+  const angle=scan.rotation*Math.PI/180+flatAngle,c=Math.cos(angle),s=Math.sin(angle);
   const corners=[0,scan.width].flatMap(x=>[0,960].map(y=>{
     const dx=x-scan.pole[0],dy=y-scan.pole[1];
     return [Math.abs(c*dx-s*dy),Math.abs(s*dx+c*dy)];
@@ -2306,9 +2317,12 @@ function readFlatView(cur){
     const east=(px-w/2)/scale,south=(py-h/2)/scale;
     const lon=fromMerc?Math.max(-180,Math.min(180,east/rad)):(Math.atan2(east,south)+flatAngle)/rad;
     const lat=fromMerc?Math.max(-84,Math.min(84,Math.atan(Math.sinh(-south))/rad)):Math.max(-90,90-Math.hypot(east,south)/rad);
-    return {anchor:V([lon,lat]),zoom:z.k};
+    const startAnchor=V([lon,lat]);
+    if(!fromMerc&&sheetArrival&&z===lastSheetFit)return {...sheetArrival,startAnchor,startZoom:z.k};
+    return {anchor:startAnchor,zoom:z.k,startAnchor,startZoom:z.k};
 }
 function transitionTo(to){if(morphAnim)return;const cur=curView();if(cur===to)return;$('#ddMap').open=false;
+  if(cur==='gleason')gSvg.interrupt();
   const view=cur==='globe'?null:readFlatView(cur);
   if(cur!=='globe'&&to!=='globe'){
     const fromMerc=cur==='merc';
@@ -2316,7 +2330,7 @@ function transitionTo(to){if(morphAnim)return;const cur=curView();if(cur===to)re
     jumpFlat('merc');
     polarBend=earthU.bend.value=fromMerc?0:1;
     morphAnim={destination:to,t:0,dur:reduceMotion.matches?.4:3.4,to:1,
-      ...view,startD:fitD(cur)/view.zoom,endD:fitD(to)/view.zoom};
+      ...view,startD:fitD(cur)/view.startZoom,endD:fitD(to)/view.zoom};
     $('#p-globe .cap').innerHTML='<b>'+TRNAME[cur]+' → '+TRNAME[to]+'</b>';
     morphButtons();
     return;
@@ -2330,27 +2344,28 @@ function startMorph(to,target,view){if(morphAnim||MORPH===to)return;needGlobe();
   if(to===1){MORPH_TO=target||'gleason';earthU.mtarget.value=MORPH_TO==='merc'?1:0;clearFlatLines()}
   camGoal=null;following=false;$('#follow').classList.remove('on');controls.enabled=false;
   if(to===1){savedGlobe=camera.position.clone();FLAT_D=fitD();flatCam.D=FLAT_D;flatCam.cx=flatCam.cz=0}
-  const {anchor,zoom}=view||{anchor:camera.position.clone().normalize(),zoom:3/(camera.position.length()-1)};
+  const {anchor,zoom,startAnchor,startZoom}=view||{anchor:camera.position.clone().normalize(),zoom:3/(camera.position.length()-1)};
   const globePos=anchor.clone().multiplyScalar(1+3/zoom);
   const globeRotation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(globePos,new THREE.Vector3(),new THREE.Vector3(0,1,0)));
   const pose=flatPose();
   const flatRotation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(pose.pos,pose.tgt,pose.up));
-  morphAnim={t:0,dur:reduceMotion.matches?.4:3.4,from:MORPH,to,anchor,zoom,globePos,globeRotation,flatRotation,
-    globeHeight:3/zoom,flatHeight:fitD()/zoom};
+  morphAnim={t:0,dur:reduceMotion.matches?.4:3.4,from:MORPH,to,anchor,zoom,startAnchor,globePos,globeRotation,flatRotation,
+    globeHeight:3/zoom,flatHeight:fitD()/(startZoom||zoom)};
   morphButtons();
   $('#p-globe .cap').innerHTML=to===1?CAPS[MORPH_TO]:'<b>Globe</b>True shape. Drag to rotate; scroll, pinch or + to zoom.';
   document.querySelector('#p-globe .tools').style.visibility=to===1?'hidden':'visible';hideForMorph(true)}
 function stepMorph(dt){const a=morphAnim;a.t+=dt;const k=Math.min(1,a.t/a.dur),e=easeIO(k);
+  const anchor=a.startAnchor?a.startAnchor.clone().lerp(a.anchor,e).normalize():a.anchor;
   if(a.destination){
     polarBend=earthU.bend.value=a.destination==='merc'?1-e:e;
-    flatOf(a.anchor,camera.position);
+    flatOf(anchor,camera.position);
     camera.up.set(0,Math.cos(polarBend*flatAngle),Math.sin(polarBend*flatAngle));
     camera.lookAt(camera.position.clone().sub(new THREE.Vector3(1,0,0)));
     camera.position.x+=a.startD+(a.endD-a.startD)*e;
     camera.updateMatrixWorld();
   }else{
   MORPH=a.from+(a.to-a.from)*e;
-  const center=morphV(a.anchor);
+  const center=morphV(anchor);
   camera.quaternion.slerpQuaternions(a.globeRotation,a.flatRotation,MORPH);
   const height=a.globeHeight+(a.flatHeight-a.globeHeight)*MORPH;
   camera.position.set(0,0,height).applyQuaternion(camera.quaternion).add(center);
@@ -2384,6 +2399,7 @@ function stepMorph(dt){const a=morphAnim;a.t+=dt;const k=Math.min(1,a.t/a.dur),e
   if(a.to===1){
     setMapLayout(MORPH_TO,sharedLayout());
     setViews([MORPH_TO]);
+    if(MORPH_TO==='gleason')setTimeout(()=>{if(!morphAnim)fitSheetOnArrival({anchor:a.anchor,zoom:a.zoom})},150);
   }
   else morphButtons()}
 function hideForMorph(on){tubes.forEach(t=>{t.faint.visible=!on&&trackOn});FLIGHTS.forEach(f=>f.tube.visible=!on&&f.on);atmo.visible=!on;if(!on)update()}
