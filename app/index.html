@@ -314,12 +314,12 @@ body.focus #cardRail{display:none}
 <main id="main">
   <div class="panel show" id="p-globe">
     <div class="cap"><b>Globe</b>True shape. Drag to rotate; scroll, pinch or + to zoom.</div>
-    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Globe layers" aria-label="Globe layers" aria-expanded="false" aria-controls="globeLayers"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="globeLayers" role="group" aria-label="Globe layers" hidden><button data-earth-style="satellite" aria-pressed="true">Satellite imagery</button><button data-earth-style="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-earth-style="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-earth-style="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-earth-style="monte1587" aria-pressed="false">Urbano Monte (1587)</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
+    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Globe layers" aria-label="Globe layers" aria-expanded="false" aria-controls="globeLayers"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="globeLayers" role="group" aria-label="Globe layers" hidden><button data-earth-style="satellite" aria-pressed="true">Satellite imagery</button><button data-earth-style="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-earth-style="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-earth-style="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-earth-style="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-earth-style="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
     <div id="labels"></div>
     <div class="tools"><button data-cam="-80,28">Start</button><button data-cam="20,89">North Pole</button><button data-cam="20,-89">South Pole</button><button data-cam="65,5">Asia side</button><button id="follow" class="on">Follow plane</button></div>
   </div>
   <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Mercator controls"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Mercator layout" aria-label="Mercator layout" aria-expanded="false" aria-controls="layouts-merc"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-merc" role="group" aria-label="Mercator layouts" hidden><button data-projection="merc" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="merc" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="merc" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="merc" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="merc" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="merc" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
-  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
+  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="gleason" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
   <div id="obsCard" class="card" hidden aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide observer details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Observer · place, date and time</b>
     <div class="ofield"><label for="obsCity">Place</label><select id="obsCity"><option value="">Choose a city…</option><option value="25.2048,55.2708">Dubai</option><option value="24.4539,54.3773">Abu Dhabi</option><option value="24.7136,46.6753">Riyadh</option><option value="21.3891,39.8579">Mecca</option><option value="30.0444,31.2357">Cairo</option><option value="19.076,72.8777">Mumbai</option><option value="1.3521,103.8198">Singapore</option><option value="31.2304,121.4737">Shanghai</option><option value="35.6762,139.6503">Tokyo</option><option value="55.7558,37.6173">Moscow</option><option value="51.1694,71.4491">Astana</option><option value="51.5072,-0.1276">London</option><option value="48.8566,2.3522">Paris</option><option value="64.1466,-21.9426">Reykjavík</option><option value="69.6492,18.9553">Tromsø</option><option value="78.2232,15.6267">Longyearbyen (Svalbard)</option><option value="90,0">North Pole</option><option value="40.7128,-74.006">New York</option><option value="34.0522,-118.2437">Los Angeles</option><option value="28.5729,-80.649">Kennedy Space Center</option><option value="-23.5505,-46.6333">São Paulo</option><option value="-33.4489,-70.6693">Santiago</option><option value="-53.1638,-70.9171">Punta Arenas</option><option value="-54.8019,-68.303">Ushuaia</option><option value="-33.9249,18.4241">Cape Town</option><option value="-26.2041,28.0473">Johannesburg</option><option value="-20.1609,57.5012">Port Louis (Mauritius)</option><option value="-31.9523,115.8613">Perth</option><option value="-33.8688,151.2093">Sydney</option><option value="-36.8485,174.7633">Auckland</option><option value="-77.8419,166.6863">McMurdo Station</option><option value="-90,0">South Pole (Amundsen–Scott)</option></select></div>
     <div class="ofield two"><span><label for="obsLat">Latitude (°N +, °S −)</label><input id="obsLat" type="number" step="0.0001" min="-90" max="90" value="25.2048"></span><span><label for="obsLon">Longitude (°E +, °W −)</label><input id="obsLon" type="number" step="0.0001" min="-180" max="180" value="55.2708"></span></div>
@@ -1027,25 +1027,36 @@ function sharedLayout(){return earthStyle==='satellite'?'earth':earthStyle||(sun
 function usesEarthSurface(layout,projection){
   return layout==='earth'||layout==='atlas'||(projection==='merc'&&!!historicalMaps[layout]);
 }
-// Gleason (illustrated): the same drawing on all three maps. The flat maps draw it as lines; the globe and the transitions use this texture.
-let illustratedTex=null;
-function illustratedTexture(){
-  if(illustratedTex||!land)return illustratedTex;
+// Gleason (illustrated) and Original Mercator: the same drawing on all three maps. The flat maps draw it as lines; the globe and the transitions use this texture.
+const DRAWN={
+  gleason:{sea:'#b9d3cf',land:'#ead9a8',coast:'#6b4f2a',border:['#8a6a3c',2.6,.7]},
+  original:{sea:'#10294a',land:'#35563f',border:['#9fc2a8',2.6,.6]}
+};
+function drawnTexture(style){
+  const look=DRAWN[style];
+  if(!look||look.texture||!land)return look&&look.texture;
   const W=renderer.capabilities.maxTextureSize>=16384&&Math.max(screen.width,screen.height)*(devicePixelRatio||1)>=1400?8192:4096,H=W/2,u=W/8192;
   const c=document.createElement('canvas');c.width=W;c.height=H;
   const x=c.getContext('2d'),geo=d3.geoPath(d3.geoEquirectangular().scale(W/(2*Math.PI)).translate([W/2,H/2]).precision(.1),x);
   const row=la=>(90-la)/180*H,col=lo=>(lo+180)/360*W;
   const stroke=(color,width,alpha,dash=[])=>{x.strokeStyle=color;x.lineWidth=width*u;x.globalAlpha=alpha;x.setLineDash(dash.map(v=>v*u))};
-  x.fillStyle='#b9d3cf';x.fillRect(0,0,W,H);
-  x.beginPath();geo(land);x.fillStyle='#ead9a8';x.fill();
+  const across=la=>{x.beginPath();x.moveTo(0,row(la));x.lineTo(W,row(la));x.stroke()},down=lo=>{x.beginPath();x.moveTo(col(lo),0);x.lineTo(col(lo),H);x.stroke()};
+  x.fillStyle=look.sea;x.fillRect(0,0,W,H);
+  x.beginPath();geo(land);x.fillStyle=look.land;x.fill();
   x.lineJoin='round';
-  stroke('#6b4f2a',4,1);x.beginPath();geo(coast);x.stroke();
-  stroke('#8a6a3c',2.6,.7);x.beginPath();geo(borders);x.stroke();
-  for(let la=-75;la<90;la+=15){stroke('#5a4326',la?3:8,la?.45:.8);x.beginPath();x.moveTo(0,row(la));x.lineTo(W,row(la));x.stroke()}
-  for(let lo=-180;lo<=180;lo+=15){stroke('#5a4326',lo%90?3:6,.45);x.beginPath();x.moveTo(col(lo),0);x.lineTo(col(lo),H);x.stroke()}
-  for(const la of [66.56,23.44,-23.44,-66.56]){stroke('#a03d2a',4,.7,[26,26]);x.beginPath();x.moveTo(0,row(la));x.lineTo(W,row(la));x.stroke()}
-  illustratedTex=new THREE.CanvasTexture(c);illustratedTex.colorSpace=THREE.SRGBColorSpace;illustratedTex.anisotropy=8;illustratedTex.wrapS=THREE.RepeatWrapping;
-  return illustratedTex;
+  if(look.coast){stroke(look.coast,4,1);x.beginPath();geo(coast);x.stroke()}
+  stroke(...look.border);x.beginPath();geo(borders);x.stroke();
+  if(style==='gleason'){
+    for(let la=-75;la<90;la+=15){stroke('#5a4326',la?3:8,la?.45:.8);across(la)}
+    for(let lo=-180;lo<=180;lo+=15){stroke('#5a4326',lo%90?3:6,.45);down(lo)}
+    for(const la of [66.56,23.44,-23.44,-66.56]){stroke('#a03d2a',4,.7,[26,26]);across(la)}
+  }else{
+    stroke('#fff',5,.13);
+    for(let la=-60;la<90;la+=30)across(la);
+    for(let lo=-180;lo<=180;lo+=30)down(lo);
+  }
+  const t=look.texture=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=THREE.RepeatWrapping;
+  return t;
 }
 function setMapLayout(projection,layout){
   if(projection==='gleason'&&historicalMaps[layouts.gleason]&&!historicalMaps[layout]&&zoomState.gleason===lastSheetFit)zoomState.gleason=d3.zoomIdentity;
@@ -1059,6 +1070,7 @@ function setMapLayout(projection,layout){
     const scan=historicalMaps[layout];
     caption.innerHTML='<b>'+scan.title+'</b>'+scan.note;
   }else if(merc&&layout==='gleason')caption.innerHTML='<b>Mercator projection</b>Gleason (illustrated) style projected to 84° north and south. Scroll or pinch to zoom; drag to pan.';
+  else if(!merc&&layout==='original')caption.innerHTML='<b>Flat earth</b>Original Mercator colors projected around the North Pole. Scroll or pinch to zoom; drag to pan.';
   else caption.innerHTML=merc?originalMercCaption:gleasonCaption.replace('<b>Flat earth</b>','<b>Gleason</b>');
   document.querySelectorAll('[data-projection="'+projection+'"]').forEach(b=>{
     const active=b.dataset.layout===layout;
@@ -1093,7 +1105,7 @@ document.addEventListener('keydown',e=>{
 document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{
   if(morphAnim)return;
   const projection=b.dataset.projection;
-  if(usesEarthSurface(b.dataset.layout)||b.dataset.layout==='gleason'||historicalMaps[b.dataset.layout])selectEarthStyle(b.dataset.layout==='earth'?'satellite':b.dataset.layout);
+  if(usesEarthSurface(b.dataset.layout)||DRAWN[b.dataset.layout]||historicalMaps[b.dataset.layout])selectEarthStyle(b.dataset.layout==='earth'?'satellite':b.dataset.layout);
   else setMapLayout(projection,b.dataset.layout);
   openLayoutButton?.focus();
   closeLayoutPicker();
@@ -1192,7 +1204,15 @@ function drawGleason(){
   gS.append('path').attr('d',geo(land)).attr('fill','#ead9a8').attr('stroke','#6b4f2a').attr('stroke-width',.6);
   gS.append('path').attr('d',geo(borders)).attr('fill','none').attr('stroke','#8a6a3c').attr('stroke-width',.35).attr('opacity',.7);
   for(let la=-75;la<90;la+=15)gS.append('circle').attr('cx',cx).attr('cy',cy).attr('r',(90-la)/180*Rm).attr('fill','none').attr('stroke','#5a4326').attr('stroke-width',la===0?1.3:.4).attr('opacity',la===0?.8:.45);
-  }else gS.append('path').attr('d',geo(d3.geoGraticule().step([15,15])())).attr('fill','none').attr('stroke','#fff').attr('stroke-opacity',.13);
+  }else{
+    if(layouts.gleason==='original'){
+      const look=DRAWN.original;
+      gS.append('circle').attr('cx',cx).attr('cy',cy).attr('r',Rm).attr('fill',look.sea);
+      gS.append('path').attr('d',geo(land)).attr('fill',look.land);
+      gS.append('path').attr('d',geo(borders)).attr('fill','none').attr('stroke',look.border[0]).attr('stroke-width',.4).attr('opacity',.6);
+    }
+    gS.append('path').attr('d',geo(d3.geoGraticule().step([15,15])())).attr('fill','none').attr('stroke','#fff').attr('stroke-opacity',.13);
+  }
   gNight=gS.append('g').attr('class','night');gGeo=geo;gBox={cx,cy,Rm};
   if(illustrated){
   for(const la of [66.56,23.44,-23.44,-66.56])gS.append('circle').attr('cx',cx).attr('cy',cy).attr('r',(90-la)/180*Rm).attr('fill','none').attr('stroke','#a03d2a').attr('stroke-dasharray','4 4').attr('stroke-width',.6).attr('opacity',.7);
@@ -1437,13 +1457,13 @@ function syncEarthStyle(allMaps=false){
       scan.texture.colorSpace=THREE.SRGBColorSpace;scan.texture.anisotropy=8;
     }
   }
-  const drawn=style==='gleason'?illustratedTexture():null;
+  const drawn=drawnTexture(style);
   earthU.scanMap.value=drawn||(scan?scan.texture:blank);
   earthU.scanMix.value=drawn||scan?1:0;
   earthU.scanRect.value=drawn?1:0;
   earthU.atlas.value=Number(style==='atlas');
   for(const projection of Object.keys(layouts)){
-    if(allMaps||usesEarthSurface(layouts[projection])||layouts[projection]==='gleason'||historicalMaps[layouts[projection]])setMapLayout(projection,sharedLayout());
+    if(allMaps||usesEarthSurface(layouts[projection])||DRAWN[layouts[projection]]||historicalMaps[layouts[projection]])setMapLayout(projection,sharedLayout());
   }
   document.querySelectorAll('[data-earth-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.earthStyle===style));
 }
@@ -3586,7 +3606,7 @@ const q=new URLSearchParams(location.search);
 setView(q.get('view')||'globe');if(q.has('sm'))setTimeout(()=>setSM(true),0);if(q.has('planets'))setTimeout(()=>{setPlanets(true);if(q.get('planets')==='paths')$('#plPathBtn').click()},0);if(q.has('dome'))setTimeout(()=>{if(q.get('dome')==='sun'&&!domeSunPath){domeSunPath=true;domeBtns()}setDome(true)},400);if(q.has('stars'))setTimeout(()=>{setStarTool(true,q.get('stars')==='over'?'over':'sky');if(q.has('zodiac'))$('#stZod').click()},0);if(q.has('mph'))setTimeout(()=>setMph(true),0);if(q.has('ecl'))setTimeout(()=>{if(!smOn)setSM(true);const E=ECLIPSES[+q.get('ecl')||0];eclJump(E.MAX)},300);trackOn=q.has('omo')&&!q.has('notrack');applyOmo();if(q.has('t')){T=+q.get('t')}if(q.has('inset'))showInset(true);if(q.has('record'))showRec(true);if(q.has('iss'))setISS(true);if(q.has('sun'))setSun(true);if(q.has('obs'))setObsCard(true);if(q.has('ground'))setTimeout(()=>setGround(true),400);if(q.has('flat'))setTimeout(()=>startMorph(1,q.get('flat')==='merc'?'merc':'gleason'),300);if(q.has('la'))setFlight(FLIGHTS[0],true);if(q.has('ek'))setFlight(FLIGHTS[1],true);for(const f of FLIGHTS)if(q.has(f.id)&&f.id!=='la'&&f.id!=='ek')setFlight(f,true);
 d3.json('/assets/countries-50m.json').then(w=>{
   land=topojson.feature(w,w.objects.land);borders=topojson.mesh(w,w.objects.countries,(a,b)=>a!==b);coast=topojson.mesh(w,w.objects.land);
-  if(earthStyle==='gleason')syncEarthStyle();
+  if(DRAWN[earthStyle])syncEarthStyle();
   resize();
 }).catch(()=>$('#err').textContent='Map data did not load. Check the internet connection and reload.');
 
