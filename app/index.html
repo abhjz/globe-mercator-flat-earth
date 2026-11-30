@@ -305,6 +305,15 @@ body.focus #cardRail{display:none}
   .activeMapTools button{flex:none}
   #ruler{bottom:100px}
   .tools{bottom:96px}
+  /* Keep expanded cards within the top pane, above both rows of map buttons. */
+  main.all:has(#ground[hidden]) #cardRail{top:6px;max-height:max(0px,calc((100% - 18px)/var(--cols) - 100px))}
+}
+#phoneLayers{width:min(320px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:8px;margin:auto;color:#e8eefc;background:#0f1830;border:1px solid #354663;border-radius:10px}
+#phoneLayers::backdrop{background:#04071199}
+#phoneLayers .layoutChoices{position:static;padding:0;border:0;box-shadow:none}
+#phoneLayers button{min-height:44px;text-align:left}
+#phoneLayers .pickerClose{width:100%;margin-top:6px;text-align:center}
+@media(max-height:400px){#phoneLayers button{min-height:36px}
 }
 </style>
 </head>
@@ -447,7 +456,7 @@ body.focus #cardRail{display:none}
     <div class="row"><button data-sunmode="flight" class="on">Flight time</button><button data-sunmode="now">Now</button><button data-sunmode="iss">ISS time</button><button data-sunmode="custom" title="Set with the Date/Time ruler on the globe">Chosen</button></div>
     <div class="row"><span class="gl">Show</span><button data-sunopt="path">Sun-Path</button><button data-sunopt="beam">Sun-Beam</button><button data-sunopt="subsolar">Sub-Solar</button><button data-sunopt="twilight">Twilight</button><button data-sunopt="eq">Equator</button><button data-sunopt="tropics">Tropics</button><button data-sunopt="polar">Circles</button><button data-sunopt="stars">Stars</button></div>
     <div class="row"><button id="sunView">View from the Sun</button></div>
-    <details class="about"><summary>About</summary>Globe styled after Andrew Marsh’s Earth/Sun model: cream land and blue sea by day, city lights by night, and twilight bands where the Sun is 0.8°, 6°, 12° and 18° below the horizon. Sun-Path shows the Sun’s track across the day’s sky over the plane. Sub-Solar adds the analemma: where the Sun is overhead at this time of day through the year. Flat maps: day, twilight bands, then night. Calculated in your browser with NOAA's solar formulas, the method behind day/night maps like <a href="https://www.timeanddate.com/worldclock/sunearth.html" target="_blank" rel="noopener">timeanddate.com's</a>.</details></div>
+    <details class="about"><summary>About</summary>Globe styled after Andrew Marsh’s Earth/Sun model: city lights on satellite imagery, night shading over the selected cartography, and twilight bands where the Sun is 0.8°, 6°, 12° and 18° below the horizon. Sun-Path shows the Sun’s track across the day’s sky over the plane. Sub-Solar adds the analemma: where the Sun is overhead at this time of day through the year. Flat maps: day, twilight bands, then night. Calculated in your browser with NOAA's solar formulas, the method behind day/night maps like <a href="https://www.timeanddate.com/worldclock/sunearth.html" target="_blank" rel="noopener">timeanddate.com's</a>.</details></div>
   <div id="hoverTip" role="tooltip"></div><div id="hoverRing"></div>
   <div id="inset"></div>
   <div id="record">
@@ -538,10 +547,10 @@ const tex=new THREE.TextureLoader().load('/assets/earth-blue-marble.jpg');
 tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
 /* day/night in the style of Andrew Marsh's Earth/Sun model: lit hemisphere, city lights at night, ocean glint, sun-tracking atmosphere */
 const SUNV=new THREE.Vector3(1,0,0),blank=new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);blank.needsUpdate=true;
-const earthU={scanMap:{value:blank},scanRect:{value:0},scanMix:{value:0},atlas:{value:0},bend:{value:-1},dim:{value:1},morph:{value:0},mtarget:{value:0},map:{value:tex},nightMap:{value:blank},waterMap:{value:blank},sun:{value:SUNV},night:{value:0},bands:{value:0},hasNight:{value:0},hasWater:{value:0}};
+const earthU={satelliteStyle:{value:1},scanMap:{value:blank},scanRect:{value:0},scanMix:{value:0},atlas:{value:0},bend:{value:-1},dim:{value:1},morph:{value:0},mtarget:{value:0},map:{value:tex},nightMap:{value:blank},waterMap:{value:blank},sun:{value:SUNV},night:{value:0},bands:{value:0},hasNight:{value:0},hasWater:{value:0}};
 const earthMat=new THREE.ShaderMaterial({uniforms:earthU,side:THREE.DoubleSide,
   vertexShader:'uniform float morph,mtarget,bend;varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(position);float c=(1.-uv.y)*3.14159265,L=uv.x*6.2831853-3.14159265;float la=clamp(1.5707963-c,-1.4660766,1.4660766);vec3 f=mtarget>.5?vec3(1.,log(tan(.78539816+la*.5)),-L):vec3(c*cos(L),1.,-c*sin(L));if(bend>0.){float radius=(1.-bend)/bend+bend*c,a=bend*L,s=sin(a*.5);f=vec3(1.,(1.-bend)*log(tan(.78539816+la*.5))-bend*c+2.*radius*s*s,-radius*sin(a));}vec3 pp=mix(position,f,morph);gl_Position=projectionMatrix*modelViewMatrix*vec4(pp,1.);}',
-  fragmentShader:`uniform sampler2D map,nightMap,waterMap,scanMap;uniform float scanMix,scanRect;uniform vec3 sun;uniform float atlas,night,bands,hasNight,hasWater,morph,dim;varying vec2 vUv;varying vec3 vN;
+  fragmentShader:`uniform sampler2D map,nightMap,waterMap,scanMap;uniform float scanMix,scanRect,satelliteStyle;uniform vec3 sun;uniform float atlas,night,bands,hasNight,hasWater,morph,dim;varying vec2 vUv;varying vec3 vN;
   void main(){vec3 c=texture2D(map,vUv).rgb;
     vec3 n=normalize(vN);float d=dot(n,sun);
     float w=hasWater>.5?texture2D(waterMap,vUv).r:smoothstep(.02,.12,c.b-max(c.r,c.g));
@@ -554,6 +563,15 @@ const earthMat=new THREE.ShaderMaterial({uniforms:earthU,side:THREE.DoubleSide,
       base=mix(base,texture2D(scanMap,scanRect>.5?vUv:polarUV).rgb,scanMix);
     }
     if(night<.5){gl_FragColor=linearToOutputTexel(vec4(base*pow(dim,2.2),1.));return;}
+    if(satelliteStyle<.5){
+      // Shade the selected artwork in display space, like the SVG night overlay on flat sheets.
+      float shade=bands>.5?(d>-.0145?0.:d>-.1045?.16:d>-.2079?.28:d>-.309?.36:.42)
+                           :.42*(1.-smoothstep(-.26,.02,d));
+      vec3 paper=linearToOutputTexel(vec4(base,1.)).rgb;
+      vec3 shaded=mix(paper,vec3(0.,0.,30./255.),shade);
+      // Apply the same linear brightness control as the unshaded surface.
+      gl_FragColor=linearToOutputTexel(vec4(mix(shaded/12.92,pow((shaded+.055)/1.055,vec3(2.4)),step(vec3(.04045),shaded))*pow(dim,2.2),1.));return;
+    }
     vec3 dayc=base*(.84+.16*clamp(d*3.,0.,1.));
     vec3 nightc=mix(vec3(.004,.005,.007),vec3(.003,.006,.017),w);
     vec3 civ=vec3(.028,.11,.42),nau=vec3(.013,.05,.22),ast=vec3(.006,.018,.077);
@@ -1120,10 +1138,23 @@ function setMapLayout(projection,layout){
   });
   if(surfaces[projection])surfaces[projection].renderer.domElement.hidden=!usesEarthSurface(layout,projection);
 }
+const phoneLayers=document.createElement('dialog');
+phoneLayers.id='phoneLayers';
+const dismissLayers=document.createElement('button');
+dismissLayers.className='pickerClose';
+dismissLayers.textContent='Close';
+phoneLayers.append(dismissLayers);
+document.body.append(phoneLayers);
 let openLayoutButton=null;
 function closeLayoutPicker(){
   if(!openLayoutButton)return;
-  document.getElementById(openLayoutButton.getAttribute('aria-controls')).hidden=true;
+  const choices=document.getElementById(openLayoutButton.getAttribute('aria-controls'));
+  if(phoneLayers.open){
+    phoneLayers.close();
+    openLayoutButton.after(choices);
+    openLayoutButton.focus({preventScroll:true});
+  }
+  choices.hidden=true;
   openLayoutButton.setAttribute('aria-expanded','false');
   openLayoutButton=null;
 }
@@ -1135,14 +1166,22 @@ document.querySelectorAll('.layoutBtn').forEach(b=>b.onclick=()=>{
   const choices=document.getElementById(b.getAttribute('aria-controls'));
   choices.hidden=false;
   b.setAttribute('aria-expanded','true');
+  if(matchMedia('(max-width:600px)').matches && b.closest('main.all')){
+    phoneLayers.setAttribute('aria-label',choices.getAttribute('aria-label'));
+    phoneLayers.prepend(choices);
+    phoneLayers.showModal();
+  }
   choices.querySelector('[aria-pressed=true]').focus();
 });
 document.addEventListener('pointerdown',e=>{
-  if(!e.target.closest('.layoutBtn,.layoutChoices'))closeLayoutPicker();
+  if(!e.target.closest('.layoutBtn,.layoutChoices,#phoneLayers'))closeLayoutPicker();
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&openLayoutButton){openLayoutButton.focus();closeLayoutPicker()}
 });
+dismissLayers.onclick=closeLayoutPicker;
+phoneLayers.oncancel=e=>{e.preventDefault();closeLayoutPicker()};
+phoneLayers.onclick=e=>{if(e.target===phoneLayers)closeLayoutPicker()};
 document.querySelectorAll('[data-layout]').forEach(b=>b.onclick=()=>{
   if(morphAnim)return;
   const projection=b.dataset.projection;
@@ -1177,7 +1216,7 @@ function drawFlatSurface(projection){
   const atlas=Number(layouts[projection]==='atlas');
   f.material.uniforms.atlas.value=atlas;
   const key=[w,h,scale,x,y,merc?0:flatAngle,earthU.scanMix.value,earthU.scanMap.value.id,earthU.scanMap.value.version,earthU.map.value.id,earthU.map.value.version,earthU.nightMap.value.id,
-    atlas,earthU.hasNight.value,earthU.hasWater.value,earthU.dim.value,earthU.night.value,earthU.bands.value,
+    atlas,earthU.satelliteStyle.value,earthU.hasNight.value,earthU.hasWater.value,earthU.dim.value,earthU.night.value,earthU.bands.value,
     ...(sunOn?SUNV.toArray():[])].join('|');
   if(f.key===key)return;
   f.key=key;
@@ -1353,9 +1392,9 @@ const ll=([lo,la])=>`${Math.abs(la).toFixed(2)}°${la<0?'S':'N'} ${Math.abs(lo).
 /* ---------- flat-map day & night ---------- */
 let nightPending=false;
 /* Night over a drawn map: nested caps around the point opposite the Sun, each adding a little darkness. Drawn as shapes in the same step, so nothing has to load and the night never flickers. */
-const NIGHT_DARK=175/255;
+const NIGHT_DARK=.42;
 const NIGHT_SOFT=Array.from({length:36},(_,i)=>{const f=(i+.5)/36;return[Math.asin(.02-.28*f)/rad,NIGHT_DARK*(i+1)/36]});// [Sun altitude, total darkness from there down]
-const NIGHT_BANDS=[[-.83,70/255],[-6,110/255],[-12,145/255],[-18,NIGHT_DARK]];
+const NIGHT_BANDS=[[-.83,.16],[-6,.28],[-12,.36],[-18,NIGHT_DARK]];
 function drawNightShade(g,geo){
   const anti=[(sunSS[0]+360)%360-180,-sunSS[1]];let dark=0;
   for(const [alt,total] of sunOpt.twilight?NIGHT_BANDS:NIGHT_SOFT){
@@ -1522,6 +1561,7 @@ function syncEarthStyle(allMaps=false){
     }
   }
   const drawn=drawnTexture(style);
+  earthU.satelliteStyle.value=Number(style==='satellite');
   earthU.scanMap.value=drawn||(scan?scan.texture:blank);
   earthU.scanMix.value=drawn||scan?1:0;
   earthU.scanRect.value=drawn?1:0;
