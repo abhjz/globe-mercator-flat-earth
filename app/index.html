@@ -169,7 +169,7 @@ canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 #labels i{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;border:2px solid #2f6bff}
 .zoomctl{position:absolute;right:var(--toolbar-right,10px);max-width:calc(100% - var(--toolbar-right,10px) - 6px);flex-wrap:wrap;justify-content:flex-end;bottom:10px;display:flex;gap:4px;z-index:4}
 .layoutChoices{position:absolute;bottom:calc(100% + 6px);right:0;display:grid;gap:4px;padding:5px;background:#0f1830;border:1px solid #354663;border-radius:8px;box-shadow:0 6px 20px #0009}
-.panel:has(.layoutBtn[aria-expanded=true]),.zoomctl:has(.layoutBtn[aria-expanded=true]){z-index:12}
+.zoomctl:has(.layoutBtn[aria-expanded=true]){z-index:12}
 .layoutChoices[hidden]{display:none}
 .zoomctl .layoutChoices button{white-space:nowrap;text-align:left;font-size:12px}
 .layoutChoices button[aria-pressed=true],.layoutBtn[aria-expanded=true]{background:#2559d9}
