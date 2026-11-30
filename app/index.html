@@ -214,6 +214,7 @@ canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 #transitCard{left:12px;bottom:62px;z-index:9;width:min(365px,calc(100% - 24px));max-height:70%;overflow:auto;padding:12px;border:1px solid #cbb57b;border-radius:10px;background:#121a28f7;color:#e8eefc;font-size:13px}
 #transitCard>b{color:#ffe294}.finderBody{display:grid;gap:8px;margin-top:10px}.finderBody small,.finderFields label{color:#b8c6df}.finderFields{display:flex;flex-wrap:wrap;gap:8px}.finderFields label{display:grid;gap:3px;flex:1}.finderFields select{width:100%;min-width:0;color:#e8eefc;background:#18243a;border:1px solid #384966;border-radius:6px;padding:5px}.finderBody>button{justify-self:start}#transitFind{background:#ffe294;color:#171c22}#transitResults>div{display:grid;gap:5px;border-top:1px solid #384455;padding-top:8px;margin-top:6px}#transitResults button{justify-self:start}#transitStatus:empty,#transitResults:empty{display:none}
 .transitActions,.discBar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.coordError{color:#ffbdab}.solarGuide{font-size:12px;line-height:1.45;color:#f4deae}.solarGuide a{color:inherit;text-decoration:underline}
 .discPreview{display:grid;gap:6px;background:#0b111e;border-radius:8px;padding:8px}
 .discPreview svg{height:auto;width:min(100%,190px);justify-self:center;display:block}
 .discPreview svg text{fill:#bcc8da;font:11px system-ui}.transitChord{stroke:#888;stroke-width:1;stroke-dasharray:3 3}
@@ -322,7 +323,7 @@ body.focus #cardRail{display:none}
   <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="gleason" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
   <div id="obsCard" class="card" hidden aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide observer details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Observer · place, date and time</b>
     <div class="ofield"><label for="obsCity">Place</label><select id="obsCity"><option value="">Choose a city…</option><option value="25.2048,55.2708">Dubai</option><option value="24.4539,54.3773">Abu Dhabi</option><option value="24.7136,46.6753">Riyadh</option><option value="21.3891,39.8579">Mecca</option><option value="30.0444,31.2357">Cairo</option><option value="19.076,72.8777">Mumbai</option><option value="1.3521,103.8198">Singapore</option><option value="31.2304,121.4737">Shanghai</option><option value="35.6762,139.6503">Tokyo</option><option value="55.7558,37.6173">Moscow</option><option value="51.1694,71.4491">Astana</option><option value="51.5072,-0.1276">London</option><option value="48.8566,2.3522">Paris</option><option value="64.1466,-21.9426">Reykjavík</option><option value="69.6492,18.9553">Tromsø</option><option value="78.2232,15.6267">Longyearbyen (Svalbard)</option><option value="90,0">North Pole</option><option value="40.7128,-74.006">New York</option><option value="34.0522,-118.2437">Los Angeles</option><option value="28.5729,-80.649">Kennedy Space Center</option><option value="-23.5505,-46.6333">São Paulo</option><option value="-33.4489,-70.6693">Santiago</option><option value="-53.1638,-70.9171">Punta Arenas</option><option value="-54.8019,-68.303">Ushuaia</option><option value="-33.9249,18.4241">Cape Town</option><option value="-26.2041,28.0473">Johannesburg</option><option value="-20.1609,57.5012">Port Louis (Mauritius)</option><option value="-31.9523,115.8613">Perth</option><option value="-33.8688,151.2093">Sydney</option><option value="-36.8485,174.7633">Auckland</option><option value="-77.8419,166.6863">McMurdo Station</option><option value="-90,0">South Pole (Amundsen–Scott)</option></select></div>
-    <div class="ofield two"><span><label for="obsLat">Latitude (°N +, °S −)</label><input id="obsLat" type="number" step="0.0001" min="-90" max="90" value="25.2048"></span><span><label for="obsLon">Longitude (°E +, °W −)</label><input id="obsLon" type="number" step="0.0001" min="-180" max="180" value="55.2708"></span></div>
+    <div class="ofield two"><span><label for="obsLat">Latitude (°N +, °S −)</label><input id="obsLat" type="number" required step="any" aria-describedby="obsLatError" min="-90" max="90" value="25.2048"><small id="obsLatError" class="coordError" hidden>Enter a latitude from −90° to 90°.</small></span><span><label for="obsLon">Longitude (°E +, °W −)</label><input id="obsLon" type="number" required step="any" aria-describedby="obsLonError" min="-180" max="180" value="55.2708"><small id="obsLonError" class="coordError" hidden>Enter a longitude from −180° to 180°.</small></span></div>
     <div class="row"><button id="obsSet">Set location</button><button id="obsPick" aria-pressed="false">Pick on map</button><button id="obsPlane">Plane position</button></div>
     <div class="ofield"><label for="obsTime">Date and time (UTC)</label><span class="obsWhen"><input id="obsTime" type="text" placeholder="dd/mm/yyyy, hh:mm" autocomplete="off" spellcheck="false" aria-describedby="obsTimeErr"><button id="obsCal" type="button" title="Open the calendar" aria-label="Open the calendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><input id="obsCalPick" type="datetime-local" step="60" tabindex="-1" aria-hidden="true"></span><small id="obsTimeErr" role="alert"></small></div>
     <div class="row"><button id="obsTimeSet">Use this time</button><button id="obsNow">Now</button></div>
@@ -387,6 +388,7 @@ body.focus #cardRail{display:none}
     <div class="finderFields"><label>Target<select id="transitTarget"><option>Both</option><option>Sun</option><option>Moon</option></select></label>
     <label>Radius<select id="transitRadius"><option value="0">Observer only</option><option value="25">25 km</option><option value="50" selected>50 km</option><option value="100">100 km</option></select></label>
     <label>From now<select id="transitDays"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option></select></label></div>
+    <p id="transitSolarGuide" class="solarGuide">For a solar transit, use solar viewers for direct viewing. Cameras, binoculars and telescopes need a solar filter secured over the front of the optics. Keep protection in place throughout the transit. <a href="https://science.nasa.gov/eclipses/safety/" target="_blank" rel="noopener">NASA viewing guide</a></p>
     <small>Checks the observer and eight points on the selected radius.</small>
     <button id="transitFind">Find transits</button><div id="transitStatus" role="status"></div><div id="transitResults"></div></div>
   </div>
@@ -419,6 +421,7 @@ body.focus #cardRail{display:none}
     <label class="eclipseCatalog">Eclipse dates<select id="eclipseDates" size="5" aria-label="Eclipse dates"></select></label>
     <div id="eclipseDetails" hidden><div id="eclipseObserver" hidden><div class="observerEclHead"><strong id="eclipseLocalType"></strong><span id="eclipseLocation"></span></div><button id="eclipsePickSite">Pick on map</button>
     <div class="observerEclView"><svg id="eclipseDisc" viewBox="-55 -55 110 110" role="img" aria-label="Sun as seen from this location, north up and east left"><defs><clipPath id="sunLimb"><circle r="42"/></clipPath></defs><circle r="42" fill="#ffd274"/><circle id="observerMoon" clip-path="url(#sunLimb)" fill="#0a111b"/><circle r="42" fill="none" stroke="#ffd274" stroke-opacity=".4" stroke-width=".5"/></svg><div><div id="eclipseLocalStats"></div><small id="eclipseDiscTime"></small></div></div>
+    <p class="solarGuide" id="eclipseSolarGuide">Use solar viewers to look at the bright Sun. Cameras, binoculars and telescopes need a solar filter secured over the front of the optics. Never use simulated timings to decide when to remove eye protection. <a href="https://science.nasa.gov/eclipses/safety/" target="_blank" rel="noopener">NASA viewing guide</a></p>
     <div id="eclipseContacts" aria-label="Local contacts in UTC"></div><small>Local predictions by Astronomy Engine · <a href="https://github.com/angristan/eclipse" target="_blank" rel="noopener">Eclipse Tracker inspiration</a></small></div>
     <div id="eclNow"></div><div id="eclInset" hidden></div>
     <div class="eclJump"><button id="eclPlay">▶ Watch it pass</button></div>
@@ -2726,13 +2729,25 @@ function obsRefresh(){const ms=sunTime(),s=sunAlt([obs.lon,obs.lat],subsolar(ms)
   $('#obsInfo').innerHTML=`<b style="font-size:12px;color:#e8eefc">${obs.name}</b> · ${llTxt(obs.lat,obs.lon)}<br>${dmyText(ms)} UTC · Sun ${s.alt.toFixed(1)}° ${s.alt>=0?'above':'below'} the horizon, bearing ${Math.round(s.az)}° (${phase(s.alt)})<br>Moon ${mo.alt.toFixed(1)}° ${mo.alt>=0?'above':'below'} the horizon, ${Math.round(m.k*100)}% lit`+(stVis&&stZen()?`<br>✦ Closest to overhead: ${stZen()}`:'');
   if(!obsTimeEdit&&document.activeElement!==$('#obsTime'))$('#obsTime').value=dmyText(ms);
 }
+const observerFields=[$('#obsLat'),$('#obsLon')];
+function markCoordinate(field,invalid){
+  field.setAttribute('aria-invalid',String(invalid));
+  document.getElementById(field.id+'Error').hidden=!invalid;
+}
 function setObs(la,lo,name){la=Math.max(-90,Math.min(90,+la));lo=((+lo+540)%360)-180;if(isNaN(la)||isNaN(lo))return;
+  for(const field of observerFields)markCoordinate(field,false);
   Object.assign(obs,{lat:la,lon:lo,name:name||'Chosen point',on:true});if(finderEnabled)resetFinder();$('#obsLat').value=la.toFixed(4);$('#obsLon').value=lo.toFixed(4);
   obsDot.position.copy(V([lo,la],1.012));obsDot.visible=true;obsLabel.v.copy(obsDot.position);obsLabel.on=true;obsLabel.s.textContent='Observer';drawObs2D();obsRefresh();if(eclActive)renderObserverEclipse(sunTime());mphUpdate();stObs();domeKey='';domeMapKey='';wxObsMoved()}
 function setObsCard(on){$('#obsCard').hidden=!on;$('#obsBtn').classList.toggle('on',on);$('#obsBtn').setAttribute('aria-pressed',on);if(on){if(!obs.on)setObs(obs.lat,obs.lon,obs.name);obsRefresh()}}
 $('#obsBtn').onclick=()=>setObsCard($('#obsCard').hidden);
 $('#obsCity').onchange=e=>{if(!e.target.value)return;const [la,lo]=e.target.value.split(',').map(Number);setObs(la,lo,e.target.selectedOptions[0].textContent)};
-$('#obsSet').onclick=()=>{$('#obsCity').value='';setObs($('#obsLat').value,$('#obsLon').value,'Chosen point')};
+$('#obsSet').onclick=()=>{
+  const invalid=observerFields.filter(field=>!field.validity.valid);
+  for(const field of observerFields)markCoordinate(field,invalid.includes(field));
+  if(invalid.length){invalid[0].focus();return}
+  $('#obsCity').value='';
+  setObs($('#obsLat').valueAsNumber,$('#obsLon').valueAsNumber,'Chosen point');
+};
 for(const id of ['#obsLat','#obsLon'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter')$('#obsSet').click()});
 $('#obsPlane').onclick=()=>{const p=path[idxAt(T)].p;$('#obsCity').value='';setObs(p[1],p[0],'Plane position')};
 /* The observer's date is always dd/mm/yyyy (a native date field follows the browser's region). obsTimeEdit keeps playback from overwriting what is being typed. */
@@ -3534,6 +3549,7 @@ function stopFinder(){
 function resetFinder(){
   closeDiscPreview();stopFinder();finderList.replaceChildren();setFinderPin(null);
   $('#transitWhere').textContent=obs.on?obs.name+' · '+llTxt(obs.lat,obs.lon):'Choose an observer to search from.';
+  $('#transitSolarGuide').hidden=$('#transitTarget').value==='Moon';
   $('#transitFind').disabled=!obs.on;
   $('#transitStatus').textContent='';
 }
@@ -3560,6 +3576,12 @@ function openDiscPreview(event,row,trigger){
   </svg><div class="discBar"><button type="button" class="discPlay"></button><span class="discClock"></span></div>
   <input type="range" min="0" max="1000" step="1" value="0" aria-label="Transit replay position">
   <small>⅛ speed · North up · ISS marker enlarged</small>`;
+  if(event.body==='Sun'){
+    const note=document.createElement('small');
+    note.className='solarGuide';
+    note.textContent='Simulated replay. Keep solar protection in place throughout real viewing.';
+    panel.append(note);
+  }
   const svg=panel.querySelector('svg'),dot=panel.querySelector('.transitMarker');
   svg.setAttribute('aria-label','ISS path across the '+event.body+' from the predicted viewing point');
   panel.querySelector('.transitDisc').setAttribute('fill',event.body==='Sun'?'#ffcf66':'#d7dee7');
