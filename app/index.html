@@ -291,6 +291,21 @@ main:has(#ground:not([hidden])) #cardRail{z-index:45;top:92px;max-height:calc(10
 main:has(#ground:not([hidden])) #cardRail>.card:not(#domeCard,#wxCard,#prayCard,#qbCard,#qcCard){position:absolute!important;visibility:hidden;pointer-events:none}
 body.focus #cardRail{display:none}
 @media(max-width:600px){#cardRail{left:8px;right:8px;width:auto;max-height:56%}main:is(.sunon,.rulon) #cardRail{right:104px}}
+#phonePlay{display:none}
+.activeMapTools,.mapActions{display:contents}
+@media(max-width:600px){
+  #phonePlay{display:inline-grid;place-items:center;min-width:34px}
+  #timeChip[aria-expanded=true]{border-color:#9fb6ff}
+  .zoomctl,main:is(.sunon,.rulon) .panel.show:not(:has(~ .panel.show)) .zoomctl{--toolbar-right:6px;bottom:6px}
+  .mapActions,.activeMapTools{display:flex;gap:4px}
+  .mapActions{flex:none}
+  .zoomctl button{min-height:38px}
+  .activeMapTools{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .activeMapTools:not(:has(button:not([hidden]))){display:none}
+  .activeMapTools button{flex:none}
+  #ruler{bottom:100px}
+  .tools{bottom:96px}
+}
 </style>
 </head>
 <body>
@@ -308,7 +323,7 @@ body.focus #cardRail{display:none}
   <details class="dd" id="ddSat"><summary><span class="gl">SAT</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Satellites"><button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button><button id="transitBtn" class="tog" aria-pressed="false" style="--c:#ffe294"><svg class="ic" aria-hidden="true"><use href="#i-transit"/></svg>ISS Transit Finder</button><button id="hubbleBtn" class="tog" aria-pressed="false" style="--c:#ffabdf">Hubble</button><small id="hubbleInfo" hidden></small></div></details>
   <div class="grp place" role="group" aria-label="Your place"><button id="obsBtn" aria-pressed="false" title="Choose the place used by Weather, Prayer, Qibla, the dome and the ground view"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="obsBtnTxt">Your place</span></button></div><details class="dd" id="placeTools"><summary><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Place tools ▾</summary><div class="ddm" role="group" aria-label="Place tools"><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer"><svg class="ic" aria-hidden="true"><use href="#i-cloudsun"/></svg>Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer"><svg class="ic" aria-hidden="true"><use href="#i-mosque"/></svg>Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</button><button id="hdrQc" class="tog" aria-pressed="false" style="--c:#ffb000" title="An arrow at every capital pointing to the Kaaba in Makkah; click one to draw its line"><svg class="ic" aria-hidden="true"><use href="#i-capitals"/></svg>Qibla for capitals</button></div></details>
-  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><span class="headerClock"><button id="timeChip" title="The time every map, card and the sky show right now. Click to go back to the current time."></button><button id="headerNow" title="Return to current UTC at 1 second per second">Now</button></span><button id="barsBtn" class="icb" aria-pressed="false" aria-label="Hide bars" title="Hide the title, tools, controls and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button><button id="fsBtn" class="icb" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg></button>
+  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><span class="headerClock"><button id="timeChip" title="The time every map, card and the sky show right now. Click to go back to the current time."></button><button id="phonePlay" aria-label="Play map time">▶</button><button id="headerNow" title="Return to current UTC at 1 second per second">Now</button></span><button id="barsBtn" class="icb" aria-pressed="false" aria-label="Hide bars" title="Hide the title, tools, controls and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button><button id="fsBtn" class="icb" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg></button>
 
   <div class="legend" style="width:100%"><span id="legend"></span><span id="leg-la" hidden><s style="background:#c77dff"></s>LA801 · LATAM Santiago → Auckland, 28–29 Nov 2026 (approximate)</span><span id="leg-ek" hidden><s style="background:#7fa8ff"></s>EK416 · Emirates Dubai → Sydney, 28–29 Nov 2026 (approximate)</span><span id="leg-qf" hidden><s style="background:#ffe14d"></s>QF646 · Qantas Perth → Sydney, 28 Nov 2026 (great-circle route)</span><span id="leg-sa" hidden><s style="background:#f4f4f4"></s>SA281 · South African Airways Perth → Johannesburg, 27–28 Nov 2026 (great-circle route)</span><span id="leg-s2" hidden><s style="background:#ff6ec7"></s>SA226 · South African Airways Cape Town → São Paulo, 28 Nov 2026 (great-circle route)</span><span id="leg-a7" hidden><s style="background:#c6ff3d"></s>A77i 01 · Cairo → Dubai → London → Shanghai → Sydney (great-circle legs)</span><span id="leg-pa" hidden><s style="background:#ff1a1a"></s>Pan Am Flight 50 · 747SP pole-to-pole, 28–30 Oct 1977 · 54 h 07 min 12 s</span></div>
 </header>
@@ -1416,9 +1431,16 @@ $('#rspeed').onchange=()=>{
   rSpeedSet=true;
   if(rPlay!==null&&sunMode==='now'&&rSpeed()!==1)toCustom();
 };
+function showPlaybackState(playing){
+  for(const button of [$('#rplay'),$('#phonePlay')]){
+    button.textContent=playing?'❚❚':'▶';
+    button.setAttribute('aria-label',playing?'Pause map time':'Play map time');
+  }
+}
+$('#phonePlay').onclick=()=>$('#rplay').click();
 function stopRulerPlay(){
   cancelAnimationFrame(rPlay);rPlay=null;
-  $('#rplay').textContent='▶';$('#rplay').setAttribute('aria-label','Animate');
+  showPlaybackState(false);
   sunUpdate();stDraw2D(true);
 }
 $('#rplay').onclick=()=>{
@@ -1428,7 +1450,7 @@ $('#rplay').onclick=()=>{
 };
 function startRulerPlay(live=false){
   if(!rSpeedSet)$('#rspeed').value=String(rSpeedDefault());
-  $('#rplay').textContent='❚❚';$('#rplay').setAttribute('aria-label','Pause');
+  showPlaybackState(true);
   if(!live)toCustom();
   let last=performance.now(),lastFull=-Infinity;
   const tick=now=>{
@@ -1487,6 +1509,7 @@ function sunUpdate(){const ms=sunTime();sunSS=subsolar(ms);smUpdate();eclUpdate(
   rRender();if(!$('#obsCard').hidden)obsRefresh();
   $('#sunAtPlane').textContent=trackOn?`At the plane (${ll(pp)}): Sun ${s.alt.toFixed(1)}° ${s.alt>=0?'above':'below'} the horizon, bearing ${Math.round(s.az)}° · ${phase(s.alt)}`+(sunMode==='flight'?'':' (plane shown at the slider time)'):'';
 }
+const phoneLayout=matchMedia('(max-width:600px)');
 let earthStyle=null, rulerOpen=false;
 function syncEarthStyle(allMaps=false){
   const style=earthStyle||(sunOn?'atlas':'satellite');
@@ -1521,18 +1544,23 @@ document.querySelectorAll('[data-earth-style]').forEach(b=>b.onclick=()=>{
 function syncSunControls(){
   $('#sunCard').style.display=sunOn?'block':'none';
   document.querySelectorAll('.sunControlsBtn').forEach(b=>b.setAttribute('aria-expanded',rulerOpen));
+  if(phoneLayout.matches)$('#timeChip').setAttribute('aria-expanded',String(rulerOpen));
+  else $('#timeChip').removeAttribute('aria-expanded');
   $('#ruler').hidden=!rulerOpen;
   $('#main').classList.toggle('sunon',sunOn&&rulerOpen);
   $('#main').classList.toggle('rulon',!$('#ruler').hidden&&!(sunOn&&rulerOpen));
   rRender();
 }
 document.querySelectorAll('.sunControlsBtn').forEach(b=>b.onclick=()=>{
+  toggleRuler();
+});
+function toggleRuler(){
   rulerOpen=!rulerOpen;
   syncSunControls();
   if(rulerOpen)sunUpdate();
-});
+}
 function setSun(on){
-  sunOn=on;if(on)rulerOpen=true;
+  sunOn=on;if(on&&!phoneLayout.matches)rulerOpen=true;
   syncEarthStyle();syncSunControls();setTimeout(resize,0);
   $('#sunBtn').classList.toggle('on',on);$('#sunBtn').setAttribute('aria-pressed',on);
   earthU.night.value=Number(on);applySunOpts();sunUpdate();
@@ -1551,7 +1579,7 @@ $('#sunView').onclick=()=>{needGlobe();camGoal=SUNV.clone().normalize()};
 const sunLabel={v:new THREE.Vector3(),on:false,d:document.createElement('i'),s:document.createElement('span')};
 sunLabel.s.textContent='Sun overhead';sunLabel.s.style.color='#ffd76a';sunLabel.d.style.borderColor='#ffd23f';$('#labels').append(sunLabel.d,sunLabel.s);
 $('#sunBtn').onclick=()=>setSun(!sunOn);
-function setSM(on){smOn=on;if(on)rulerOpen=true;$('#smBtn').classList.toggle('on',on);$('#smBtn').setAttribute('aria-pressed',on);
+function setSM(on){smOn=on;if(on&&!phoneLayout.matches)rulerOpen=true;$('#smBtn').classList.toggle('on',on);$('#smBtn').setAttribute('aria-pressed',on);
   syncSunControls();setTimeout(resize,0);if(on)sunUpdate();else smUpdate();plKey='';plUpdate();plFrame()}
 $('#smBtn').onclick=()=>setSM(!smOn);
 document.querySelectorAll('[data-sunmode]').forEach(b=>b.onclick=()=>{if(b.dataset.sunmode==='custom'&&sunCustom==null)sunCustom=sunTime();sunMode=b.dataset.sunmode;document.querySelectorAll('[data-sunmode]').forEach(x=>x.classList.toggle('on',x===b));sunUpdate()});
@@ -3709,7 +3737,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details
     $('#obsBtnTxt').textContent=obs.on?obs.name:'Your place';
     const k=`${sunMode}|${Math.floor(sunTime()/(sunMode==='now'?1000:60000))}`;if(k!==last){last=k;const t=new Date(sunTime()).toISOString().slice(0,sunMode==='now'?19:16).replace('T',' ');
       chip.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><b></b> <span class="tcd">'+t.slice(0,10)+' </span>'+t.slice(11)+' UTC';chip.querySelector('b').textContent=MODE[sunMode]||sunMode;chip.classList.toggle('chosen',sunMode==='custom');
-      chip.setAttribute('aria-label',`Map time: ${MODE[sunMode]||sunMode}, ${t} UTC.`+(sunMode==='now'?'':' Click to go back to the current time.'))}};
+      chip.setAttribute('aria-label',`Map time: ${MODE[sunMode]||sunMode}, ${t} UTC.`+ (phoneLayout.matches?' Time and playback controls.':' Return to current UTC.'))}};
   setInterval(tick,500);tick();
   function returnToNow(){
     if(rPlay!==null)stopRulerPlay();
@@ -3723,7 +3751,15 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details
     if(!$('#obsCard').hidden)obsRefresh();
     tick();
   }
-  chip.onclick=returnToNow;
+  const updateClockAction=()=>{
+    chip.title=phoneLayout.matches?'Time and playback controls':'Return to current UTC';
+    if(phoneLayout.matches)chip.setAttribute('aria-controls','ruler');
+    else chip.removeAttribute('aria-controls');
+    last='';tick();syncSunControls();
+  };
+  phoneLayout.addEventListener('change',updateClockAction);
+  updateClockAction();
+  chip.onclick=()=>phoneLayout.matches?toggleRuler():returnToNow();
   $('#headerNow').onclick=returnToNow;
 }
 /* Each enabled tool has a persistent panel toggle in every map toolbar. */
@@ -3732,19 +3768,27 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details
   const rail=document.createElement('div');rail.id='cardRail';main.append(rail);
   rail.append(...document.querySelectorAll('.card'));
   const bars=[...document.querySelectorAll('.zoomctl')];
+  const toolStrips=bars.map(bar=>{
+    const actions=document.createElement('div'),tools=document.createElement('div');
+    actions.className='mapActions';
+    tools.className='activeMapTools';
+    actions.append(...bar.children);
+    bar.append(tools,actions);
+    return tools;
+  });
   const cards=[...document.querySelectorAll('.card')].filter(c=>c.querySelector(':scope>.cardMin'));
   const shown=c=>!c.hidden&&getComputedStyle(c).display!=='none',was=new Map();
   for(const c of cards){
     const toggle=c.querySelector('.cardMin'),title=c.querySelector(':scope>b');
     const hideLabel=toggle.getAttribute('aria-label').replace(/^Show /,'Hide ');
     const showLabel=hideLabel.replace(/^Hide /,'Show ');
-    const buttons=bars.map(bar=>{
+    const buttons=toolStrips.map(strip=>{
       const b=document.createElement('button');
       b.className='restoreCard';b.hidden=true;
       b.setAttribute('aria-controls',c.id);
       b.append(title.querySelector('.ic').cloneNode(true));
       b.style.setProperty('--card-color',getComputedStyle(title).color);
-      bar.insertBefore(b,bar.querySelector('[data-z="in"]'));
+      strip.append(b);
       b.onclick=()=>{toggle.click();b.focus()};
       return b;
     });
@@ -3798,7 +3842,7 @@ if(!q.size){
   document.querySelector('[data-sunmode="now"]').click();
   startRulerPlay();
 }else if(!q.has('omo')&&!q.has('ecl')){
-  rulerOpen=true;
+  rulerOpen=!phoneLayout.matches;
   syncSunControls();
   $('#rplay').click();
 }
