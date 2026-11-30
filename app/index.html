@@ -1020,9 +1020,29 @@ const historicalMaps={
   gleason1892:{title:'Alexander Gleason (1892)',image:'/assets/gleason-1892.webp',sheet:'/assets/gleason-1892-sheet.webp',width:4773/6794*960,pole:[336.4,481.4],radius:255.2,rotation:90,note:'Aligned to the printed Greenwich meridian and latitude circles.'},
   monte1587:{title:'Urbano Monte (1587)',image:'/assets/monte-1587.webp',sheet:'/assets/monte-1587-sheet.webp',width:7759/7770*960,pole:[479,480.5],radius:452.5,rotation:18,note:'Aligned to the historical grid, using about 18° W for the Canary Islands meridian. Drawings retain their historical positions.'}
 };
-// Phones and tablets load smaller copies: the full scans (up to 27 megapixels) are too large for them to decode.
+// Phones and tablets show a light copy of each historical map at once, then switch to the full scan when it has loaded.
+// If a full scan ever crashed the page (the mark below is still there at the next start), that device keeps the light copies.
+const HD_MARK='gvmg.hdTrying';
+let hdAllowed=renderer.capabilities.maxTextureSize>=4096&&!navigator.connection?.saveData,hdPending=0;
+try{if(localStorage.getItem(HD_MARK)){hdAllowed=false}}catch{}
+function hdStart(){hdPending++;try{localStorage.setItem(HD_MARK,'1')}catch{}}
+function hdEnd(){if(--hdPending>0)return;hdPending=0;setTimeout(()=>{if(!hdPending)try{localStorage.removeItem(HD_MARK)}catch{}},4000)}
+if(hdAllowed)addEventListener('pagehide',()=>{try{localStorage.removeItem(HD_MARK)}catch{}});
 if(matchMedia('(pointer:coarse)').matches||renderer.capabilities.maxTextureSize<=4096||navigator.connection?.saveData)
-  for(const scan of Object.values(historicalMaps))for(const part of ['image','sheet'])scan[part]=scan[part].replace('.webp','-phone.webp');
+  for(const scan of Object.values(historicalMaps))for(const part of ['image','sheet']){
+    scan[part+'Full']=scan[part];
+    scan[part]=scan[part].replace('.webp','-phone.webp');
+  }
+function upgradeTexture(scan){
+  if(!scan.imageFull||!hdAllowed||scan.textureAsked)return;
+  scan.textureAsked=true;hdStart();
+  new THREE.TextureLoader().load(scan.imageFull,t=>{
+    t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+    const old=scan.texture;scan.texture=t;
+    if(earthU.scanMap.value===old)earthU.scanMap.value=t;
+    old.dispose();hdEnd();
+  },undefined,hdEnd);
+}
 const layouts={gleason:'earth',merc:'earth'},surfaces={};
 const mercCaption=$('#p-merc .cap'),originalMercCaption=mercCaption.innerHTML;
 const flatCaption=$('#p-gleason .cap'),gleasonCaption=flatCaption.innerHTML;
@@ -1173,13 +1193,27 @@ function sheetFit(scan,w,h,radius){
   return d3.zoomIdentity.translate(w*(1-k)/2,h*(1-k)/2).scale(k);
 }
 /* The scanned sheet is an image behind the drawing, in a layer of its own: redrawing the lines never repaints the large scan. */
-const sheetBox=document.createElement('div'),sheetImg=new Image();let sheetScan=null;
-sheetBox.className='flatSheet';sheetBox.hidden=true;sheetImg.alt='';sheetImg.decoding='async';sheetImg.draggable=false;
-sheetBox.append(sheetImg);$('#p-gleason').prepend(sheetBox);
+const sheetBox=document.createElement('div');let sheetImg=new Image(),sheetScan=null;
+sheetBox.className='flatSheet';sheetBox.hidden=true;
+$('#p-gleason').prepend(sheetBox);
+function sheetImage(scan,src){
+  const img=new Image();img.alt='';img.decoding='async';img.draggable=false;
+  img.style.width=scan.width+'px';img.style.height='960px';img.src=src;
+  return img;
+}
+function showSheet(img){sheetImg=img;sheetBox.replaceChildren(img)}
 function placeSheet(scan,W,H){
   sheetBox.hidden=!scan;
   if(!scan)return;
-  if(sheetScan!==scan){sheetScan=scan;sheetImg.src=scan.sheet;sheetImg.style.width=scan.width+'px';sheetImg.style.height='960px'}
+  if(sheetScan!==scan){
+    sheetScan=scan;
+    showSheet(scan.sheetReady||sheetImage(scan,scan.sheet));
+    if(scan.sheetFull&&hdAllowed&&!scan.sheetAsked){
+      scan.sheetAsked=true;hdStart();
+      const full=sheetImage(scan,scan.sheetFull);
+      full.decode().then(()=>{scan.sheetReady=full;if(sheetScan===scan){showSheet(full);moveSheet(gSvg.node().clientWidth,gSvg.node().clientHeight)}}).catch(()=>{}).finally(hdEnd);
+    }
+  }
   moveSheet(W,H);
 }
 function moveSheet(W,H){
@@ -1458,6 +1492,7 @@ function syncEarthStyle(allMaps=false){
     if(!scan.texture){
       scan.texture=new THREE.TextureLoader().load(scan.image);
       scan.texture.colorSpace=THREE.SRGBColorSpace;scan.texture.anisotropy=8;
+      upgradeTexture(scan);
     }
   }
   const drawn=drawnTexture(style);
