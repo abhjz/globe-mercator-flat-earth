@@ -94,7 +94,24 @@
   .closing .close__word { line-height: 1.1; padding-top: .08em; }
   @media (min-width: 640px) { .closing .close__word { font-size: clamp(30px, 6.1vw, 84px); white-space: nowrap; } }
 </style>
-</head>
+<style>
+.flight{padding:clamp(26px,4vw,64px) 0;background:#101214;color:#f7f6f0;min-height:calc(100svh - 72px);display:grid;align-content:center}
+.flight-head{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:end;margin-bottom:clamp(20px,3vw,44px)}
+.flight h1{font:400 clamp(42px,5.5vw,84px)/.99 var(--font-display);letter-spacing:-.054em;text-wrap:balance}
+.flight-intro p{font-size:clamp(16px,1.35vw,21px);line-height:1.45;max-width:42ch}
+.flight-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.flight-actions a:last-child{color:#dddecf;text-decoration:underline;text-underline-offset:4px;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+.flight-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;border:1px solid #343c40;border-radius:14px;background:#0a0f14}
+.flight-view{padding:12px 14px;min-width:0}.flight-view+.flight-view{border-left:1px solid #343c40}
+.flight-view h2{font:500 clamp(16px,1.4vw,21px)/1.2 var(--font-text);letter-spacing:0}.flight-view img{display:block;width:100%;height:auto;max-height:45svh;object-fit:contain}
+.flight-leg{font:500 14px var(--font-text);display:flex;gap:10px;align-items:center;margin-bottom:12px;color:#d6d8d7}.flight-leg:before{content:"";height:3px;width:23px;background:#ffbf47}.flight-picker{display:none}
+@media(max-width:700px){.flight-head{display:block}.flight-intro p{margin-top:12px}.flight-actions{gap:10px;margin-top:10px}.flight{padding:24px 0;min-height:auto}
+.flight[data-ready] .flight-picker{display:flex;background:#1b2024;border-radius:10px;margin-bottom:8px;padding:3px;gap:3px}
+.flight-picker button{flex:1;color:#d3d8d8;background:transparent;border:0;border-radius:7px;min-height:44px;font:500 14px var(--font-text)}
+.flight-picker button[aria-pressed=true]{color:#101410;background:#dafa9c}
+.flight-board{grid-template-columns:1fr}.flight-view+.flight-view{border:0}.flight[data-ready] .flight-view:not(.selected){display:none}.flight[data-ready] .flight-view h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.flight-view{padding:6px}}
+@media(prefers-reduced-motion:no-preference){.flight-board{animation:flight-enter .42s ease-out}@keyframes flight-enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style></head>
 <body>
 <!-- type: software
      deal: hero collage, nav nav-centre, close close-word, footer footer-dark, rhythm dark-band, buttons tonal, mark ring, ground sand
@@ -117,31 +134,22 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text grid hero__grid">
-      <div class="hero__text span-5">
-        <h1 id="hero-h">Map Projection Tool: Globe, Mercator, Flat Earth</h1>
-        <p class="hero__lead">Put the same Earth on three maps at once and see what each one bends. Flights, sunlight, stars, eclipses and the Qibla move on all three together.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="/app/">Open the map<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#maps">See the maps</a></div>
-        <p class="hero__proof">Test it on One More Orbit: 40,193 km over both poles in 46 h 40 m 22 s.</p>
-      </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="The app comparing the globe, the Mercator map and Gleason's flat map side by side, with the One More Orbit flight on each">
-        <div class="ly-piece ly-piece--main a-win" aria-hidden="true">
-          <div class="a-win__bar"><span class="a-win__dots"><i></i><i></i><i></i></span><b>Globe vs Mercator vs Flat earth</b><span>One More Orbit, 2019</span></div>
-          <div class="a-win__tabs"><span class="is-on">All three</span><span>Globe</span><span>Mercator</span><span>Flat earth</span></div>
-          <img src="/lp/img/three-maps.jpg" alt="" width="1600" height="570" fetchpriority="high">
-        </div>
-        <div class="ly-piece ly-piece--note a-card" aria-hidden="true" data-ly-steps="700">
-          <div class="a-card__row"><b class="a-card__t">One More Orbit</b><span class="a-chip" data-step data-step-at="4">46 h 40 m</span></div>
-          <div class="a-line" data-step><i style="--c:#f5b400"></i><span>Kennedy to <b>Astana</b> over the North Pole</span></div>
-          <div class="a-line" data-step><i style="--c:#ff4f8b"></i><span>Astana to <b>Mauritius</b></span></div>
-          <div class="a-line" data-step><i style="--c:#e8423a"></i><span>Mauritius to <b>Punta Arenas</b> over the South Pole</span></div>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section g2" id="maps" aria-labelledby="maps-h">
+  <section class="flight" aria-labelledby="hero-h"><div class="wrap"><div class="flight-head"><h1 id="hero-h">How does a polar flight look on three maps?</h1><div class="flight-intro"><p>Trace the One More Orbit flight over the North Pole. Or choose a place and compare the Qibla direction toward the Kaaba in Makkah on all three maps.</p><div class="flight-actions"><a class="btn btn--primary" href="/app/">Open the map</a><a href="https://t.me/abhjz">Get an access code on Telegram</a></div></div></div><p class="flight-leg">Kennedy → North Pole → Astana</p><div class="flight-picker" role="group" aria-label="Map projection"><button type="button" aria-controls="hero-globe" aria-pressed="true">Globe</button><button type="button" aria-controls="hero-mercator" aria-pressed="false">Mercator</button><button type="button" aria-controls="hero-flat" aria-pressed="false">Flat Earth</button></div><div class="flight-board"><div class="flight-view selected" id="hero-globe"><h2>Globe</h2><img src="/lp/img/hero-globe.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Globe view"></div><div class="flight-view " id="hero-mercator"><h2>Mercator</h2><img src="/lp/img/hero-mercator.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Mercator view"></div><div class="flight-view " id="hero-flat"><h2>Flat Earth</h2><img src="/lp/img/hero-flat.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Flat Earth view"></div></div></div></section>
+<script>
+const flight = document.querySelector('.flight');
+const options = flight.querySelectorAll('button');
+for (const button of options) {
+  button.addEventListener('click', () => {
+    for (const option of options) {
+      const active = option === button;
+      option.setAttribute('aria-pressed', String(active));
+      document.getElementById(option.getAttribute('aria-controls')).classList.toggle('selected', active);
+    }
+  });
+}
+flight.dataset.ready = '';
+</script>
+<section class="section g2" id="maps" aria-labelledby="maps-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head">
