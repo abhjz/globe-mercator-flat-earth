@@ -105,7 +105,7 @@
 .flight-view{padding:12px 14px;min-width:0}.flight-view+.flight-view{border-left:1px solid #343c40}
 .flight-view h2{font:500 clamp(16px,1.4vw,21px)/1.2 var(--font-text);letter-spacing:0}.flight-view img{display:block;width:100%;height:auto;max-height:45svh;object-fit:contain}
 .flight-leg{font:500 14px var(--font-text);display:flex;gap:10px;align-items:center;margin-bottom:12px;color:#d6d8d7}.flight-leg:before{content:"";height:3px;width:23px;background:#ffbf47}.flight-picker{display:none}
-@media(max-width:700px){.flight-head{display:block}.flight-intro p{margin-top:12px}.flight-actions{gap:10px;margin-top:10px}.flight{padding:24px 0;min-height:auto}
+@media(max-width:700px){.flight-head{display:block}.flight-intro p{margin-top:12px}.flight-actions{gap:4px 10px;margin-top:6px}.flight-head{margin-bottom:12px}.flight{padding:18px 0;min-height:auto}
 .flight[data-ready] .flight-picker{display:flex;background:#1b2024;border-radius:10px;margin-bottom:8px;padding:3px;gap:3px}
 .flight-picker button{flex:1;color:#d3d8d8;background:transparent;border:0;border-radius:7px;min-height:44px;font:500 14px var(--font-text)}
 .flight-picker button[aria-pressed=true]{color:#101410;background:#dafa9c}
@@ -134,12 +134,16 @@
 </header>
 
 <main id="top">
-  <section class="flight" aria-labelledby="hero-h"><div class="wrap"><div class="flight-head"><h1 id="hero-h">How does a polar flight look on three maps?</h1><div class="flight-intro"><p>Trace the One More Orbit flight over the North Pole. Or choose a place and compare the Qibla direction toward the Kaaba in Makkah on all three maps.</p><div class="flight-actions"><a class="btn btn--primary" href="/app/">Open the map</a><a href="https://t.me/abhjz">Get an access code on Telegram</a></div></div></div><p class="flight-leg">Kennedy → North Pole → Astana</p><div class="flight-picker" role="group" aria-label="Map projection"><button type="button" aria-controls="hero-globe" aria-pressed="true">Globe</button><button type="button" aria-controls="hero-mercator" aria-pressed="false">Mercator</button><button type="button" aria-controls="hero-flat" aria-pressed="false">Flat Earth</button></div><div class="flight-board"><div class="flight-view selected" id="hero-globe"><h2>Globe</h2><img src="/lp/img/hero-globe.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Globe view"></div><div class="flight-view " id="hero-mercator"><h2>Mercator</h2><img src="/lp/img/hero-mercator.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Mercator view"></div><div class="flight-view " id="hero-flat"><h2>Flat Earth</h2><img src="/lp/img/hero-flat.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Flat Earth view"></div></div></div></section>
+  <section class="flight" aria-labelledby="hero-h"><div class="wrap"><div class="flight-head"><h1 id="hero-h">How does a polar flight look on three maps?</h1><div class="flight-intro"><p>Trace One More Orbit over the North Pole, or compare the Qibla direction from your location to the Kaaba in Makkah.</p><div class="flight-actions"><a class="btn btn--primary" href="/app/">Open the map</a><a href="https://t.me/abhjz">Get an access code on Telegram</a></div></div></div><p class="flight-leg">Kennedy → North Pole → Astana</p><div class="flight-picker" role="group" aria-label="Map projection"><button type="button" data-view="globe" aria-controls="hero-globe" aria-pressed="true">Globe</button><button type="button" data-view="merc" aria-controls="hero-mercator" aria-pressed="false">Mercator</button><button type="button" data-view="gleason" aria-controls="hero-flat" aria-pressed="false">Flat Earth</button></div><div class="flight-board"><div class="flight-view selected" id="hero-globe"><h2>Globe</h2><img src="/lp/img/hero-globe.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Globe view"></div><div class="flight-view " id="hero-mercator"><h2>Mercator</h2><img src="/lp/img/hero-mercator.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Mercator view"></div><div class="flight-view " id="hero-flat"><h2>Flat Earth</h2><img src="/lp/img/hero-flat.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Flat Earth view"></div></div></div></section>
 <script>
 const flight = document.querySelector('.flight');
 const options = flight.querySelectorAll('button');
 for (const button of options) {
   button.addEventListener('click', () => {
+    for (const link of document.querySelectorAll('a[href^="/app/"]')) {
+      link.href = '/app/?view=' + button.dataset.view + '&scene=default';
+      link.firstChild.textContent = 'Open ' + button.textContent;
+    }
     for (const option of options) {
       const active = option === button;
       option.setAttribute('aria-pressed', String(active));

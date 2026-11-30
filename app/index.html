@@ -29,6 +29,7 @@ button.on{background:#2559d9;border-color:#2559d9}
 .dd{position:relative}
 .dd>summary{list-style:none;cursor:pointer;background:#18233b;border:1px solid #2b3a5e;border-radius:8px;padding:6px 12px;user-select:none;white-space:nowrap}
 .dd>summary::-webkit-details-marker{display:none}
+.mapMenuGroup{display:grid;gap:4px}.mapMenuGroup+.mapMenuGroup{border-top:1px solid #354663;padding-top:6px;margin-top:4px}
 #ddMap .ddm{max-height:calc(100dvh - 120px);overflow-y:auto}
 .dd[open]>summary{border-color:#2f6bff}
 .dd>summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -322,8 +323,11 @@ body.focus #cardRail{display:none}
 <header>
   <h1>Globe vs Mercator vs Flat earth</h1>
   <details class="dd" id="ddMap"><summary><span class="gl">Map</span> ▾</summary>
-    <div class="ddm" role="group" aria-label="Map views"><span class="ddh">Views · pick one or more</span><button data-v="globe" class="tog on" aria-pressed="true" style="--c:#4fa3ff">Globe</button><button data-v="merc" class="tog" aria-pressed="false" style="--c:#4fa3ff">Mercator</button><button data-v="gleason" class="tog" aria-pressed="false" style="--c:#4fa3ff">Flat earth</button><button data-v="all" aria-pressed="false">All three</button>
-      <span class="ddh" id="trHead">Transitions</span><button id="morphBtn" aria-pressed="false">Globe → Flat earth</button><button id="morphMercBtn" aria-pressed="false">Globe → Mercator</button></div></details>
+    <div class="ddm" aria-label="Map views">
+      <div class="mapMenuGroup" role="group" aria-labelledby="singleMapHeading"><span class="ddh" id="singleMapHeading">Switch to one map</span>
+        <button data-single="globe">Globe</button><button data-single="merc">Mercator</button><button data-single="gleason">Flat earth</button></div>
+      <div class="mapMenuGroup" role="group" aria-labelledby="splitMapHeading"><span class="ddh" id="splitMapHeading">Compare in split screen</span>
+        <button data-v="globe" class="tog" style="--c:#4fa3ff">Globe</button><button data-v="merc" class="tog" style="--c:#4fa3ff">Mercator</button><button data-v="gleason" class="tog" style="--c:#4fa3ff">Flat earth</button><button data-v="all">Compare all three</button></div></div></details>
   <details class="dd" id="ddFlights"><summary><span class="gl">Flights</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Flight paths"><button id="trackBtn" class="tog" aria-pressed="false" style="--c:#ffb000">One More Orbit</button><button id="fbtn-pa" class="tog" aria-pressed="false" style="--c:#ff1a1a">Pan Am 50</button><button id="fbtn-la" class="tog" aria-pressed="false" style="--c:#c77dff">LA801</button><button id="fbtn-ek" class="tog" aria-pressed="false" style="--c:#7fa8ff">EK416</button><button id="fbtn-qf" class="tog" aria-pressed="false" style="--c:#ffe14d">QF646</button><button id="fbtn-sa" class="tog" aria-pressed="false" style="--c:#f4f4f4">SA281</button><button id="fbtn-s2" class="tog" aria-pressed="false" style="--c:#ff6ec7">SA226</button><button id="fbtn-a7" class="tog" aria-pressed="false" style="--c:#c6ff3d">A77i 01</button>
       <button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button><button id="flAllOff">Hide all flights</button></div></details>
@@ -856,7 +860,6 @@ $('#trackBtn').onclick=()=>{trackOn=!trackOn;applyOmo()};
 $('#flAllOff').onclick=()=>{for(const f of FLIGHTS)if(f.on)setFlight(f,false);if(trackOn){trackOn=false;applyOmo()}lpClearRoute()};
 document.addEventListener('click',e=>{document.querySelectorAll('details.dd[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.dd[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()})});
-['#morphBtn','#morphMercBtn'].forEach(s=>$(s).addEventListener('click',()=>$('#ddMap').open=false));
 $('#follow').onclick=e=>{following=!following;e.target.classList.toggle('on',following)};
 document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{camGoal=V(b.dataset.cam.split(',').map(Number)).normalize()});
 renderer.domElement.addEventListener('pointerdown',()=>camGoal=null);
@@ -2579,14 +2582,13 @@ function setViews(list){
     }
   }
   const sel=VORDER.filter(v=>views.has(v)),n=sel.length;
-  document.querySelectorAll('[data-v]').forEach(b=>{const v=b.dataset.v,on=v==='all'?n===3:views.has(v);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   for(const v of VORDER)$('#p-'+v).classList.toggle('show',views.has(v));
   const m=$('#main');m.classList.toggle('all',n>1);m.style.setProperty('--cols',n);
   document.querySelector('#p-globe .tools').style.display=n>1?'none':'flex';resize();if(typeof morphButtons==='function')morphButtons()}
 function setView(v){setViews(v==='all'?VORDER:String(v).split(','))}
 const needGlobe=()=>{if(!views.has('globe'))setViews([...views,'globe'])};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
-  if(v==='all')return setViews(views.size===3?['globe']:VORDER);
+  if(v==='all')return setViews(VORDER);
   const s=new Set(views);if(s.has(v)){if(s.size>1)s.delete(v)}else s.add(v);setViews([...s])});
 let playing=false,last=0;
 const setPlay=p=>{playing=p;$('#play').textContent=p?'❚❚ Pause':'▶ Play';if(p&&T>=1)T=0;camGoal=null};
@@ -2609,9 +2611,22 @@ const CAPS={gleason:'<b>Globe unrolled into the Flat earth</b>Gleason’s 1892 l
 /* the view you are on: a single flat panel, or the Globe panel (unrolled into a flat layout counts as that layout) */
 function curView(){const sel=VORDER.filter(v=>views.has(v));if(sel.length===1&&sel[0]!=='globe')return sel[0];return MORPH>=1?MORPH_TO:'globe'}
 const TRNAME={globe:'Globe',merc:'Mercator',gleason:'Flat earth'};
-function morphButtons(){const cur=curView(),others=['globe','gleason','merc'].filter(v=>v!==cur),busy=!!morphAnim;
-  [['#morphBtn',others[0]],['#morphMercBtn',others[1]]].forEach(([id,to])=>{const b=$(id);b.dataset.to=to;b.textContent=`${TRNAME[cur]} → ${TRNAME[to]}`;b.classList.remove('on');b.setAttribute('aria-pressed','false');b.disabled=busy});
-  const h=$('#trHead');if(h)h.textContent=`Transitions from ${cur==='merc'?'Mercator':'the '+TRNAME[cur]}`}
+function morphButtons(){
+  const single=views.size===1?curView():null;
+  for(const b of document.querySelectorAll('[data-single]')){
+    const selected=b.dataset.single===single;
+    b.disabled=!!morphAnim||selected;
+    b.setAttribute('aria-pressed',String(selected));
+  }
+  for(const b of document.querySelectorAll('[data-v]')){
+    const v=b.dataset.v,all=v==='all',shown=all?views.size===3:views.has(v);
+    const only=v===single;
+    b.disabled=!!morphAnim||only||(all&&shown);
+    b.classList.toggle('on',shown);
+    b.setAttribute('aria-pressed',String(shown));
+    if(!all)b.textContent=only?TRNAME[v]+' (open)':(shown?'Remove ':'Add ')+TRNAME[v];
+  }
+}
 /* a flat panel hands over to the Globe panel, already unrolled into its layout, so the animation can start from it */
 function jumpFlat(target){MORPH_TO=target;earthU.mtarget.value=target==='merc'?1:0;clearFlatLines();savedGlobe=camera.position.clone();
   camGoal=null;following=false;$('#follow').classList.remove('on');controls.enabled=false;FLAT_D=fitD();flatCam.D=FLAT_D;flatCam.cx=flatCam.cz=0;
@@ -2746,8 +2761,17 @@ function renderMorphed(){earthU.morph.value=MORPH;atmo.visible=MORPH<.02;const s
   lns.forEach(o=>{const a=o.geometry.attributes.position,arr=a.array;for(let i=0;i<arr.length;i+=3){_a.set(arr[i],arr[i+1],arr[i+2]);morphV(_a,_b);arr[i]=_b.x;arr[i+1]=_b.y;arr[i+2]=_b.z}a.needsUpdate=true});
   renderer.render(scene,camera);
   pts.forEach((o,i)=>o.position.copy(saved[i]));lns.forEach((o,i)=>{const a=o.geometry.attributes.position;a.array.set(orig[i]);a.needsUpdate=true});sunGroup.visible=sg;wraps.forEach((o,i)=>o.visible=wrapVis[i]);qbLines.forEach(o=>o.visible=true);earthU.morph.value=MORPH}
-$('#morphBtn').onclick=e=>transitionTo(e.currentTarget.dataset.to);
-$('#morphMercBtn').onclick=e=>transitionTo(e.currentTarget.dataset.to);
+document.querySelectorAll('[data-single]').forEach(b=>b.onclick=()=>{
+  if(morphAnim)return;
+  const to=b.dataset.single;
+  $('#ddMap').open=false;
+  $('#ddMap summary').focus();
+  if(views.size>1){
+    if(views.has(to)){setViews([to]);return}
+    setViews([VORDER.find(v=>views.has(v))]);
+  }
+  transitionTo(to);
+});
 /* pan and zoom on the flat map */
 {const el=renderer.domElement;let drag=null;
  el.addEventListener('wheel',e=>{if(MORPH!==1||morphAnim)return;e.preventDefault();flatCam.D=Math.min(16,Math.max(.3,flatCam.D*Math.exp(e.deltaY*.0012)))},{passive:false});
@@ -3867,7 +3891,7 @@ for(const el of [mSvg.node(),gSvg.node(),renderer.domElement]){let d=null;
   el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'||!d)return;const moved=Math.hypot(e.clientX-d[0],e.clientY-d[1]);d=null;if(moved>10)return;
     el.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY,buttons:0,pointerType:'mouse',bubbles:true}))})}
 // Apply the opening scene only to a plain launch; preset links build their own scene.
-if(!q.size){
+if(!q.size||q.get('scene')==='default'){
   sunOpt.subsolar=false;
   sunOpt.twilight=false;
   selectEarthStyle('satellite');
