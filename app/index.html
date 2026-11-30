@@ -118,7 +118,6 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 .gctl{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .gctl button{font-size:12px;padding:4px 9px;background:#101a30e6}
 .gsep{width:10px}
-#smRead{font-size:12px;line-height:1.35;background:#0b1730dd;border:1px solid #2a3a5c;border-radius:7px;padding:5px 6px;color:#cfd8ea}#smRead b{font-weight:600}
 #ruler{position:absolute;right:10px;top:14px;bottom:14px;width:118px;z-index:5;background:#070b14d9;border-radius:10px;padding:6px 0;display:flex;flex-direction:column;gap:8px;font-variant-numeric:tabular-nums}
 #ruler[hidden]{display:none!important}
 .rmodes{display:flex;gap:4px;justify-content:center}
@@ -139,7 +138,7 @@ main.sunon #obsCard,main.rulon #obsCard{right:150px}
 /* the date scale floats over the right edge of the maps, so turning on Day & night never resizes or moves the Earth */main.sunon .panel.show:not(:has(~ .panel.show)) .zoomctl,main.rulon .panel.show:not(:has(~ .panel.show)) .zoomctl{--toolbar-right:136px}
 @media(max-width:600px){main.sunon,main.rulon{padding-right:6px}}
 /* phones: the date and time scale stays, narrower, between the map's title and its zoom buttons */
-@media(max-width:600px){#smRead{display:none!important}#ruler{width:92px;right:6px;top:64px;bottom:58px;gap:6px}.rmodes{flex-wrap:wrap}.rmodes button{padding:3px 6px}
+@media(max-width:600px){#ruler{width:92px;right:6px;top:64px;bottom:58px;gap:6px}.rmodes{flex-wrap:wrap}.rmodes button{padding:3px 6px}
 .rbubble{left:8px;right:8px}.rbubble b{font-size:15px}
 main.sunon .panel.show:not(:has(~ .panel.show)) .zoomctl,main.rulon .panel.show:not(:has(~ .panel.show)) .zoomctl{--toolbar-right:104px}
 main:is(.sunon,.rulon) .panel .card,main:is(.sunon,.rulon)>.card{left:8px!important;right:104px!important;width:auto!important;max-width:none!important}}
@@ -370,7 +369,7 @@ g.qa{cursor:pointer}g.qa:hover path,g.qa:focus path{stroke:#fff}g.qa.sel path{st
   <div id="ruler" hidden>
       <div class="rmodes" role="group" aria-label="Ruler controls"><button data-rmode="time" aria-pressed="false" title="Control the time of day">Time</button><button data-rmode="date" class="on" aria-pressed="true" title="Control the day of the year">Date</button><button id="rplay" aria-label="Animate" title="Animate">▶</button></div>
       <label class="rspeed" title="How fast time runs when you press ▶"><span>Speed</span><select id="rspeed" aria-label="Play speed"><option value="1">1 s / s</option><option value="60">1 min / s</option><option value="600" selected>10 min / s</option><option value="3600">1 h / s</option><option value="21600">6 h / s</option><option value="86400">1 day / s</option><option value="604800">1 week / s</option><option value="2592000">1 month / s</option></select></label>
-      <div id="smRead" hidden></div><div class="rtrack" id="rtrack" role="slider" tabindex="0" aria-label="Day of the year"><div class="rticks" id="rticks"></div><div class="rbubble" id="rbubble"><small></small><b></b></div></div>
+      <div class="rtrack" id="rtrack" role="slider" tabindex="0" aria-label="Day of the year"><div class="rticks" id="rticks"></div><div class="rbubble" id="rbubble"><small></small><b></b></div></div>
     </div>
   <div id="transitCard" class="card" hidden>
     <button class="cardMin" aria-expanded="true" aria-label="Hide ISS Transit Finder">–</button>
@@ -2598,12 +2597,11 @@ const obs={lat:25.2048,lon:55.2708,name:'Dubai',on:false};
 const obsLabel={v:new THREE.Vector3(),on:false,d:document.createElement('i'),s:document.createElement('span')};
 obsLabel.s.style.color='#7dffb3';obsLabel.d.style.borderColor='#3ddc84';$('#labels').append(obsLabel.d,obsLabel.s);
 const llTxt=(la,lo)=>`${Math.abs(la).toFixed(3)}°${la<0?'S':'N'} ${Math.abs(lo).toFixed(3)}°${lo<0?'W':'E'}`;
-function smUpdate(){$('#smRead').hidden=!smOn;if(!smOn){smSun.visible=smMoon.visible=smSunLab.on=smMoonLab.on=false;drawSM2D();return}
+function smUpdate(){if(!smOn){smSun.visible=smMoon.visible=smSunLab.on=smMoonLab.on=false;drawSM2D();return}
   const ms=sunTime(),ss=subsolar(ms),mn=moonSub(ms),E=moonElong(ms);smInfo={ms,sun:ss,moon:mn.sub,k:mn.k,E,name:phaseName(E)};smMoonTex(E);
   smSun.position.copy(V(ss,1.012));smMoon.position.copy(V(mn.sub,1.045));smSun.visible=smMoon.visible=true;
   smSunLab.v.copy(smSun.position);smMoonLab.v.copy(smMoon.position);smSunLab.on=smMoonLab.on=true;
   smSunLab.s.textContent='☀ Sun';smMoonLab.s.textContent=`${smInfo.name} · ${Math.round(mn.k*100)}%`;smSunLab.s.title='Sun overhead at '+ll(ss);smMoonLab.s.title=`Moon overhead at ${ll(mn.sub)}, ${Math.round(mn.k*100)}% lit`;
-  $('#smRead').innerHTML=`<b style="color:#ffd76a">☀ Sun overhead</b><br>${ll(ss)}<br><b style="color:#ecebe2">☾ Moon overhead</b><br>${ll(mn.sub)}<br>${Math.round(mn.k*100)}% lit`;
   drawSM2D()}
 function drawSM2D(){for(const [svg,xy,key] of [[mS,mercXY,'merc'],[gS,gXY,'gleason']]){if(!svg||!xy)continue;svg.selectAll('g.sm').remove();if(!smOn||!smInfo)continue;
   const g=svg.append('g').attr('class','sm'),Wd=(key==='merc'?mSvg:gSvg).node().clientWidth;
