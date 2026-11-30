@@ -162,6 +162,7 @@ canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 .panel.show{display:block}
 .projectedStars{pointer-events:none;mix-blend-mode:plus-lighter}
 #p-gleason,#p-merc{isolation:isolate}
+.flatSheet{position:absolute;inset:0;overflow:hidden;pointer-events:none;will-change:transform}.flatSheet[hidden]{display:none}.flatSheet img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
 .panel>svg,.panel>canvas{position:absolute;inset:0;width:100%;height:100%}
 .cap{position:absolute;left:10px;top:8px;right:10px;font-size:12px;pointer-events:none;text-shadow:0 0 4px #000,0 0 4px #000;z-index:3}
 .cap b{display:block;font-size:13px}
@@ -864,7 +865,7 @@ $('#flatRotate').onclick=e=>{
 };
 function setupZoom(svg,g,W,H,key){
   const z=d3.zoom().scaleExtent([3/(controls.maxDistance-1),3/(controls.minDistance-1)]).extent([[0,0],[W,H]]).translateExtent([[-W/2,-H/2],[1.5*W,1.5*H]])
-    .on('zoom',e=>{zoomState[key]=e.transform;g.attr('transform',key==='gleason'?flatTransform(e.transform,W,H):e.transform);counterScale(g,e.transform.k)});
+    .on('zoom',e=>{zoomState[key]=e.transform;g.attr('transform',key==='gleason'?flatTransform(e.transform,W,H):e.transform);if(key==='gleason')moveSheet(W,H);counterScale(g,e.transform.k)});
   if(key==='gleason'){
     const defaultFilter=z.filter();
     z.filter(e=>defaultFilter(e)&&(!rotationMode||e.type==='wheel'||e.type==='dblclick'));
@@ -879,7 +880,7 @@ function setupZoom(svg,g,W,H,key){
           const angle=bearing(move.x,move.y);
           flatAngle=(flatAngle+(nearPole?move.dx/100:angle-previous))%(2*Math.PI);
           previous=angle;
-          g.attr('transform',flatTransform(zoomState[key],W,H));
+          g.attr('transform',flatTransform(zoomState[key],W,H));moveSheet(W,H);
           orientMapLabels(g,zoomState[key].k);
         });
       }));
@@ -1156,21 +1157,32 @@ function sheetFit(scan,w,h,radius){
   const k=Math.min((w-12)/(2*extent(0)),Math.max(h*.65,h-80)/(2*extent(1)),1);
   return d3.zoomIdentity.translate(w*(1-k)/2,h*(1-k)/2).scale(k);
 }
+/* The scanned sheet is an image behind the drawing, in a layer of its own: redrawing the lines never repaints the large scan. */
+const sheetBox=document.createElement('div'),sheetImg=new Image();let sheetScan=null;
+sheetBox.className='flatSheet';sheetBox.hidden=true;sheetImg.alt='';sheetImg.decoding='async';sheetImg.draggable=false;
+sheetBox.append(sheetImg);$('#p-gleason').prepend(sheetBox);
+function placeSheet(scan,W,H){
+  sheetBox.hidden=!scan;
+  if(!scan)return;
+  if(sheetScan!==scan){sheetScan=scan;sheetImg.src=scan.sheet;sheetImg.style.width=scan.width+'px';sheetImg.style.height='960px'}
+  moveSheet(W,H);
+}
+function moveSheet(W,H){
+  if(sheetBox.hidden)return;
+  const z=zoomState.gleason,scale=z.k*projectionScale('gleason',W,H)*Math.PI/sheetScan.radius;
+  sheetImg.style.transform=`translate(${z.applyX(W/2)}px,${z.applyY(H/2)}px) rotate(${sheetScan.rotation+flatAngle*180/Math.PI}deg) scale(${scale}) translate(${-sheetScan.pole[0]}px,${-sheetScan.pole[1]}px)`;
+}
 function drawGleason(){
   gSvg.selectAll('*').remove();gS=gSvg.append('g');const W=gSvg.node().clientWidth,H=gSvg.node().clientHeight;
   const scan=historicalMaps[layouts.gleason];
   if(!W||(!scan&&!land))return;
   const illustrated=layouts.gleason==='gleason',cx=W/2,cy=H/2;
+  placeSheet(scan,W,H);
   const Rm=projectionScale('gleason',W,H)*Math.PI;
   const proj=d3.geoAzimuthalEquidistant().rotate([0,-90]).scale(Rm/Math.PI).translate([cx,cy]).clipAngle(179.9).precision(.2);
   const geo=d3.geoPath(proj);
   gXY=([lo,la])=>{const r=(90-la)/180*Rm,l=lo*Math.PI/180;return[cx+r*Math.sin(l),cy+r*Math.cos(l)]};
   if(scan){
-    const [px,py]=scan.pole;
-    gS.append('image').attr('class','historicalSheet').attr('href',scan.sheet)
-      .attr('width',scan.width).attr('height',960).attr('x',-px).attr('y',-py)
-      .attr('transform',`translate(${cx} ${cy}) rotate(${scan.rotation}) scale(${Rm/scan.radius})`)
-      .attr('pointer-events','none');
     const fit=sheetFit(scan,W,H,Rm);
     if(zoomState.gleason===lastSheetFit||zoomState.gleason===d3.zoomIdentity)zoomState.gleason=fit;
     lastSheetFit=fit;
@@ -1263,42 +1275,23 @@ let sunCustom=null;
 const sunTime=()=>sunMode==='custom'&&sunCustom!=null?sunCustom:sunMode==='now'?Date.now():sunMode==='iss'?(issOn?issT:Date.now()):flightMs();
 const phase=a=>a>-0.833?'daylight':a>-6?'civil twilight':a>-12?'nautical twilight':a>-18?'astronomical twilight':'night';
 const ll=([lo,la])=>`${Math.abs(la).toFixed(2)}°${la<0?'S':'N'} ${Math.abs(lo).toFixed(2)}°${lo<0?'W':'E'}`;
-/* ---------- flat-map day & night: per-pixel image from each projection's inverse, same colours as the globe ---------- */
-const texData={};
-for(const [k,src,w,h] of [['water','/assets/earth-water.png',1024,512],['lights','/assets/earth-night.jpg',2048,1024]]){
-  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);texData[k]={w,h,d:x.getImageData(0,0,w,h).data};nightCache={};drawNight()};im.src=src}
-let nightCache={},nightPending=false;
-const SRGB={land:[239,233,212],sea:[90,126,168],nl:[10,13,18],ns:[11,20,36],civ:[47,95,174],nau:[30,63,128],ast:[18,37,79]};
-function sampleTex(k,lo,la){const T=texData[k];if(!T)return -1;let u=Math.floor((lo+180)/360*T.w),v=Math.floor((90-la)/180*T.h);u=((u%T.w)+T.w)%T.w;v=Math.max(0,Math.min(T.h-1,v));return T.d[(v*T.w+u)*4]/255}
-function nightImage(key){const B=key==='merc'?mercBox:gBox;if(!B)return null;
-  const limit=key==='gleason'&&rPlay!==null?256:720;
-  const W=Math.min(limit,Math.round(key==='merc'?B.w:2*B.Rm)),H=key==='merc'?Math.round(W*B.h/B.w):W;
-  const historical=layouts[key]==='gleason'||(key==='gleason'&&!!historicalMaps[layouts[key]]);
-  const id=`${key}|${historical}|${W}|${sunSS[0].toFixed(2)},${sunSS[1].toFixed(2)}|${sunOpt.twilight}|${!!texData.water}${!!texData.lights}`;if(nightCache[key]?.id===id)return nightCache[key];
-  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),img=x.createImageData(W,H),D=img.data;
-  const sl=sunSS[1]*rad,so=sunSS[0],sinD=Math.sin(sl),cosD=Math.cos(sl),bands=sunOpt.twilight;
-  const mix=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];
-  for(let j=0;j<H;j++)for(let i=0;i<W;i++){let lo,la;
-    if(key==='merc'){lo=((i+.5)/W*B.w+B.x-B.cx)/B.k/rad;la=(2*Math.atan(Math.exp((B.cy-((j+.5)/H*B.h+B.y))/B.k))-Math.PI/2)/rad}
-    else{const dx=((i+.5)/W*2-1)*B.Rm,dy=((j+.5)/H*2-1)*B.Rm,r=Math.hypot(dx,dy);if(r>B.Rm)continue;la=90-r/B.Rm*180;lo=Math.atan2(dx,dy)/rad}
-    const w=sampleTex('water',lo,la),isSea=w<0?0:w,laR=la*rad,d=Math.sin(laR)*sinD+Math.cos(laR)*cosD*Math.cos((lo-so)*rad);
-    if(historical){
-      const o=(j*W+i)*4;
-      D[o+2]=30;D[o+3]=bands?(d>-.0145?0:d>-.1045?70:d>-.2079?110:d>-.309?145:175):175*Math.max(0,Math.min(1,(-d+.02)/.28));
-      continue;
-    }
-    const day=mix(SRGB.land,SRGB.sea,isSea),nite=mix(SRGB.nl,SRGB.ns,isSea);let col;
-    if(bands)col=d>-.0145?day:d>-.1045?mix(day.map(v=>v*.2),SRGB.civ,.72):d>-.2079?mix(day.map(v=>v*.08),SRGB.nau,.82):d>-.309?SRGB.ast:nite;
-    else{const s=Math.min(1,Math.max(0,(d+.26)/.28));col=mix(nite,day,s*s*(3-2*s))}
-    if(d<-.0145){const L=sampleTex('lights',lo,la);if(L>0){const f=L*(d<-.2079?1:(-.0145-d)/.1934)*255;col=[col[0]+f,col[1]+f*.96,col[2]+f*.88]}}
-    const o=(j*W+i)*4;D[o]=Math.min(255,col[0]);D[o+1]=Math.min(255,col[1]);D[o+2]=Math.min(255,col[2]);D[o+3]=255}
-  x.putImageData(img,0,0);nightCache[key]={id,url:c.toDataURL('image/png'),W,H};return nightCache[key]}
+/* ---------- flat-map day & night ---------- */
+let nightPending=false;
+/* Night over a drawn map: nested caps around the point opposite the Sun, each adding a little darkness. Drawn as shapes in the same step, so nothing has to load and the night never flickers. */
+const NIGHT_DARK=175/255;
+const NIGHT_SOFT=Array.from({length:36},(_,i)=>{const f=(i+.5)/36;return[Math.asin(.02-.28*f)/rad,NIGHT_DARK*(i+1)/36]});// [Sun altitude, total darkness from there down]
+const NIGHT_BANDS=[[-.83,70/255],[-6,110/255],[-12,145/255],[-18,NIGHT_DARK]];
+function drawNightShade(g,geo){
+  const anti=[(sunSS[0]+360)%360-180,-sunSS[1]];let dark=0;
+  for(const [alt,total] of sunOpt.twilight?NIGHT_BANDS:NIGHT_SOFT){
+    g.append('path').attr('d',geo(d3.geoCircle().center(anti).radius(90+alt).precision(3)())).attr('fill','#00001e').attr('fill-opacity',1-(1-total)/(1-dark)).attr('pointer-events','none');
+    dark=total;
+  }
+}
 function drawNight(){if(nightPending)return;nightPending=true;requestAnimationFrame(()=>{nightPending=false;drawNightNow()})}
 function drawNightNow(){
   for(const [g,geo,xy,key] of [[mercNight,mercGeo,mercXY,'merc'],[gNight,gGeo,gXY,'gleason']]){if(!g)continue;g.selectAll('*').remove();if(!sunOn||!sunSS||!views.has(key))continue;
-    const im=usesEarthSurface(layouts[key],key)?null:nightImage(key),B=key==='merc'?mercBox:gBox;
-    if(im)key==='merc'?g.append('image').attr('href',im.url).attr('x',B.x).attr('y',B.y).attr('width',B.w).attr('height',B.h).attr('preserveAspectRatio','none')
-      :g.append('image').attr('href',im.url).attr('x',B.cx-B.Rm).attr('y',B.cy-B.Rm).attr('width',2*B.Rm).attr('height',2*B.Rm).attr('preserveAspectRatio','none');
+    if(!usesEarthSurface(layouts[key],key))drawNightShade(g,geo);
     const k=sunOpt,line=(coords,stroke,w,dash,op=1)=>g.append('path').attr('d',geo({type:'LineString',coordinates:coords})).attr('fill','none').attr('stroke',stroke).attr('stroke-width',w).attr('stroke-dasharray',dash||null).attr('opacity',op);
     const par=la=>{const o=[];for(let lo=-180;lo<=180;lo+=2)o.push([lo,la]);return o};
     const lab=(c,text,color,dx=6,dy=-4)=>{const m=xy(c);g.append('text').attr('x',m[0]+dx).attr('y',m[1]+dy).attr('font-size',9).attr('font-weight',700).attr('letter-spacing','.15em').attr('fill',color).attr('stroke','#000').attr('stroke-width',2.5).attr('paint-order','stroke').text(text.toUpperCase())};
