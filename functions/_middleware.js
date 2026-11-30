@@ -24,6 +24,7 @@ const safeNext = (n) => (typeof n === 'string' && n.startsWith('/') && !n.starts
 const QUESTION = 'What is the sum of the angles of a square?';
 const OPTIONS = [['180', '180 degrees'], ['360', '360 degrees'], ['90', '90 degrees']];
 const ANSWER = '360';
+const REDIRECT = { '90': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' };   // wrong answers that go to a link
 
 // step: 'question' first, then 'code' once the answer is right
 function page(next, step, err = '') {
@@ -67,6 +68,7 @@ export async function onRequest(ctx) {
     const code = String(form.get('code') || '').trim().toLowerCase();
     const to = safeNext(String(form.get('next') || '/app/'));
     const answer = String(form.get('answer') || '');
+    if (Object.hasOwn(REDIRECT, answer)) return new Response(null, { status: 303, headers: { Location: REDIRECT[answer], 'Cache-Control': 'no-store' } });
     if (answer !== ANSWER) return html(page(to, 'question', answer ? 'That answer is not right. Try again.' : 'Choose an answer.'), 401);
     if (!form.has('code')) return html(page(to, 'code'), 401);   // right answer: now ask for the code
     if (code && (await token(code)) === good) {
