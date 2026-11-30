@@ -24,7 +24,7 @@ const safeNext = (n) => (typeof n === 'string' && n.startsWith('/') && !n.starts
 const QUESTION = 'What is the sum of the angles of a square?';
 const OPTIONS = [['180', '180 degrees'], ['360', '360 degrees'], ['90', '90 degrees']];
 const ANSWER = '360';
-const REDIRECT = { '90': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' };   // wrong answers that go to a link
+const REDIRECT = { '180': 'https://www.tiktok.com/@abhjz_ai/video/7707702216752205077', '90': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' };   // wrong answers that go to a link
 
 // step: 'question' first, then 'code' once the answer is right
 function page(next, step, err = '') {
