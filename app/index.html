@@ -327,7 +327,7 @@ body.focus #cardRail{display:none}
       <div class="mapMenuGroup" role="group" aria-labelledby="singleMapHeading"><span class="ddh" id="singleMapHeading">Switch to one map</span>
         <button data-single="globe">Globe</button><button data-single="merc">Mercator</button><button data-single="gleason">Flat earth</button></div>
       <div class="mapMenuGroup" role="group" aria-labelledby="splitMapHeading"><span class="ddh" id="splitMapHeading">Compare in split screen</span>
-        <button data-v="globe" class="tog" style="--c:#4fa3ff">Globe</button><button data-v="merc" class="tog" style="--c:#4fa3ff">Mercator</button><button data-v="gleason" class="tog" style="--c:#4fa3ff">Flat earth</button><button data-v="all">Compare all three</button></div></div></details>
+        <button data-v="globe" class="tog" style="--c:#4fa3ff">Globe</button><button data-v="merc" class="tog" style="--c:#4fa3ff">Mercator</button><button data-v="gleason" class="tog" style="--c:#4fa3ff">Flat earth</button><button data-v="all">Compare all three</button></div><button id="routeStart">Draw a two-point line</button><button id="routeClear" hidden>Clear line</button></div></details><div id="routeNotice" hidden><span id="routeMessage" role="status"></span> <button id="routeCancel">Cancel</button></div>
   <details class="dd" id="ddFlights"><summary><span class="gl">Flights</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Flight paths"><button id="trackBtn" class="tog" aria-pressed="false" style="--c:#ffb000">One More Orbit</button><button id="fbtn-pa" class="tog" aria-pressed="false" style="--c:#ff1a1a">Pan Am 50</button><button id="fbtn-la" class="tog" aria-pressed="false" style="--c:#c77dff">LA801</button><button id="fbtn-la804" class="tog" aria-pressed="false" style="--c:#36d8ce">LA804 · MEL → SCL</button><button id="fbtn-la810" class="tog" aria-pressed="false" style="--c:#ff9164">LA810 · SYD → SCL</button><button id="fbtn-ek" class="tog" aria-pressed="false" style="--c:#7fa8ff">EK416</button><button id="fbtn-qf" class="tog" aria-pressed="false" style="--c:#ffe14d">QF646</button><button id="fbtn-sa" class="tog" aria-pressed="false" style="--c:#f4f4f4">SA281</button><button id="fbtn-s2" class="tog" aria-pressed="false" style="--c:#ff6ec7">SA226</button><button id="fbtn-a7" class="tog" aria-pressed="false" style="--c:#c6ff3d">A77i 01</button>
       <button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button><button id="flAllOff">Hide all flights</button></div></details>
@@ -338,7 +338,7 @@ body.focus #cardRail{display:none}
   <div class="grp place" role="group" aria-label="Your place"><button id="obsBtn" aria-pressed="false" title="Choose the place used by Weather, Prayer, Qibla, the dome and the ground view"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="obsBtnTxt">Your place</span></button></div><details class="dd" id="placeTools"><summary><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Place tools ▾</summary><div class="ddm" role="group" aria-label="Place tools"><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer"><svg class="ic" aria-hidden="true"><use href="#i-cloudsun"/></svg>Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer"><svg class="ic" aria-hidden="true"><use href="#i-mosque"/></svg>Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</button><button id="hdrQc" class="tog" aria-pressed="false" style="--c:#ffb000" title="An arrow at every capital pointing to the Kaaba in Makkah; click one to draw its line"><svg class="ic" aria-hidden="true"><use href="#i-capitals"/></svg>Qibla for capitals</button></div></details>
   <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><span class="headerClock"><button id="timeChip" title="The time every map, card and the sky show right now. Click to go back to the current time."></button><button id="phonePlay" aria-label="Play map time">▶</button><button id="headerNow" title="Return to current UTC at 1 second per second">Now</button></span><button id="barsBtn" class="icb" aria-pressed="false" aria-label="Hide bars" title="Hide the title, tools, controls and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button><button id="fsBtn" class="icb" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg></button>
 
-  <div class="legend" style="width:100%"><span id="legend"></span><span id="leg-la" hidden><s style="background:#c77dff"></s>LA801 · LATAM Santiago → Auckland, 28–29 Nov 2026 (approximate)</span><span id="leg-la804" hidden><s style="background:#36d8ce"></s>LA804 · LATAM Melbourne → Santiago, 30 Nov 2026 (great-circle estimate)</span><span id="leg-la810" hidden><s style="background:#ff9164"></s>LA810 · LATAM Sydney → Santiago, 29 Nov 2026 (great-circle estimate)</span><span id="leg-ek" hidden><s style="background:#7fa8ff"></s>EK416 · Emirates Dubai → Sydney, 28–29 Nov 2026 (approximate)</span><span id="leg-qf" hidden><s style="background:#ffe14d"></s>QF646 · Qantas Perth → Sydney, 28 Nov 2026 (great-circle route)</span><span id="leg-sa" hidden><s style="background:#f4f4f4"></s>SA281 · South African Airways Perth → Johannesburg, 27–28 Nov 2026 (great-circle route)</span><span id="leg-s2" hidden><s style="background:#ff6ec7"></s>SA226 · South African Airways Cape Town → São Paulo, 28 Nov 2026 (great-circle route)</span><span id="leg-a7" hidden><s style="background:#c6ff3d"></s>A77i 01 · Cairo → Dubai → London → Shanghai → Sydney (great-circle legs)</span><span id="leg-pa" hidden><s style="background:#ff1a1a"></s>Pan Am Flight 50 · 747SP pole-to-pole, 28–30 Oct 1977 · 54 h 07 min 12 s</span></div>
+  <div class="legend" style="width:100%"><span id="legend"></span><span id="leg-la" hidden><s style="background:#c77dff"></s>LA801 · Santiago → Auckland, 30 Nov–1 Dec 2026 (playback map estimate)</span><span id="leg-la804" hidden><s style="background:#36d8ce"></s>LA804 · LATAM Melbourne → Santiago, 30 Nov 2026 (great-circle estimate)</span><span id="leg-la810" hidden><s style="background:#ff9164"></s>LA810 · LATAM Sydney → Santiago, 29 Nov 2026 (great-circle estimate)</span><span id="leg-ek" hidden><s style="background:#7fa8ff"></s>EK416 · Emirates Dubai → Sydney, 28–29 Nov 2026 (approximate)</span><span id="leg-qf" hidden><s style="background:#ffe14d"></s>QF646 · Qantas Perth → Sydney, 28 Nov 2026 (great-circle route)</span><span id="leg-sa" hidden><s style="background:#f4f4f4"></s>SA281 · South African Airways Perth → Johannesburg, 27–28 Nov 2026 (great-circle route)</span><span id="leg-s2" hidden><s style="background:#ff6ec7"></s>SA226 · South African Airways Cape Town → São Paulo, 28 Nov 2026 (great-circle route)</span><span id="leg-a7" hidden><s style="background:#c6ff3d"></s>A77i 01 · Cairo → Dubai → London → Shanghai → Sydney (great-circle legs)</span><span id="leg-pa" hidden><s style="background:#ff1a1a"></s>Pan Am Flight 50 · 747SP pole-to-pole, 28–30 Oct 1977 · 54 h 07 min 12 s</span></div>
 </header>
 <main id="main">
   <div class="panel show" id="p-globe">
@@ -910,7 +910,7 @@ function setupZoom(svg,g,W,H,key){
     z.filter(e=>defaultFilter(e)&&(!rotationMode||e.type==='wheel'||e.type==='dblclick'));
     const bearing=(x,y)=>Math.atan2(y-zoomState[key].applyY(H/2),x-zoomState[key].applyX(W/2));
     svg.call(d3.drag().container(svg.node()).clickDistance(3)
-      .filter(e=>rotationMode&&!picking&&!e.button&&!e.ctrlKey)
+      .filter(e=>rotationMode&&!picking&&!drawn.picking&&!e.button&&!e.ctrlKey)
       .on('start',e=>{
         if(e.active)return;
         let previous=bearing(e.x,e.y);
@@ -1654,9 +1654,11 @@ function nearest(list,toScreen,mx,my,lim=16,step=2){let best=-1,bd=lim*lim;
   for(let i=0;i<list.length;i+=step){const s=toScreen(list[i],i);if(!s)continue;const dx=s[0]-mx,dy=s[1]-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}return best}
 /* ---------- Live flights from Flightradar24's public flight pages (3 points each: takeoff, one reported position, estimated landing) ---------- */
 const FLIGHTS=[
- {id:'la',name:'LA801',color:'#c77dff',col3:0xc77dff,soft:'#ecd6ff',halo:'#1e0833',title:'LA801 · LATAM Santiago → Auckland, 28–29 Nov 2026',
-  pts:[[-70.7858,-33.3930,Date.UTC(2026,10,28,16,19)],[-135.07878,-63.62994,Date.UTC(2026,10,28,22,51)],[174.7850,-37.0082,Date.UTC(2026,10,29,4,10)]],
-  ends:['Santiago (SCL)','Auckland (AKL)'],from:'Santiago',rep:'reported 22:51 UTC',src:'takeoff 16:19 UTC, live position at 22:51 UTC, estimated landing 04:10 UTC'},
+ {id:'la',name:'LA801',color:'#c77dff',col3:0xc77dff,soft:'#ecd6ff',halo:'#1e0833',title:'LA801 · LATAM Santiago → Auckland, 30 Nov–1 Dec 2026',
+  // Approximate coordinates traced from the visible FR24 playback map, including its dashed ocean crossing.
+  replayPath:[[-70.7858,-33.393],[-72.4238,-33.9771],[-74.2959,-34.9418],[-77.806,-36.8375],[-82.2521,-38.8697],[-87.6343,-41.0222],[-92.7824,-42.7639],[-99.3346,-44.4581],[-105.6528,-45.9419],[-113.141,-47.2285],[-120.3952,-48.6394],[-127.1814,-49.4066],[-133.4996,-49.8613],[-139.3497,-49.8613],[-145.9019,-49.4066],[-152.2201,-48.6394],[-158.3042,-47.3871],[-164.8564,-45.9419],[-170.2386,-44.7912],[-173.2807,-44.2908],[-175.8547,-43.7861],[-177.2588,-43.1066],[-178.8968,-41.7246],[179.2311,-39.7748],[177.3591,-38.5044],[174.785,-37.0082]],
+  pts:[[-70.7858,-33.393,Date.UTC(2026,10,30,16,25)],[174.785,-37.0082,Date.UTC(2026,11,1,4,24)]],
+  ends:['Santiago (SCL)','Auckland (AKL)'],from:'Santiago',src:'Flightradar24 playback 42ca273d · CC-BGI · 11 h 59 min · reported flight distance 9,783 km'},
  {id:'la804',name:'LA804',color:'#36d8ce',col3:0x36d8ce,soft:'#ffffff',halo:'#101724',title:'LA804 · LATAM Melbourne → Santiago, 30 Nov 2026',
   pts:[[144.8433,-37.6733,Date.UTC(2026,10,30,1,53)],[-70.7858,-33.3930,Date.UTC(2026,10,30,13,57)]],
   ends:['Melbourne (MEL)','Santiago (SCL)'],from:'Melbourne',src:'reported departure and arrival times; the path and intermediate times are great-circle estimates'},
@@ -1693,6 +1695,10 @@ for(const f of FLIGHTS){
     if(a[1]<-89.9&&b[1]<-89.9){const dl=((b[0]-a[0]+540)%360)-180,n=Math.ceil(Math.abs(dl));for(let k=1;k<n;k++)o.push([a[0]+dl*k/n,a[1]])}o.push(b)}return o});
   if(f.legs){f.legs.forEach((L,li)=>L.slice(1).forEach((b,i)=>{const a=L[i],d=d3.geoDistance(a,b)*R,n=Math.max(1,Math.ceil(d/10)),g=d3.geoInterpolate(a,b);
     for(let k=(li||i)?1:0;k<=n;k++)f.la.push({p:g(k/n),km:k0+d*k/n,leg:li});k0+=d}));f.pts=[f.stops[0][0],f.stops[2][0],f.stops[0][0]];f.ends=[f.stops[0][1],''];}
+  else if(f.replayPath){
+    f.replayPath.slice(1).forEach((b,i)=>{const a=f.replayPath[i],d=d3.geoDistance(a,b)*R,n=Math.ceil(d/10),g=d3.geoInterpolate(a,b);
+      for(let k=i?1:0;k<=n;k++)f.la.push({p:g(k/n),km:k0+d*k/n});k0+=d});
+  }
   else f.pts.slice(1).forEach((b,i)=>{const a=f.pts[i],d=d3.geoDistance(a,b)*R,n=Math.ceil(d/10),g=d3.geoInterpolate(a,b);
     for(let k=i?1:0;k<=n;k++)f.la.push({p:g(k/n),km:k0+d*k/n,t:a[2]+(b[2]-a[2])*k/n});k0+=d});
   f.total=f.la.at(-1).km;f.lv=f.la.map(q=>V(q.p,1.006));
@@ -1704,8 +1710,9 @@ for(const f of FLIGHTS){
   f.labels=f.stops?f.stops.map(([c,n])=>mk(V(c,1.008),n)):[mk(V(f.pts[0],1.008),f.ends[0]),mk(V(f.pts.at(-1),1.008),f.ends[1])];f.nowLabel=mk(new THREE.Vector3(),'');
 }
 const fAt=(f,ms)=>{const la=f.la;if(ms<=la[0].t)return la[0];if(ms>=la.at(-1).t)return la.at(-1);let i=1;while(la[i].t<ms)i++;return la[i]};
-const fLive=f=>{if(f.legs)return false;const n=Date.now();return n>f.la[0].t&&n<f.la.at(-1).t};
-function fTip(f,q){if(f.legs){const p=q.p;return `<b>${f.name} · ${f.legNames[q.leg]}</b><div>${Math.round(q.km).toLocaleString()} km from ${f.origin}, of ${Math.round(f.total).toLocaleString()} km in total</div><div class="sub">${Math.abs(p[1]).toFixed(2)}°${p[1]<0?'S':'N'} ${Math.abs(p[0]).toFixed(2)}°${p[0]<0?'W':'E'}</div><div class="sub">${f.note}</div>`}
+const fLive=f=>{if(f.legs||f.replayPath)return false;const n=Date.now();return n>f.la[0].t&&n<f.la.at(-1).t};
+function fTip(f,q){if(f.replayPath)return `<b>${f.title}</b><div>${f.src}</div><div class="sub">Approximate path traced from the replay map, including its estimated ocean crossing. Departure 16:25 UTC · arrival 04:24 UTC the next day.</div>`;
+  if(f.legs){const p=q.p;return `<b>${f.name} · ${f.legNames[q.leg]}</b><div>${Math.round(q.km).toLocaleString()} km from ${f.origin}, of ${Math.round(f.total).toLocaleString()} km in total</div><div class="sub">${Math.abs(p[1]).toFixed(2)}°${p[1]<0?'S':'N'} ${Math.abs(p[0]).toFixed(2)}°${p[0]<0?'W':'E'}</div><div class="sub">${f.note}</div>`}
   const pos=`${Math.abs(q.p[1]).toFixed(2)}°${q.p[1]<0?'S':'N'} ${Math.abs(q.p[0]).toFixed(2)}°${q.p[0]<0?'W':'E'}`;
   return `<b>${f.name} · ≈${fmtMs(q.t)}</b><div>${dur((q.t-f.la[0].t)/1000)} after takeoff from ${f.from}</div><div class="sub">${Math.round(q.km).toLocaleString()} of ${Math.round(f.total).toLocaleString()} km · ${pos}</div><div class="sub" style="font-size:11px">${f.pts.length>2?'Approximate line through 3 Flightradar24 points: ':'From Flightradar24: '}${f.src}.</div>`}
 function drawFlights2D(){
@@ -1723,7 +1730,7 @@ function drawFlights2D(){
       if(fLive(f))lab(fAt(f,Date.now()).p,`${f.name} now (est.)`,f.soft,7,18);
       counterScale(g,zoomState[key].k)}}
 }
-function flightsUpdate(){for(const f of FLIGHTS){const live=fLive(f),q=fAt(f,Date.now());
+function flightsUpdate(){for(const f of FLIGHTS){const live=fLive(f),q=live?fAt(f,Date.now()):f.la[0];
   f.now.visible=f.on&&live;f.now.position.copy(V(q.p,1.01));f.nowLabel.v.copy(f.now.position);f.nowLabel.on=f.on&&live;f.nowLabel.s.textContent=live?`${f.name} now (est.)`:''}
   drawFlights2D()}
 function setFlight(f,on){f.on=on;const b=$('#fbtn-'+f.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);f.tube.visible=on&&MORPH===0;f.labels.forEach(l=>l.on=on);
@@ -2574,7 +2581,7 @@ function update(){
   $('#scrub').value=T*1000;
   if(issOn&&issMode==='flight')issCompute();
 }
-function resize(){setTimeout(()=>{drawISS2D();drawHubble2D();drawFinderPin();drawNight();drawFlights2D();drawObs2D();drawSM2D();eclDraw2D();mapDim();stDraw2D(true);plDraw2D();domeMapKey='';domeMaps2D();prMapKey='';qiblaMaps();qcDraw2D();lpXY={merc:null,gleason:null};lpDraw2D();lpRoute2D()},0);const w=gp.clientWidth,h=gp.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?2*Math.atan(Math.tan(35*Math.PI/360)*h/w)*180/Math.PI:35;camera.updateProjectionMatrix()}drawMerc();drawGleason();update()}
+function resize(){setTimeout(()=>{drawRouteMaps();drawISS2D();drawHubble2D();drawFinderPin();drawNight();drawFlights2D();drawObs2D();drawSM2D();eclDraw2D();mapDim();stDraw2D(true);plDraw2D();domeMapKey='';domeMaps2D();prMapKey='';qiblaMaps();qcDraw2D();lpXY={merc:null,gleason:null};lpDraw2D();lpRoute2D()},0);const w=gp.clientWidth,h=gp.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?2*Math.atan(Math.tan(35*Math.PI/360)*h/w)*180/Math.PI:35;camera.updateProjectionMatrix()}drawMerc();drawGleason();update()}
 /* any combination of the three maps, side by side */
 const VORDER=['globe','merc','gleason'];let views=new Set(['globe']);
 function setViews(list){
@@ -2735,13 +2742,14 @@ function hideForMorph(on){tubes.forEach(t=>{t.faint.visible=!on&&trackOn});FLIGH
 /* fat 2D-style lines for every visible path while unrolled */
 let flatLines=[],flatKey='',flatM=-1;
 function clearFlatLines(){flatLines.forEach(o=>{scene.remove(o.line);o.line.geometry.dispose();o.line.material.dispose()});flatLines=[];flatKey='';flatM=-1}
-function ensureFlatLines(){const key=`${MORPH_TO}|${hubbleOn?hubbleTrackMinute:null}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}|${prGC&&prG?.visible?prGC[0].join(','):''}|${qcOn&&qcSelI>=0?qcSelI:''}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
+function ensureFlatLines(){const key=`${drawn.version}|${MORPH_TO}|${hubbleOn?hubbleTrackMinute:null}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}|${prGC&&prG?.visible?prGC[0].join(','):''}|${qcOn&&qcSelI>=0?qcSelI:''}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
   const add=(pts,color,w,dots)=>{const base=new Float32Array(pts.length*3);pts.forEach((v,i)=>base.set([v.x,v.y,v.z],i*3));
     const mat=new LineMaterial({color,linewidth:w,worldUnits:false});if(dots){mat.dashed=true;mat.dashSize=.012;mat.gapSize=.045}mat.resolution.set(gp.clientWidth,gp.clientHeight);
     const line=new Line2(new LineGeometry(),mat);line.frustumCulled=false;scene.add(line);flatLines.push({line,base})};
   const split=ll=>{if(MORPH_TO!=='merc')return[ll];const out=[[]];ll.forEach((p,i)=>{if(i&&Math.abs(p[0]-ll[i-1][0])>180)out.push([]);out.at(-1).push(p)});return out.filter(s=>s.length>1)};
   const addLL=(ll,c)=>split(ll).forEach(s=>add(s.map(p=>V(p,1.006)),c,3));
   if(trackOn)LEGS.forEach((l,j)=>addLL(legPts(j).filter((_,i,a)=>i%2===0||i===a.length-1),l[1]));
+  if(drawn.samples.length)addLL(drawn.samples,routeColor);
   for(const f of FLIGHTS)if(f.on)addLL(f.la.map(q=>q.p),f.color);
   /* the route of a clicked live plane stays through the transition: flown part bright, the rest dimmer */
   if(lpOn&&lpRoute?.legs?.length)lpRoute.legs.forEach(([pts,op])=>addLL(pts,op<1?'#3f9c80':'#7ff5c8'));
@@ -2760,7 +2768,7 @@ function updateFlatLines(){ensureFlatLines();const progress=polarBend>=0?2+polar
 /* draw with morphed copies of lines and markers, then put the true positions back */
 function renderMorphed(){earthU.morph.value=MORPH;atmo.visible=MORPH<.02;const sg=sunGroup.visible;sunGroup.visible=false;
   updateFlatLines();flatLines.forEach(o=>{o.line.visible=MORPH>0;o.line.material.resolution.set(gp.clientWidth,gp.clientHeight)});
-  const pts=[plane,sunDot,issDot,hubbleDot,finderDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
+  const pts=[...routeDots.children,plane,sunDot,issDot,hubbleDot,finderDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
   const qbLines=prG&&prG.visible?prG.children.filter(o=>o.isLine&&o.visible):[];qbLines.forEach(o=>o.visible=false);pts.forEach(o=>morphV(o.position.clone(),o.position));
   const wraps=MORPH_TO==='merc'?[...(qcG?qcG.children.filter(o=>o.isLine):[]),issOrbit,issGroundLine,hubbleOrbit,termLine,analemma,...twLines,...(stLinesObj?[stLinesObj,stZodConst,stZodObj]:[]),...(domeG?domeG.children:[]),...(plPathG?plPathG.children:[])]:[],wrapVis=wraps.map(o=>o.visible);wraps.forEach(o=>o.visible=false);
   const lns=[gridLines,...(hubbleOrbit.visible?[hubbleOrbit]:[]),issOrbit,issGroundLine,issStem,...circles.children,...stMorphObjs(),...(domeG&&domeG.visible?domeG.children:[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isLine):[]),...(plPathG&&plPathG.visible&&stMode==='over'?plPathG.children:[]),...(eclNowG&&eclActive?eclNowG.children:[])].filter(o=>o.geometry.attributes.position&&!wraps.includes(o)),orig=lns.map(o=>o.geometry.attributes.position.array.slice());
@@ -2871,7 +2879,7 @@ $('#obsNow').onclick=()=>{document.querySelector('[data-sunmode="now"]').click()
 /* pick a point on any map */
 let picking=false;
 const setPicking=on=>{picking=on;$('#obsPick').classList.toggle('on',on);$('#obsPick').setAttribute('aria-pressed',on);$('#obsPick').textContent=on?'Click a map…':'Pick on map';document.body.style.cursor=on?'crosshair':''};
-$('#obsPick').onclick=()=>setPicking(!picking);
+$('#obsPick').onclick=()=>{if(drawn.picking)resetRoute();setPicking(!picking)};
 const picked=(lo,la)=>{setPicking(false);$('#obsCity').value='';setObs(la,lo,'Picked point')};
 for(const [svg,key] of [[mSvg,'merc'],[gSvg,'gleason']])svg.node().addEventListener('click',e=>{if(!picking)return;e.stopImmediatePropagation();
   const pt=d3.pointer(e.changedTouches?.[0]||e,(key==='merc'?mS:gS).node()),ll=(key==='merc'?mercProj:gProj)?.invert(pt);if(ll&&isFinite(ll[0])&&isFinite(ll[1]))picked(ll[0],ll[1])},true);
@@ -2883,6 +2891,108 @@ let ctxLL=null;
 const svgLL=(svg,key,e)=>{const pt=d3.pointer(e.changedTouches?.[0]||e,(key==='merc'?mS:gS).node()),ll=(key==='merc'?mercProj:gProj)?.invert(pt);return ll&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[1])<=90?ll:null};
 const globeLL=e=>{if(MORPH>0)return null;const r=renderer.domElement.getBoundingClientRect(),q=new THREE.Vector3((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1,.5).unproject(camera),o=camera.position,d=q.sub(o).normalize();
   const b=o.dot(d),disc=b*b-(o.lengthSq()-1);if(disc<0)return null;const p=o.clone().addScaledVector(d,-b-Math.sqrt(disc));return[Math.atan2(-p.z,p.x)/rad,Math.asin(Math.max(-1,Math.min(1,p.y)))/rad]};
+/* A route is sampled once in its drawing projection. All views use those coordinates. */
+const drawn = {source:null, ends:[], samples:[], picking:false, version:0};
+const routeColor='#54ffe0';
+const routeDots=new THREE.Group();
+scene.add(routeDots);
+const routeStroke=new Line2(new LineGeometry(),new LineMaterial({color:routeColor,linewidth:3}));
+routeStroke.visible=false;
+routeStroke.frustumCulled=false;
+scene.add(routeStroke);
+const routeNames={globe:'Globe',merc:'Mercator',gleason:'Flat earth'};
+function routeSamples(source,a,b){
+  if(source==='globe'){
+    const interpolate=d3.geoInterpolate(a,b);
+    return Array.from({length:513},(_,i)=>interpolate(i/512));
+  }
+  const merc=source==='merc';
+  const project=p=>merc?[p[0]*rad,mercY(p[1]*rad)]:qcAE(p[1],p[0]);
+  const start=project(a),end=project(b);
+  return Array.from({length:513},(_,i)=>{
+    const t=i/512,x=start[0]+(end[0]-start[0])*t,y=start[1]+(end[1]-start[1])*t;
+    return merc?[x/rad,Math.atan(Math.sinh(y))/rad]:[Math.atan2(y,x)/rad,90-Math.hypot(x,y)/rad];
+  });
+}
+function drawRouteMaps(){
+  for(const [group,lit,xy,key] of [[mS,mercLit,mercXY,'merc'],[gS,gLit,gXY,'gleason']]){
+    if(!group)continue;
+    group.selectAll('.twoPointRoute').remove();
+    if(!drawn.ends.length||!lit||!xy)continue;
+    const g=group.append('g').attr('class','twoPointRoute').attr('pointer-events','none');
+    if(drawn.samples.length){
+      const segments=[[]];
+      for(const p of drawn.samples){
+        const prev=segments.at(-1).at(-1);
+        if(key==='gleason'&&prev&&Math.max(prev[1],p[1]) < -88 && Math.cos((prev[0]-p[0])*rad)<0)segments.push([]);
+        segments.at(-1).push(p);
+      }
+      g.append('path').attr('d',segments.map(lit.line).join('')).attr('fill','none').attr('stroke',routeColor).attr('stroke-width',3).attr('vector-effect','non-scaling-stroke');
+    }
+    for(const p of drawn.ends){
+      if(key==='merc'&&Math.abs(p[1])>84)continue;
+      const [x,y]=xy(p);
+      g.append('circle').attr('class','dot').attr('cx',x).attr('cy',y).attr('r',5).attr('fill',routeColor).attr('stroke','#082e30').attr('stroke-width',2);
+    }
+    counterScale(g,zoomState[key].k);
+  }
+}
+function syncRoute(){
+  drawn.version++;
+  while(routeDots.children.length){
+    const dot=routeDots.children[0];routeDots.remove(dot);dot.geometry.dispose();dot.material.dispose();
+  }
+  for(const p of drawn.ends){
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,16,10),new THREE.MeshBasicMaterial({color:routeColor}));
+    dot.position.copy(V(p,1.009));routeDots.add(dot);
+  }
+  if(drawn.samples.length)routeStroke.geometry.setPositions(drawn.samples.flatMap(p=>V(p,1.007).toArray()));
+  routeStroke.visible=drawn.samples.length>0&&MORPH===0;
+  drawRouteMaps();
+  $('#routeClear').hidden=!drawn.ends.length&&!drawn.picking;
+  $('#routeStart').textContent=drawn.ends.length===2?'Draw a new line':'Draw a two-point line';
+  $('#routeNotice').hidden=!drawn.picking;
+  $('#routeMessage').textContent=drawn.ends.length?'Pick the second point on '+routeNames[drawn.source]+'.':'Pick the first point on any map.';
+}
+function resetRoute(start=false){
+  drawn.source=null;drawn.ends=[];drawn.samples=[];drawn.picking=start;
+  if(start)setPicking(false);
+  syncRoute();
+}
+$('#routeStart').onclick=()=>{$('#ddMap').open=false;resetRoute(true)};
+$('#routeClear').onclick=()=>{$('#ddMap').open=false;resetRoute()};
+$('#routeCancel').onclick=()=>resetRoute();
+for(const [el,key] of [[renderer.domElement,'globe'],[mSvg.node(),'merc'],[gSvg.node(),'gleason']]){
+  let down=null;
+  el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]},true);
+  el.addEventListener('pointercancel',()=>{down=null},true);
+  el.addEventListener('click',e=>{
+    if(!drawn.picking)return;
+    e.stopImmediatePropagation();
+    if(!down||morphAnim||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+    if(drawn.source&&key!==drawn.source)return;
+    let p;
+    if(key==='globe')p=globeLL(e);
+    else{
+      const merc=key==='merc',g=merc?mS:gS,proj=merc?mercProj:gProj;
+      if(!proj)return;
+      const [x,y]=d3.pointer(e,g.node()),[cx,cy]=proj.translate(),scale=proj.scale();
+      const east=(x-cx)/scale,south=(y-cy)/scale;
+      if(merc?(Math.abs(east)>Math.PI||Math.abs(south)>mercY(MERC_LAT)):Math.hypot(east,south)>Math.PI)return;
+      p=merc?[east/rad,Math.atan(Math.sinh(-south))/rad]:[Math.atan2(east,south)/rad,90-Math.hypot(east,south)/rad];
+    }
+    if(!p)return;
+    if(drawn.ends.length){
+      const distance=d3.geoDistance(drawn.ends[0],p);
+      if(distance<1e-8||(key==='globe'&&Math.PI-distance<1e-8)){
+        $('#routeMessage').textContent='Choose a different second point.';return;
+      }
+      drawn.samples=routeSamples(key,drawn.ends[0],p);drawn.picking=false;
+    }
+    drawn.source=key;drawn.ends.push(p);syncRoute();
+  },true);
+}
+
 function openCtx(e,ll){e.preventDefault();if(!ll)return;ctxLL=ll;$('#ctxRemove').hidden=!obs.on;const m=$('#ctxMenu');$('#ctxPos').textContent=llTxt(ll[1],ll[0]);m.hidden=false;
   const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.min(innerWidth-w-8,e.clientX)+'px';m.style.top=Math.min(innerHeight-h-8,e.clientY)+'px';$('#ctxGround').focus()}
 const closeCtx=()=>{$('#ctxMenu').hidden=true};
@@ -2894,7 +3004,7 @@ renderer.domElement.addEventListener('contextmenu',e=>openCtx(e,globeLL(e)));
     if(v.clone().normalize().dot(camera.position.clone().sub(v))<=0)return false;v.project(camera);
     return Math.hypot((v.x+1)/2*r.width-(e.clientX-r.left),(1-v.y)/2*r.height-(e.clientY-r.top))<16};
   let drag=false;
-  el.addEventListener('pointerdown',e=>{if(e.button!==0||!near(e))return;e.stopImmediatePropagation();e.preventDefault();drag=true;obsDragging=true;controls.enabled=false;el.style.cursor='grabbing';try{el.setPointerCapture(e.pointerId)}catch(err){}},true);
+  el.addEventListener('pointerdown',e=>{if(drawn.picking||e.button!==0||!near(e))return;e.stopImmediatePropagation();e.preventDefault();drag=true;obsDragging=true;controls.enabled=false;el.style.cursor='grabbing';try{el.setPointerCapture(e.pointerId)}catch(err){}},true);
   el.addEventListener('pointermove',e=>{if(drag){const ll=globeLL(e);if(ll)obsDragTo(ll);return}el.style.cursor=near(e)?'grab':''});
   const up=()=>{if(!drag)return;drag=false;controls.enabled=MORPH===0;el.style.cursor='';obsDragEnd()};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
@@ -3511,6 +3621,7 @@ renderer.setAnimationLoop(now=>{
     if(issTime()!==issT)issCompute();
   }
   if(hubbleOn&&now-hubbleLastFrame>=80){hubbleLastFrame=now;updateHubble()}
+  routeStroke.visible=drawn.samples.length>0&&MORPH===0;routeStroke.material.resolution.set(gp.clientWidth||1,gp.clientHeight||1);
   lpPts.visible=lpOn&&lpN>0&&MORPH===0;if(stGroup)stFrame();plFrame();for(const t of lpTubes)t.visible=lpOn&&MORPH===0;lpMark.visible=lpOn&&!!lpRoute?.legs?.length;
   if(playing){T=Math.min(1,T+dt/45);update();if(following)camGoal=plane.position.clone().normalize();if(T>=1)setPlay(false)}
   if(morphAnim)stepMorph(dt);
