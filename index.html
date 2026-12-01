@@ -48,6 +48,17 @@
 <link rel="modulepreload" href="/lp/moments/iris-opens/moment.js">
 <!-- page CSS: inside the visuals only -->
 <style>
+  .posts-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; justify-content: space-between; margin-bottom: 32px; }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .post { color: inherit; text-decoration: none; transition: transform .2s; }
+  .post img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .post h3 { margin-top: 16px; font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: 0; }
+  .post:hover { transform: translateY(-2px); }
+  .post:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .post:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 6px; border-radius: 14px; }
+  .posts-more { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 40px; }
+  @media (max-width: 767px) { .posts { grid-template-columns: 1fr; gap: 32px; } .posts-more { flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { .post { transition: none; } .post:hover { transform: none; } }
   /* the hero's lit ground: the dealt sand with one soft light */
   .hero__art { background:
       radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
@@ -206,15 +217,17 @@ flight.dataset.ready = '';
 
   <section class="section" id="guides" aria-labelledby="guides-h">
     <div class="wrap">
-      <div class="grid">
-        <div class="span-5 stack-4"><h2 id="guides-h">Guides with numbers you can check</h2><p class="muted">Sydney to Santiago is 11,340 km on the globe and 25,679 km on the flat earth map.</p><a class="btn btn--secondary" href="/guides/">All guides</a></div>
-        <div class="faq span-6 start-7">
-          <div class="faq__item"><h3><a href="/guides/globe-vs-mercator-vs-flat-earth-map/">Globe vs Mercator vs flat earth map: what each one changes</a></h3></div>
-          <div class="faq__item"><h3><a href="/guides/gleason-1892-flat-earth-map/">Gleason’s 1892 map: what it is and what it is not</a></h3></div>
-          <div class="faq__item"><h3><a href="/guides/southern-flights-flat-earth-map/">Why southern flights break the flat earth map</a></h3></div>
-          <div class="faq__item"><h3><a href="/guides/mercator-projection-distortion/">Why the Mercator map makes Greenland look so big</a></h3></div>
-          <div class="faq__item"><h3><a href="/guides/qibla-direction-great-circle/">Qibla direction on a map: great circle or rhumb line?</a></h3></div>
-        </div>
+      <div class="posts-head"><div class="stack-4"><h2 id="guides-h">From the blog</h2><p class="muted">Plain answers about maps, with numbers you can check yourself.</p></div><a class="btn btn--secondary" href="/guides/">All guides and posts</a></div>
+      <div class="posts">
+        <a class="post" href="/guides/why-planes-fly-over-greenland/"><img src="/lp/img/blog/greenland-card.webp" width="800" height="414" loading="lazy" alt=""><h3>Why do planes fly over Greenland?</h3></a>
+        <a class="post" href="/guides/midnight-sun/"><img src="/lp/img/blog/midnight-card.webp" width="800" height="414" loading="lazy" alt=""><h3>Midnight sun: why the Sun doesn’t set</h3></a>
+        <a class="post" href="/guides/southern-flights-flat-earth-map/"><img src="/lp/img/blog/southern-card.webp" width="800" height="414" loading="lazy" alt=""><h3>Why southern flights break the flat earth map</h3></a>
+      </div>
+      <div class="posts-more">
+        <a class="link" href="/guides/globe-vs-mercator-vs-flat-earth-map/">Globe vs Mercator vs flat earth map: what each one changes</a>
+        <a class="link" href="/guides/gleason-1892-flat-earth-map/">Gleason’s 1892 map: what it is and what it is not</a>
+        <a class="link" href="/guides/mercator-projection-distortion/">Why the Mercator map makes Greenland look so big</a>
+        <a class="link" href="/guides/qibla-direction-great-circle/">Qibla direction on a map: great circle or rhumb line?</a>
       </div>
     </div>
   </section>
@@ -259,7 +272,7 @@ flight.dataset.ready = '';
         </div>
         <div class="span-2 footer__col"><h3>Maps</h3><ul><li><a href="#globe">Globe</a></li><li><a href="#mercator">Mercator</a></li><li><a href="#flat">Flat earth</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Sky</h3><ul><li><a href="#sky">Day and night</a></li><li><a href="#planets">Planets</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="#faq">Questions</a></li><li><a href="https://t.me/abhjz">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="https://www.tiktok.com/@abhjz_ai">Follow me on TikTok</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="/guides/">Guides and blog</a></li><li><a href="#faq">Questions</a></li><li><a href="https://t.me/abhjz">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="https://www.tiktok.com/@abhjz_ai">Follow me on TikTok</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Globe vs Mercator vs Flat earth, by <a href="https://www.tiktok.com/@abhjz_ai">tiktok.com/@abhjz_ai</a></span>
