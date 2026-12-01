@@ -1,6 +1,6 @@
 # Globe vs Mercator vs Flat Earth (3maps.earth)
 
-> A free interactive map that shows the same Earth on a globe, a Mercator map and a flat earth (Gleason 1892, north-polar azimuthal equidistant) map at once: flights, day and night, stars, eclipses, the ISS and the Qibla. The map needs a free sign-in; the guides are public.
+> A free interactive map that shows the same Earth on a globe, a Mercator map and a flat earth (Gleason 1892, north-polar azimuthal equidistant) map at once: flights, day and night, stars, eclipses, the ISS and the Qibla. The map needs a free sign-in; the demo and the guides are public.
 
 ## Guides and blog
 
@@ -15,5 +15,6 @@
 ## Pages
 
 - [Home](https://3maps.earth/)
+- [Demo](https://3maps.earth/demo/): compare any route on the three maps, no sign-in
 - [Open the map](https://3maps.earth/app/): needs sign-in
 - [Privacy](https://3maps.earth/privacy)
