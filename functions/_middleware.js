@@ -104,7 +104,8 @@ export async function onRequest({request,next}) {
     const signup = mode === 'signup';
     const {data,error} = signup && password.length < 8 ? {error:{code:'weak_password'}} : signup ? await client.auth.signUp({email,password,options:{emailRedirectTo}}) : await client.auth.signInWithPassword({email,password});
     if(error) return finish(signInPage(to,{mode,email,error:say(error)}));
-    if(!data.session) return finish(page('Check your email',`<p>We sent a confirmation link to <b>${esc(email)}</b>. Open it to finish, then sign in.</p><a class="action" href="/app/">Back to sign in</a>`));
+    // Same text for new and existing addresses, so nobody can test which emails have accounts. Supabase emails new addresses only.
+    if(!data.session) return finish(page('Check your email',`<p>If <b>${esc(email)}</b> is new here, we sent it a confirmation link. Check spam too, then open the link in this browser.</p><p><b>No email?</b> You may already have an account, for example from signing in with Google. Continue with Google, or set a password.</p><a class="action" href="/auth/start?to=${encodeURIComponent(to)}">Continue with Google</a><a class="action" href="/auth/forgot">Set a password by email</a><small><a href="/app/">Back to sign in</a></small>`));
     return redirect(to);
   }
   if (path === '/auth/logout' && request.method === 'POST') {
