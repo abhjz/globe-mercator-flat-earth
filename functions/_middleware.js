@@ -35,6 +35,8 @@ const safeMap = value => {
 
 export async function onRequest({request,next}) {
   const url = new URL(request.url), path = url.pathname;
+  // One address: the old pages.dev site and www move to 3maps.earth (308 keeps the path, query and method). Preview deployments (<hash>.globe-….pages.dev) are left alone.
+  if (url.hostname === 'globe-mercator-flat-earth.pages.dev' || url.hostname === 'www.3maps.earth') return Response.redirect('https://3maps.earth' + path + url.search, 308);
   if (open.has(path) || path.startsWith('/lp/')) return next();
   if (path === '/privacy') return page('Sign-in privacy', '<p>Cloudflare Turnstile checks for bots on the email forms. Supabase handles sign-in, with Google if you choose it. Passwords are stored only as a hash by Supabase. The map operator can see your account email, sign-in activity and latest map visit. We use this information to understand who uses the map. A session cookie keeps you signed in.</p><p>For questions or to request account deletion, <a href="https://t.me/abhjz">contact the map operator</a>.</p><a href="/">Return to homepage</a>');
   const jar = new Map(parseCookieHeader(request.headers.get('Cookie') || '').map(c => [c.name,c.value]));
