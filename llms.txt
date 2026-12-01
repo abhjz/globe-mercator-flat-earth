@@ -17,4 +17,5 @@
 - [Home](https://3maps.earth/)
 - [Demo](https://3maps.earth/demo/): compare any route on the three maps, no sign-in
 - [Open the map](https://3maps.earth/app/): needs sign-in
+- [About](https://3maps.earth/about/): who makes it, how the numbers are worked out, data sources
 - [Privacy](https://3maps.earth/privacy)

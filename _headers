@@ -14,3 +14,19 @@
   Cache-Control: public, max-age=31536000, immutable
 /lp/img/*
   Cache-Control: public, max-age=604800
+/lp/site.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/system.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/demo/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/motion/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/moments/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/effects/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/layout/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/lp/backgrounds/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

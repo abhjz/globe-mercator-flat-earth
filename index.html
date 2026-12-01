@@ -24,7 +24,7 @@
 <link rel="preload" href="/lp/img/hero-globe-s.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="/lp/site.css">
 <style>@font-face{font-family:"Funnel Display";src:url("/lp/fonts/funnel-display.woff2") format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Funnel Sans";src:url("/lp/fonts/funnel-sans.woff2") format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"DM Mono";src:url("/lp/fonts/dm-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://3maps.earth/#website", "name": "Globe vs Mercator vs Flat Earth", "alternateName": "3maps.earth", "url": "https://3maps.earth/", "inLanguage": "en"}, {"@type": "WebApplication", "name": "Globe vs Mercator vs Flat Earth", "url": "https://3maps.earth/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://3maps.earth/share.jpg", "creator": {"@type": "Person", "name": "abhjz_ai", "url": "https://www.tiktok.com/@abhjz_ai"}, "description": "Compare the globe, the Mercator projection and the flat earth (Gleason 1892) map side by side, with flights, day and night, stars, eclipses, the ISS and the Qibla.", "featureList": ["Globe, Mercator and flat earth map side by side", "Flights and great-circle routes on all three maps", "Day, night and twilight", "Eclipse paths", "Stars, planets and the ISS", "Qibla direction"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://3maps.earth/#website", "name": "Globe vs Mercator vs Flat Earth", "alternateName": "3maps.earth", "url": "https://3maps.earth/", "inLanguage": "en"}, {"@type": "WebApplication", "name": "Globe vs Mercator vs Flat Earth", "url": "https://3maps.earth/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://3maps.earth/share.jpg", "creator": {"@type": "Person", "name": "abhjz_ai", "url": "https://3maps.earth/about/", "sameAs": ["https://www.tiktok.com/@abhjz_ai"]}, "description": "Compare the globe, the Mercator projection and the flat earth (Gleason 1892) map side by side, with flights, day and night, stars, eclipses, the ISS and the Qibla.", "featureList": ["Globe, Mercator and flat earth map side by side", "Flights and great-circle routes on all three maps", "Day, night and twilight", "Eclipse paths", "Stars, planets and the ISS", "Qibla direction"]}]}</script>
 <style>
 :root {
   --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
@@ -178,12 +178,12 @@ flight.dataset.ready = '';
           <article class="card card--row span-6" id="globe">
             <h3>Shows the true shape</h3>
             <p>The globe is the reference. Spin it to any side and follow the ISS on its live orbit.</p>
-            <div class="panel panel--flush"><img class="frame__img" src="/lp/img/globe-iss.webp" alt="The globe with the North Pole leg of the flight and the day and night line" loading="lazy" width="900" height="753"></div>
+            <div class="panel panel--flush"><img class="frame__img" src="/lp/img/globe-iss.webp" srcset="/lp/img/globe-iss-s.webp 640w, /lp/img/globe-iss.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="The globe with the North Pole leg of the flight and the day and night line" loading="lazy" width="900" height="753"></div>
           </article>
           <article class="card card--row span-6" id="mercator">
             <h3>Stretches the poles</h3>
             <p>Mercator keeps angles but swells the poles, so a polar route leaves the top and comes back.</p>
-            <div class="panel panel--flush"><img class="frame__img" src="/lp/img/mercator.webp" alt="The Mercator map with the route running off the top and bottom edges" loading="lazy" width="900" height="774"></div>
+            <div class="panel panel--flush"><img class="frame__img" src="/lp/img/mercator.webp" srcset="/lp/img/mercator-s.webp 640w, /lp/img/mercator.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="The Mercator map with the route running off the top and bottom edges" loading="lazy" width="900" height="774"></div>
           </article>
         </div>
       </div>
@@ -191,12 +191,12 @@ flight.dataset.ready = '';
         <article class="card card--row span-6" id="flat">
           <h3>Opens Gleason's flat map</h3>
           <p>The 1892 layout centres the North Pole and spreads the South Pole around the whole rim.</p>
-          <div class="panel panel--flush"><img class="frame__img" src="/lp/img/flat-sun.webp" alt="Gleason's flat map with the sunlit half and twilight bands" loading="lazy" width="900" height="823"></div>
+          <div class="panel panel--flush"><img class="frame__img" src="/lp/img/flat-sun.webp" srcset="/lp/img/flat-sun-s.webp 640w, /lp/img/flat-sun.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="Gleason's flat map with the sunlit half and twilight bands" loading="lazy" width="900" height="823"></div>
         </article>
         <article class="card card--row span-6" id="planets">
           <h3>Tracks stars and planets</h3>
           <p>Stars, planets, the Sun and the Moon each sit over the spot on Earth where they stand overhead.</p>
-          <div class="panel panel--flush"><img class="frame__img" src="/lp/img/planets.webp" alt="The globe with the Sun and the Moon and their overhead points" loading="lazy" width="900" height="774"></div>
+          <div class="panel panel--flush"><img class="frame__img" src="/lp/img/planets.webp" srcset="/lp/img/planets-s.webp 640w, /lp/img/planets.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="The globe with the Sun and the Moon and their overhead points" loading="lazy" width="900" height="774"></div>
         </article>
       </div>
     </div>
@@ -213,7 +213,7 @@ flight.dataset.ready = '';
       </div>
       <div class="frame frame--photo sky-frame">
         <img class="frame__img sky-wide" src="/lp/img/day-night.webp" alt="Sunlight and twilight bands on the globe, Mercator and the flat map side by side at the same moment" loading="lazy" width="1600" height="570">
-        <img class="frame__img sky-tall" src="/lp/img/day-night-tall.webp" alt="Sunlight and twilight bands on the globe, Mercator and the flat map at the same moment" loading="lazy" width="800" height="840">
+        <img class="frame__img sky-tall" src="/lp/img/day-night-tall.webp" srcset="/lp/img/day-night-tall-s.webp 640w, /lp/img/day-night-tall.webp 800w" sizes="92vw" alt="Sunlight and twilight bands on the globe, Mercator and the flat map at the same moment" loading="lazy" width="800" height="840">
       </div>
     </div>
   </section>
@@ -222,13 +222,13 @@ flight.dataset.ready = '';
     <div class="wrap">
       <div class="posts-head"><div class="stack-4"><h2 id="guides-h">From the blog</h2><p class="muted">Plain answers about maps, with numbers you can check yourself.</p></div><a class="btn btn--secondary" href="/guides/">All guides and posts</a></div>
       <div class="posts">
-        <a class="post" href="/guides/why-planes-fly-over-greenland/"><img src="/lp/img/blog/greenland-card.webp" width="800" height="414" loading="lazy" alt=""><h3>Why do planes fly over Greenland?</h3></a>
-        <a class="post" href="/guides/midnight-sun/"><img src="/lp/img/blog/midnight-card.webp" width="800" height="414" loading="lazy" alt=""><h3>Midnight sun: why the Sun doesn’t set</h3></a>
-        <a class="post" href="/guides/southern-flights-flat-earth-map/"><img src="/lp/img/blog/southern-card.webp" width="800" height="414" loading="lazy" alt=""><h3>Why southern flights break the flat earth map</h3></a>
+        <a class="post" href="/guides/why-planes-fly-over-greenland/"><img src="/lp/img/blog/greenland-card.webp" srcset="/lp/img/blog/greenland-card-s.webp 480w, /lp/img/blog/greenland-card.webp 800w" sizes="(max-width:767px) 92vw, 400px" width="800" height="414" loading="lazy" alt=""><h3>Why do planes fly over Greenland?</h3></a>
+        <a class="post" href="/guides/midnight-sun/"><img src="/lp/img/blog/midnight-card.webp" srcset="/lp/img/blog/midnight-card-s.webp 480w, /lp/img/blog/midnight-card.webp 800w" sizes="(max-width:767px) 92vw, 400px" width="800" height="414" loading="lazy" alt=""><h3>Midnight sun: why the Sun doesn’t set</h3></a>
+        <a class="post" href="/guides/globe-vs-mercator-vs-flat-earth-map/"><img src="/lp/img/blog/compare-card.webp" srcset="/lp/img/blog/compare-card-s.webp 480w, /lp/img/blog/compare-card.webp 800w" sizes="(max-width:767px) 92vw, 400px" width="800" height="414" loading="lazy" alt=""><h3>Globe vs Mercator vs flat earth map: what each one changes</h3></a>
       </div>
       <div class="posts-more">
-        <a class="link" href="/guides/globe-vs-mercator-vs-flat-earth-map/">Globe vs Mercator vs flat earth map: what each one changes</a>
         <a class="link" href="/guides/gleason-1892-flat-earth-map/">Gleason’s 1892 map: what it is and what it is not</a>
+        <a class="link" href="/guides/southern-flights-flat-earth-map/">Why southern flights break the flat earth map</a>
         <a class="link" href="/guides/mercator-projection-distortion/">Why the Mercator map makes Greenland look so big</a>
         <a class="link" href="/guides/qibla-direction-great-circle/">Qibla direction on a map: great circle or rhumb line?</a>
       </div>
@@ -275,7 +275,7 @@ flight.dataset.ready = '';
         </div>
         <div class="span-2 footer__col"><h3>Maps</h3><ul><li><a href="#globe">Globe</a></li><li><a href="#mercator">Mercator</a></li><li><a href="#flat">Flat earth</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Sky</h3><ul><li><a href="#sky">Day and night</a></li><li><a href="#planets">Planets</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="/demo/">Demo</a></li><li><a href="/guides/">Guides and blog</a></li><li><a href="#faq">Questions</a></li><li><a href="https://t.me/abhjz">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="https://www.tiktok.com/@abhjz_ai">Follow me on TikTok</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="/demo/">Demo</a></li><li><a href="/guides/">Guides and blog</a></li><li><a href="#faq">Questions</a></li><li><a href="/about/">About</a></li><li><a href="https://t.me/abhjz">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="https://www.tiktok.com/@abhjz_ai">Follow me on TikTok</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Globe vs Mercator vs Flat earth, by <a href="https://www.tiktok.com/@abhjz_ai">tiktok.com/@abhjz_ai</a></span>
