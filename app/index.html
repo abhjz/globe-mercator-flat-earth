@@ -176,8 +176,9 @@ canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 .layoutChoices[hidden]{display:none}
 .zoomctl .layoutChoices button{white-space:nowrap;text-align:left;font-size:12px}
 .layoutChoices button[aria-pressed=true],.layoutBtn[aria-expanded=true]{background:#2559d9}
-.zoomctl .layoutBtn{display:grid;place-items:center;padding:4px}
-.zoomctl :is(.layoutBtn,.sunControlsBtn,[data-z=bright]) .ic{margin:0}
+.zoomctl .routeBtn[aria-pressed=true]{background:#2559d9}
+.zoomctl .routeBtn,.zoomctl .layoutBtn{display:grid;place-items:center;padding:4px}
+.zoomctl :is(.routeBtn,.layoutBtn,.sunControlsBtn,[data-z=bright]) .ic{margin:0}
 .zoomctl :is(.sunControlsBtn,[data-z=bright]){display:grid;place-items:center;padding:4px;font-size:15px}
 .zoomctl .sunControlsBtn[aria-expanded=true]{background:#2559d9}
 .zoomctl #flatRotate{display:grid;place-items:center;padding:4px}
@@ -327,7 +328,7 @@ body.focus #cardRail{display:none}
       <div class="mapMenuGroup" role="group" aria-labelledby="singleMapHeading"><span class="ddh" id="singleMapHeading">Switch to one map</span>
         <button data-single="globe">Globe</button><button data-single="merc">Mercator</button><button data-single="gleason">Flat earth</button></div>
       <div class="mapMenuGroup" role="group" aria-labelledby="splitMapHeading"><span class="ddh" id="splitMapHeading">Compare in split screen</span>
-        <button data-v="globe" class="tog" style="--c:#4fa3ff">Globe</button><button data-v="merc" class="tog" style="--c:#4fa3ff">Mercator</button><button data-v="gleason" class="tog" style="--c:#4fa3ff">Flat earth</button><button data-v="all">Compare all three</button></div><button id="routeStart">Draw a two-point line</button><button id="routeClear" hidden>Clear line</button></div></details><div id="routeNotice" hidden><span id="routeMessage" role="status"></span> <button id="routeCancel">Cancel</button></div>
+        <button data-v="globe" class="tog" style="--c:#4fa3ff">Globe</button><button data-v="merc" class="tog" style="--c:#4fa3ff">Mercator</button><button data-v="gleason" class="tog" style="--c:#4fa3ff">Flat earth</button><button data-v="all">Compare all three</button></div><button id="routeStart">Draw a two-point line</button><button id="routeClear" hidden>Clear all lines</button></div></details><div id="routeNotice" hidden><span id="routeMessage" role="status"></span> <button id="routeCancel">Cancel</button></div>
   <details class="dd" id="ddFlights"><summary><span class="gl">Flights</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Flight paths"><button id="trackBtn" class="tog" aria-pressed="false" style="--c:#ffb000">One More Orbit</button><button id="fbtn-pa" class="tog" aria-pressed="false" style="--c:#ff1a1a">Pan Am 50</button><button id="fbtn-la" class="tog" aria-pressed="false" style="--c:#c77dff">LA801</button><button id="fbtn-la804" class="tog" aria-pressed="false" style="--c:#36d8ce">LA804 · MEL → SCL</button><button id="fbtn-la810" class="tog" aria-pressed="false" style="--c:#ff9164">LA810 · SYD → SCL</button><button id="fbtn-ek" class="tog" aria-pressed="false" style="--c:#7fa8ff">EK416</button><button id="fbtn-qf" class="tog" aria-pressed="false" style="--c:#ffe14d">QF646</button><button id="fbtn-sa" class="tog" aria-pressed="false" style="--c:#f4f4f4">SA281</button><button id="fbtn-s2" class="tog" aria-pressed="false" style="--c:#ff6ec7">SA226</button><button id="fbtn-a7" class="tog" aria-pressed="false" style="--c:#c6ff3d">A77i 01</button>
       <button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button><button id="flAllOff">Hide all flights</button></div></details>
@@ -343,12 +344,12 @@ body.focus #cardRail{display:none}
 <main id="main">
   <div class="panel show" id="p-globe">
     <div class="cap"><b>Globe</b>True shape. Drag to rotate; scroll, pinch or + to zoom.</div>
-    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Globe layers" aria-label="Globe layers" aria-expanded="false" aria-controls="globeLayers"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="globeLayers" role="group" aria-label="Globe layers" hidden><button data-earth-style="satellite" aria-pressed="true">Satellite imagery</button><button data-earth-style="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-earth-style="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-earth-style="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-earth-style="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-earth-style="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
+    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="layoutBtn" title="Globe layers" aria-label="Globe layers" aria-expanded="false" aria-controls="globeLayers"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="globeLayers" role="group" aria-label="Globe layers" hidden><button data-earth-style="satellite" aria-pressed="true">Satellite imagery</button><button data-earth-style="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-earth-style="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-earth-style="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-earth-style="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-earth-style="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
     <div id="labels"></div>
     <div class="tools"><button data-cam="-80,28">Start</button><button data-cam="20,89">North Pole</button><button data-cam="20,-89">South Pole</button><button data-cam="65,5">Asia side</button><button id="follow" class="on">Follow plane</button></div>
   </div>
-  <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Mercator controls"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Mercator layout" aria-label="Mercator layout" aria-expanded="false" aria-controls="layouts-merc"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-merc" role="group" aria-label="Mercator layouts" hidden><button data-projection="merc" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="merc" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="merc" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="merc" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="merc" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="merc" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
-  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="gleason" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
+  <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Mercator controls"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="layoutBtn" title="Mercator layout" aria-label="Mercator layout" aria-expanded="false" aria-controls="layouts-merc"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-merc" role="group" aria-label="Mercator layouts" hidden><button data-projection="merc" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="merc" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="merc" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="merc" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="merc" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="merc" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
+  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="gleason" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
   <div id="obsCard" class="card" hidden aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide observer details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Observer · place, date and time</b>
     <div class="ofield"><label for="obsCity">Place</label><select id="obsCity"><option value="">Choose a city…</option><option value="25.2048,55.2708">Dubai</option><option value="24.4539,54.3773">Abu Dhabi</option><option value="24.7136,46.6753">Riyadh</option><option value="21.3891,39.8579">Mecca</option><option value="30.0444,31.2357">Cairo</option><option value="19.076,72.8777">Mumbai</option><option value="1.3521,103.8198">Singapore</option><option value="31.2304,121.4737">Shanghai</option><option value="35.6762,139.6503">Tokyo</option><option value="55.7558,37.6173">Moscow</option><option value="51.1694,71.4491">Astana</option><option value="51.5072,-0.1276">London</option><option value="48.8566,2.3522">Paris</option><option value="64.1466,-21.9426">Reykjavík</option><option value="69.6492,18.9553">Tromsø</option><option value="78.2232,15.6267">Longyearbyen (Svalbard)</option><option value="90,0">North Pole</option><option value="40.7128,-74.006">New York</option><option value="34.0522,-118.2437">Los Angeles</option><option value="28.5729,-80.649">Kennedy Space Center</option><option value="-23.5505,-46.6333">São Paulo</option><option value="-33.4489,-70.6693">Santiago</option><option value="-53.1638,-70.9171">Punta Arenas</option><option value="-54.8019,-68.303">Ushuaia</option><option value="-33.9249,18.4241">Cape Town</option><option value="-26.2041,28.0473">Johannesburg</option><option value="-20.1609,57.5012">Port Louis (Mauritius)</option><option value="-31.9523,115.8613">Perth</option><option value="-33.8688,151.2093">Sydney</option><option value="-36.8485,174.7633">Auckland</option><option value="-77.8419,166.6863">McMurdo Station</option><option value="-90,0">South Pole (Amundsen–Scott)</option></select></div>
     <div class="ofield two"><span><label for="obsLat">Latitude (°N +, °S −)</label><input id="obsLat" type="number" required step="any" aria-describedby="obsLatError" min="-90" max="90" value="25.2048"><small id="obsLatError" class="coordError" hidden>Enter a latitude from −90° to 90°.</small></span><span><label for="obsLon">Longitude (°E +, °W −)</label><input id="obsLon" type="number" required step="any" aria-describedby="obsLonError" min="-180" max="180" value="55.2708"><small id="obsLonError" class="coordError" hidden>Enter a longitude from −180° to 180°.</small></span></div>
@@ -2749,7 +2750,7 @@ function ensureFlatLines(){const key=`${drawn.version}|${MORPH_TO}|${hubbleOn?hu
   const split=ll=>{if(MORPH_TO!=='merc')return[ll];const out=[[]];ll.forEach((p,i)=>{if(i&&Math.abs(p[0]-ll[i-1][0])>180)out.push([]);out.at(-1).push(p)});return out.filter(s=>s.length>1)};
   const addLL=(ll,c)=>split(ll).forEach(s=>add(s.map(p=>V(p,1.006)),c,3));
   if(trackOn)LEGS.forEach((l,j)=>addLL(legPts(j).filter((_,i,a)=>i%2===0||i===a.length-1),l[1]));
-  if(drawn.samples.length)addLL(drawn.samples,routeColor);
+  for(const route of completedRoutes)addLL(route.samples,route.color);
   for(const f of FLIGHTS)if(f.on)addLL(f.la.map(q=>q.p),f.color);
   /* the route of a clicked live plane stays through the transition: flown part bright, the rest dimmer */
   if(lpOn&&lpRoute?.legs?.length)lpRoute.legs.forEach(([pts,op])=>addLL(pts,op<1?'#3f9c80':'#7ff5c8'));
@@ -2892,14 +2893,16 @@ const svgLL=(svg,key,e)=>{const pt=d3.pointer(e.changedTouches?.[0]||e,(key==='m
 const globeLL=e=>{if(MORPH>0)return null;const r=renderer.domElement.getBoundingClientRect(),q=new THREE.Vector3((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1,.5).unproject(camera),o=camera.position,d=q.sub(o).normalize();
   const b=o.dot(d),disc=b*b-(o.lengthSq()-1);if(disc<0)return null;const p=o.clone().addScaledVector(d,-b-Math.sqrt(disc));return[Math.atan2(-p.z,p.x)/rad,Math.asin(Math.max(-1,Math.min(1,p.y)))/rad]};
 /* A route is sampled once in its drawing projection. All views use those coordinates. */
-const drawn = {source:null, ends:[], samples:[], picking:false, version:0};
-const routeColor='#54ffe0';
+const drawn={source:null,ends:[],picking:false,version:0};
+const completedRoutes=[];
+const routePalette=['#54ffe0','#ffad52','#cc96ff','#ff719e','#92df55','#75b7ff'];
+function nextRouteColor(){
+  const n=completedRoutes.length;
+  return routePalette[n]||new THREE.Color().setHSL((n*.618034)%1,.85,.64).getStyle();
+}
 const routeDots=new THREE.Group();
-scene.add(routeDots);
-const routeStroke=new Line2(new LineGeometry(),new LineMaterial({color:routeColor,linewidth:3}));
-routeStroke.visible=false;
-routeStroke.frustumCulled=false;
-scene.add(routeStroke);
+const routeStrokes=new THREE.Group();
+scene.add(routeDots,routeStrokes);
 const routeNames={globe:'Globe',merc:'Mercator',gleason:'Flat earth'};
 function routeSamples(source,a,b){
   if(source==='globe'){
@@ -2918,49 +2921,57 @@ function drawRouteMaps(){
   for(const [group,lit,xy,key] of [[mS,mercLit,mercXY,'merc'],[gS,gLit,gXY,'gleason']]){
     if(!group)continue;
     group.selectAll('.twoPointRoute').remove();
-    if(!drawn.ends.length||!lit||!xy)continue;
-    const g=group.append('g').attr('class','twoPointRoute').attr('pointer-events','none');
-    if(drawn.samples.length){
-      const segments=[[]];
-      for(const p of drawn.samples){
-        const prev=segments.at(-1).at(-1);
-        if(key==='gleason'&&prev&&Math.max(prev[1],p[1]) < -88 && Math.cos((prev[0]-p[0])*rad)<0)segments.push([]);
-        segments.at(-1).push(p);
+    if(!lit||!xy)continue;
+    const routes=drawn.ends.length?[...completedRoutes,{ends:drawn.ends,samples:[],color:nextRouteColor()}]:completedRoutes;
+    for(const route of routes){
+      const g=group.append('g').attr('class','twoPointRoute').attr('pointer-events','none');
+      if(route.samples.length){
+        const segments=[[]];
+        for(const p of route.samples){
+          const prev=segments.at(-1).at(-1);
+          if(key==='gleason'&&prev&&Math.max(prev[1],p[1]) < -88 && Math.cos((prev[0]-p[0])*rad)<0)segments.push([]);
+          segments.at(-1).push(p);
+        }
+        g.append('path').attr('d',segments.map(lit.line).join('')).attr('fill','none').attr('stroke',route.color).attr('stroke-width',3).attr('vector-effect','non-scaling-stroke');
       }
-      g.append('path').attr('d',segments.map(lit.line).join('')).attr('fill','none').attr('stroke',routeColor).attr('stroke-width',3).attr('vector-effect','non-scaling-stroke');
+      for(const p of route.ends){
+        if(key==='merc'&&Math.abs(p[1])>84)continue;
+        const [x,y]=xy(p);
+        g.append('circle').attr('class','dot').attr('cx',x).attr('cy',y).attr('r',5).attr('fill',route.color).attr('stroke','#082e30').attr('stroke-width',2);
+      }
+      counterScale(g,zoomState[key].k);
     }
-    for(const p of drawn.ends){
-      if(key==='merc'&&Math.abs(p[1])>84)continue;
-      const [x,y]=xy(p);
-      g.append('circle').attr('class','dot').attr('cx',x).attr('cy',y).attr('r',5).attr('fill',routeColor).attr('stroke','#082e30').attr('stroke-width',2);
-    }
-    counterScale(g,zoomState[key].k);
   }
 }
 function syncRoute(){
   drawn.version++;
-  while(routeDots.children.length){
-    const dot=routeDots.children[0];routeDots.remove(dot);dot.geometry.dispose();dot.material.dispose();
-  }
-  for(const p of drawn.ends){
-    const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,16,10),new THREE.MeshBasicMaterial({color:routeColor}));
-    dot.position.copy(V(p,1.009));routeDots.add(dot);
-  }
-  if(drawn.samples.length)routeStroke.geometry.setPositions(drawn.samples.flatMap(p=>V(p,1.007).toArray()));
-  routeStroke.visible=drawn.samples.length>0&&MORPH===0;
   drawRouteMaps();
-  $('#routeClear').hidden=!drawn.ends.length&&!drawn.picking;
-  $('#routeStart').textContent=drawn.ends.length===2?'Draw a new line':'Draw a two-point line';
+  $('#routeClear').hidden=!completedRoutes.length&&!drawn.picking;
+  for(const btn of document.querySelectorAll('.routeBtn'))btn.setAttribute('aria-pressed',drawn.picking&&(!drawn.source||btn.closest('.panel').id==='p-'+drawn.source));
+  $('#routeStart').textContent=completedRoutes.length?'Draw another line':'Draw a two-point line';
   $('#routeNotice').hidden=!drawn.picking;
-  $('#routeMessage').textContent=drawn.ends.length?'Pick the second point on '+routeNames[drawn.source]+'.':'Pick the first point on any map.';
+  $('#routeMessage').textContent=drawn.ends.length?'Pick the second point on '+routeNames[drawn.source]+'.':drawn.source?'Pick the first point on '+routeNames[drawn.source]+'.':'Pick the first point on any map.';
 }
-function resetRoute(start=false){
-  drawn.source=null;drawn.ends=[];drawn.samples=[];drawn.picking=start;
+function removeRouteObject(group,object){
+  group.remove(object);object.geometry.dispose();object.material.dispose();
+}
+function resetRoute(start=false,source=null){
+  for(const dot of routeDots.children.slice())if(dot.userData.draft)removeRouteObject(routeDots,dot);
+  drawn.source=source;drawn.ends=[];drawn.picking=start;
   if(start)setPicking(false);
   syncRoute();
 }
+for(const button of document.querySelectorAll('.routeBtn'))button.onclick=()=>{
+  const source=button.closest('.panel').id.slice(2);
+  if(drawn.picking&&drawn.source===source)resetRoute();
+  else resetRoute(true,source);
+};
 $('#routeStart').onclick=()=>{$('#ddMap').open=false;resetRoute(true)};
-$('#routeClear').onclick=()=>{$('#ddMap').open=false;resetRoute()};
+$('#routeClear').onclick=()=>{
+  $('#ddMap').open=false;completedRoutes.length=0;
+  for(const group of [routeDots,routeStrokes])for(const object of group.children.slice())removeRouteObject(group,object);
+  resetRoute();
+};
 $('#routeCancel').onclick=()=>resetRoute();
 for(const [el,key] of [[renderer.domElement,'globe'],[mSvg.node(),'merc'],[gSvg.node(),'gleason']]){
   let down=null;
@@ -2987,9 +2998,23 @@ for(const [el,key] of [[renderer.domElement,'globe'],[mSvg.node(),'merc'],[gSvg.
       if(distance<1e-8||(key==='globe'&&Math.PI-distance<1e-8)){
         $('#routeMessage').textContent='Choose a different second point.';return;
       }
-      drawn.samples=routeSamples(key,drawn.ends[0],p);drawn.picking=false;
+
     }
-    drawn.source=key;drawn.ends.push(p);syncRoute();
+    const color=nextRouteColor();
+    const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,16,10),new THREE.MeshBasicMaterial({color}));
+    dot.userData.draft=true;dot.position.copy(V(p,1.009));routeDots.add(dot);
+    drawn.source=key;drawn.ends.push(p);
+    if(drawn.ends.length===2){
+      const samples=routeSamples(key,...drawn.ends);
+      const geometry=new LineGeometry();
+      geometry.setPositions(samples.flatMap(point=>V(point,1.007).toArray()));
+      const stroke=new Line2(geometry,new LineMaterial({color,linewidth:3}));
+      stroke.frustumCulled=false;routeStrokes.add(stroke);
+      completedRoutes.push({source:key,ends:drawn.ends,samples,color});
+      for(const marker of routeDots.children)marker.userData.draft=false;
+      drawn.ends=[];drawn.source=null;drawn.picking=false;
+    }
+    syncRoute();
   },true);
 }
 
@@ -3621,7 +3646,8 @@ renderer.setAnimationLoop(now=>{
     if(issTime()!==issT)issCompute();
   }
   if(hubbleOn&&now-hubbleLastFrame>=80){hubbleLastFrame=now;updateHubble()}
-  routeStroke.visible=drawn.samples.length>0&&MORPH===0;routeStroke.material.resolution.set(gp.clientWidth||1,gp.clientHeight||1);
+  routeStrokes.visible=MORPH===0;
+  for(const stroke of routeStrokes.children)stroke.material.resolution.set(gp.clientWidth||1,gp.clientHeight||1);
   lpPts.visible=lpOn&&lpN>0&&MORPH===0;if(stGroup)stFrame();plFrame();for(const t of lpTubes)t.visible=lpOn&&MORPH===0;lpMark.visible=lpOn&&!!lpRoute?.legs?.length;
   if(playing){T=Math.min(1,T+dt/45);update();if(following)camGoal=plane.position.clone().normalize();if(T>=1)setPlay(false)}
   if(morphAnim)stepMorph(dt);
