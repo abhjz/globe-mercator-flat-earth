@@ -512,7 +512,7 @@ main.all [data-interior]{display:none}
   <button id="play">▶ Play</button>
   <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Flight progress">
   <div id="read"></div>
-  <span id="socialLinks"><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Contact us on Telegram</a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Follow us on TikTok</a></span>
+  <span id="socialLinks"><form method="post" action="/auth/logout" hidden id="mapSignOut"><button type="submit">Sign out</button></form><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Contact us on Telegram</a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Follow us on TikTok</a></span>
 </footer>
 
 <!--SWE--><script data-local-swe src="/swe/stellarium-web-engine.js"></script>
@@ -4255,6 +4255,7 @@ function clearAddons(){
 }
 for(const button of document.querySelectorAll('.clearAddons'))button.onclick=clearAddons;
 
+if(location.pathname.startsWith('/app/'))document.getElementById('mapSignOut').hidden=false;
 /* ---------- header helpers: Your place label, time chip ---------- */
 {const MODE={flight:'Flight time',now:'Now',iss:'ISS time',custom:'Chosen time'};
   const chip=$('#timeChip');let last='';

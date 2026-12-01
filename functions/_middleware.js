@@ -1,91 +1,130 @@
-// Site lock: the landing page (/, /lp/*) is public; the map app (/app/), its files and every /api call need the access code first.
-// The code itself is NOT in this repository: it is the Cloudflare secret SITE_CODE
-// (set with `npx wrangler pages secret put SITE_CODE --project-name globe-mercator-flat-earth`).
-// First the visitor answers a short question (QUESTION below); only a right answer shows the code field, and the code is refused without it.
-// After the right code, the visitor gets a cookie (30 days) holding a hash of the code, so it can't be guessed from the cookie.
+import { createServerClient, parseCookieHeader, serializeCookieHeader } from './_vendor/supabase.js';
 
-const COOKIE = 'gvmg_site';
-const OPEN = new Set(['/', '/index.html', '/favicon.svg', '/share.jpg', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-180.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']);
-const isOpen = (p) => OPEN.has(p) || p.startsWith('/lp/');
-
-async function token(code) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('gvmg-site:' + code));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-const cookieOf = (req, name) => {
-  for (const part of (req.headers.get('Cookie') || '').split(';')) {
-    const [k, ...v] = part.trim().split('=');
-    if (k === name) return v.join('=');
-  }
-  return '';
+const project = 'https://aegjexkaylelmqjyrgiq.supabase.co';
+const publishableKey = 'sb_publishable_a-Lnhbevo7ATjyAJS9VeCA_NDpQRzbh';
+const googleClient = '514921087432-6f3md7t3hd8j0ubt540jk5c0rdj6vt8q.apps.googleusercontent.com';
+const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const signInPage = (to, {mode='signin', error='', email=''} = {}) => {
+  const create = mode === 'signup', query = encodeURIComponent(to);
+  return page(create ? 'Create your account' : 'Sign in to open the map', `<p>Explore Globe vs Mercator vs Flat Earth.</p>
+<a class="action" href="/auth/start?to=${query}">Continue with Google</a>
+<p class="or">or use your email</p>
+<form method="post" action="/auth/${mode}"><input type="hidden" name="to" value="${esc(to)}">
+<label>Email<input name="email" type="email" autocomplete="email" required value="${esc(email)}"></label>
+<label>Password<input name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" ${create ? 'minlength="8" ' : ''}required>${create ? '<span class="hint">At least 8 characters</span>' : ''}</label>
+${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}<button>${create ? 'Create account' : 'Sign in'}</button></form>
+<small>${create ? `Have an account? <a href="/app/">Sign in</a>` : `<a href="/auth/signup?to=${query}">Create account</a><a href="/auth/forgot">Forgot password?</a>`}</small>
+<small>We record your email and latest map visit. <a href="/privacy">Sign-in privacy</a><a href="/">Homepage</a></small>`, 401);
 };
-const safeNext = (n) => (typeof n === 'string' && n.startsWith('/') && !n.startsWith('//') && !n.startsWith('/\\') ? n : '/app/');
+const forgotPage = (error='') => page('Reset your password', `<form method="post" action="/auth/forgot"><label>Email<input name="email" type="email" autocomplete="email" required></label>${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}<button>Send reset link</button></form><small><a href="/app/">Back to sign in</a></small>`);
+const passwordPage = (error='') => page('Choose a new password', `<form method="post" action="/auth/password"><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters</span></label>${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}<button>Save password</button></form>`);
+const messages = {invalid_credentials:'Wrong email or password.',email_not_confirmed:'Confirm your email first: open the link we sent you.',weak_password:'Choose a stronger password.',same_password:'Choose a password you have not used here.',email_address_invalid:'Enter a valid email address.',over_request_rate_limit:'Too many tries. Wait a few minutes.',over_email_send_rate_limit:'Too many emails were sent. Wait an hour and try again.',email_address_not_authorized:'Email sign-up is not available yet. Please continue with Google.'};
+const say = error => messages[error.code] || 'That did not work. Please try again.';
+const hex = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2,'0')).join('');
+const open = new Set(['/', '/index.html', '/favicon.svg', '/share.jpg', '/sw.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-180.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']);
+const page = (title, content, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Globe vs Mercator vs Flat earth</title><style>*{box-sizing:border-box}body{margin:0;background:#080e1b;color:#edf2fc;min-height:100svh;display:grid;place-items:center;font:16px/1.6 system-ui}main{max-width:32rem;padding:32px}img{width:52px}h1{line-height:1.2}a{color:#9cc6ff}main{width:100%}.action,button{display:block;width:100%;text-align:center;background:#315dc9;color:white;border:0;padding:11px 18px;border-radius:10px;text-decoration:none;font:inherit;font-weight:650;cursor:pointer;margin-top:10px}label{display:block;margin-top:12px}input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #64749a;background:#0f1930;color:inherit;font:inherit}.hint{display:block;color:#b3c0da;font-size:13px}.err{color:#ffb08a}.or{text-align:center;color:#b3c0da;margin:18px 0 0}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}small{display:block;margin-top:22px}small a{margin-right:16px}</style></head><body><main><img src="/icons/icon-192.png" alt=""><h1>${title}</h1>${content}</main></body></html>`, {status, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'same-origin'}});
+const safeMap = value => {
+  try {
+    const target = new URL(value, 'https://map.invalid');
+    if (target.origin === 'https://map.invalid' && target.pathname === '/app/') return target.pathname + target.search;
+  } catch {}
+  return '/app/';
+};
 
-const QUESTION = 'What is the sum of the angles of a square?';
-const OPTIONS = [['180', '180 degrees'], ['360', '360 degrees'], ['90', '90 degrees']];
-const ANSWER = '360';
-const REDIRECT = { '180': 'https://www.tiktok.com/@abhjz_ai/video/7707702216752205077', '90': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' };   // wrong answers that go to a link
-
-// step: 'question' first, then 'code' once the answer is right
-function page(next, step, err = '') {
-  const esc = (s) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#070b14"><title>Globe vs Mercator vs Flat earth</title>
-<style>
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:#070b14;color:#e8eefc;font:15px/1.45 -apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:20px}
-form{width:min(340px,100%);background:#0d1424;border:1px solid #2b3a5e;border-radius:12px;padding:22px 22px 20px;box-shadow:0 14px 40px #000a}
-h1{font-size:17px;margin:0 0 4px}p{color:#b9c8ea;margin:0 0 14px;font-size:14px}
-label{display:block;font-size:13px;color:#9fb2dd;margin-bottom:5px}
-fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:10px;font-weight:600;font-size:15px}
-.opt{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:6px;padding:8px 12px;border:1px solid #33456e;border-radius:8px;background:#0a1020;color:#e8eefc;font-size:15px;cursor:pointer}
-.opt:hover{border-color:#5470b0}.opt:has(input:checked){border-color:#7da2ff;background:#16264f}.opt input{width:18px;height:18px;margin:0;flex:none;accent-color:#2559d9}
-input{width:100%;background:#0a1020;color:#e8eefc;border:1px solid #33456e;border-radius:8px;padding:10px 12px;font:inherit}
-input:focus-visible,button:focus-visible{outline:2px solid #ffd76a;outline-offset:1px}
-button{margin-top:12px;width:100%;background:#2559d9;color:#fff;border:1px solid #2559d9;border-radius:8px;padding:10px 12px;font:inherit;font-weight:600;cursor:pointer;transition:background-color .15s ease-out}
-button:hover{background:#2a5ee8}.err{color:#ff9f6b;font-size:13px;margin:8px 0 0;min-height:1em}
-</style></head><body>
-<form method="post" action="/__unlock"><h1>Globe vs Mercator vs Flat earth</h1>
-${step === 'code' ? `<p>The map is private. Enter the access code to continue. No code? Ask <a href="https://t.me/abhjz" style="color:#9fc0ff">@abhjz on Telegram</a>.</p>
-<label for="c">Access code</label><input id="c" name="code" type="password" autocomplete="current-password" autofocus required>
-<input type="hidden" name="answer" value="${ANSWER}"><input type="hidden" name="next" value="${esc(next)}"><button type="submit">Open the map</button>`
-: `<p>Answer this question first.</p>
-<fieldset><legend>${QUESTION}</legend>${OPTIONS.map(([v, t], i) => `<label class="opt"><input type="radio" name="answer" value="${v}" required><span>${i + 1}. ${t}</span></label>`).join('')}</fieldset>
-<input type="hidden" name="next" value="${esc(next)}"><button type="submit">Continue</button>`}
-<p class="err" role="alert">${esc(err)}</p></form></body></html>`;
-}
-const html = (body, status) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-
-export async function onRequest(ctx) {
-  const { request, env, next } = ctx;
-  const url = new URL(request.url);
-  if (!env.SITE_CODE) return html('<!doctype html><title>Locked</title><p style="font:15px sans-serif;padding:20px">This site is locked and not set up yet.</p>', 503); // fail closed
-  if (isOpen(url.pathname)) return next();
-  const good = await token(env.SITE_CODE);
-
-  if (url.pathname === '/__unlock' && request.method === 'POST') {
-    const form = await request.formData();
-    const code = String(form.get('code') || '').trim().toLowerCase();
-    const to = safeNext(String(form.get('next') || '/app/'));
-    const answer = String(form.get('answer') || '');
-    if (Object.hasOwn(REDIRECT, answer)) return new Response(null, { status: 303, headers: { Location: REDIRECT[answer], 'Cache-Control': 'no-store' } });
-    if (answer !== ANSWER) return html(page(to, 'question', answer ? 'That answer is not right. Try again.' : 'Choose an answer.'), 401);
-    if (!form.has('code')) return html(page(to, 'code'), 401);   // right answer: now ask for the code
-    if (code && (await token(code)) === good) {
-      return new Response(null, { status: 303, headers: { Location: to, 'Cache-Control': 'no-store',
-        'Set-Cookie': `${COOKIE}=${good}; Path=/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax` } });
+export async function onRequest({request,next}) {
+  const url = new URL(request.url), path = url.pathname;
+  if (open.has(path) || path.startsWith('/lp/')) return next();
+  if (path === '/privacy') return page('Sign-in privacy', '<p>Supabase handles sign-in, with Google if you choose it. Passwords are stored only as a hash by Supabase. The map operator can see your account email, sign-in activity and latest map visit. We use this information to understand who uses the map. A session cookie keeps you signed in.</p><p>For questions or to request account deletion, <a href="https://t.me/abhjz">contact the map operator</a>.</p><a href="/">Return to homepage</a>');
+  const jar = new Map(parseCookieHeader(request.headers.get('Cookie') || '').map(c => [c.name,c.value]));
+  const updates = [];
+  const cookieOptions = {path:'/', secure:url.protocol === 'https:', httpOnly:true, sameSite:'lax'};
+  const setCookie = (name,value,options) => {
+    jar.set(name,value);
+    updates.push(serializeCookieHeader(name,value,{...options,...cookieOptions}));
+  };
+  const client = createServerClient(project,publishableKey,{
+    cookieOptions,
+    cookies:{
+      getAll:()=>Array.from(jar,([name,value])=>({name,value})),
+      setAll:items=>items.forEach(({name,value,options})=>setCookie(name,value,options))
     }
-    await new Promise(r => setTimeout(r, 600));            // slow down guessing a little
-    return html(page(to, 'code', 'That code is not right. Try again.'), 401);
+  });
+  function finish(result) {
+    const response = new Response(result.body,result);
+    response.headers.set('Cache-Control','private, no-store');
+    // same-origin, not no-referrer: no-referrer makes browsers send "Origin: null" with our own forms, and the Origin checks below refuse them
+    response.headers.set('Referrer-Policy','same-origin');
+    for(const cookie of updates) response.headers.append('Set-Cookie',cookie);
+    return response;
   }
-
-  if (cookieOf(request, COOKIE) === good) {
-    const res = await next();
-    if (request.method === 'GET' && (url.pathname === '/app/' || url.pathname.endsWith('.html'))) {
-      const r = new Response(res.body, res); r.headers.set('Cache-Control', 'no-cache'); r.headers.set('X-Robots-Tag', 'noindex'); return r;
+  const redirect = target => finish(new Response(null,{status:303,headers:{Location:target}}));
+  const retry = () => finish(page('Sign-in could not be completed','<p>Your session may have expired or sign-in was cancelled.</p><a class="action" href="/auth/start">Try Google sign-in again</a>',401));
+  // Google returns the ID token straight to this site (form POST), so its consent page names this domain, not Supabase's, and no client secret is needed.
+  // The nonce cookie must be SameSite=None: the browser drops Lax cookies on Google's cross-site POST.
+  const nonceOptions = {path:'/auth/callback',secure:true,httpOnly:true,sameSite:'none'};
+  if (path === '/auth/start' && request.method === 'GET') {
+    const nonce = crypto.randomUUID() + crypto.randomUUID();
+    updates.push(serializeCookieHeader('map_nonce',nonce,{...nonceOptions,maxAge:600}));
+    const target = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+    target.search = new URLSearchParams({client_id:googleClient,redirect_uri:url.origin+'/auth/callback',response_type:'id_token',response_mode:'form_post',scope:'openid email profile',nonce:await hex(nonce),state:safeMap(url.searchParams.get('to')),prompt:'select_account'});
+    return redirect(target.href);
+  }
+  if (path === '/auth/callback' && request.method === 'POST') {
+    const form = await request.formData().catch(() => null);
+    const token = form && form.get('id_token'), nonce = jar.get('map_nonce');
+    updates.push(serializeCookieHeader('map_nonce','',{...nonceOptions,maxAge:0}));
+    if(typeof token !== 'string' || !nonce || (await client.auth.signInWithIdToken({provider:'google',token,nonce})).error) return retry();
+    return redirect(safeMap(form.get('state')));
+  }
+  // Links from the confirmation and password emails
+  if (path === '/auth/callback' && request.method === 'GET') {
+    const code = url.searchParams.get('code');
+    const {data,error} = code ? await client.auth.exchangeCodeForSession(code) : {error:true};
+    if(error) return url.searchParams.has('error') || !code ? retry() : finish(page('Open the link on the same device','<p>If you were confirming your email, it is confirmed: sign in with your password. To reset a password, open the newest email link in the browser where you asked for it.</p><a class="action" href="/app/">Sign in</a>',401));
+    if(/recovery/i.test(data.redirectType || '')) return redirect('/auth/password');
+    return redirect('/app/');
+  }
+  if (path === '/auth/signup' && request.method === 'GET') return finish(signInPage(safeMap(url.searchParams.get('to')),{mode:'signup'}));
+  if (path === '/auth/forgot' && request.method === 'GET') return finish(forgotPage());
+  if (request.method === 'POST' && ['/auth/signin','/auth/signup','/auth/forgot','/auth/password'].includes(path)) {
+    if(request.headers.get('Origin') !== url.origin) return finish(page('That request was blocked','<p>Please go back to the map and try again.</p><a class="action" href="/app/">Open the map</a>',403));
+    const form = await request.formData().catch(() => null);
+    const field = name => {const v = form && form.get(name);return typeof v === 'string' ? v.slice(0,300) : ''};
+    const email = field('email').trim(), password = field('password'), to = safeMap(field('to')), mode = path.slice(6);
+    const emailRedirectTo = url.origin+'/auth/callback';
+    if(mode === 'forgot') {
+      const {error} = await client.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo});
+      return finish(error ? forgotPage(say(error)) : page('Check your email','<p>If that address has an account, we sent a link to choose a new password.</p><a class="action" href="/app/">Back to sign in</a>'));
     }
-    return res;
+    if(mode === 'password') {
+      if(!(await client.auth.getClaims()).data?.claims?.sub) return retry();
+      const {error} = password.length < 8 ? {error:{code:'weak_password'}} : await client.auth.updateUser({password});
+      return error ? finish(passwordPage(say(error))) : redirect('/app/');
+    }
+    const signup = mode === 'signup';
+    const {data,error} = signup && password.length < 8 ? {error:{code:'weak_password'}} : signup ? await client.auth.signUp({email,password,options:{emailRedirectTo}}) : await client.auth.signInWithPassword({email,password});
+    if(error) return finish(signInPage(to,{mode,email,error:say(error)}));
+    if(!data.session) return finish(page('Check your email',`<p>We sent a confirmation link to <b>${esc(email)}</b>. Open it to finish, then sign in.</p><a class="action" href="/app/">Back to sign in</a>`));
+    return redirect(to);
   }
-  if (url.pathname.startsWith('/api/')) return new Response(JSON.stringify({ error: 'locked' }), { status: 401, headers: { 'Content-Type': 'application/json' } });
-  return html(page(url.pathname + url.search, 'question'), 401);
+  if (path === '/auth/logout' && request.method === 'POST') {
+    if(request.headers.get('Origin') !== url.origin) return finish(page('That request was blocked','<p>Please go back to the map and try again.</p><a class="action" href="/app/">Open the map</a>',403));
+    const {error} = await client.auth.signOut({scope:'local'});
+    if(error) return finish(page('Sign-out unavailable','<p>Please return to the map and try again.</p>',503));
+    return redirect('/');
+  }
+  const {data} = await client.auth.getClaims();
+  if(data?.claims?.sub && path === '/auth/password' && request.method === 'GET') return finish(passwordPage());
+  if(path === '/auth/password') return retry();
+  if(!data?.claims?.sub) {
+    if(path === '/app/' || path === '/app' || path === '/app/index.html') {
+      return finish(signInPage(safeMap('/app/'+url.search)));
+    }
+    return finish(new Response(null,{status:401}));
+  }
+  if(request.method === 'GET' && ['/app','/app/','/app/index.html'].includes(path)) {
+    const {error} = await client.auth.updateUser({data:{last_map_visit:new Date().toISOString()}});
+    if(error) console.warn('Latest map visit could not be recorded');
+  }
+  return finish(await next());
 }

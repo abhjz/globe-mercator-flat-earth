@@ -1,7 +1,7 @@
 // Offline support. The page and libraries: network first (so updates show at once), cached copy when offline.
 // Big files that never change (Earth images, star data, Stellarium engine): cache first.
 // Live data (/api/*, weather): always the network, never cached here.
-const CACHE = 'gvmg-v1';
+const CACHE = 'gvmg-public-v2';
 const STATIC = /\/(assets|swe|icons)\//;
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -13,7 +13,7 @@ self.addEventListener('activate', e => e.waitUntil((async () => {
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET') return;
-  if (u.origin === location.origin && u.pathname.startsWith('/api/')) return;
+  if (u.origin === location.origin && u.pathname !== '/' && !u.pathname.startsWith('/lp/') && !u.pathname.startsWith('/icons/')) return;
   if (u.hostname.endsWith('open-meteo.com')) return;
   const sameOrigin = u.origin === location.origin, cdn = u.hostname === 'cdn.jsdelivr.net';
   if (!sameOrigin && !cdn) return;

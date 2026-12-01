@@ -134,7 +134,7 @@
 </header>
 
 <main id="top">
-  <section class="flight" aria-labelledby="hero-h"><div class="wrap"><div class="flight-head"><h1 id="hero-h">How does a polar flight look on three maps?</h1><div class="flight-intro"><p>Trace One More Orbit over the North Pole, or compare the Qibla direction from your location to the Kaaba in Makkah.</p><div class="flight-actions"><a class="btn btn--primary" href="/app/">Open the map</a><a href="https://t.me/abhjz">Get an access code on Telegram</a></div></div></div><p class="flight-leg">Kennedy → North Pole → Astana</p><div class="flight-picker" role="group" aria-label="Map projection"><button type="button" data-view="globe" aria-controls="hero-globe" aria-pressed="true">Globe</button><button type="button" data-view="merc" aria-controls="hero-mercator" aria-pressed="false">Mercator</button><button type="button" data-view="gleason" aria-controls="hero-flat" aria-pressed="false">Flat Earth</button></div><div class="flight-board"><div class="flight-view selected" id="hero-globe"><h2>Globe</h2><img src="/lp/img/hero-globe.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Globe view"></div><div class="flight-view " id="hero-mercator"><h2>Mercator</h2><img src="/lp/img/hero-mercator.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Mercator view"></div><div class="flight-view " id="hero-flat"><h2>Flat Earth</h2><img src="/lp/img/hero-flat.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Flat Earth view"></div></div></div></section>
+  <section class="flight" aria-labelledby="hero-h"><div class="wrap"><div class="flight-head"><h1 id="hero-h">How does a polar flight look on three maps?</h1><div class="flight-intro"><p>Trace One More Orbit over the North Pole, or compare the Qibla direction from your location to the Kaaba in Makkah.</p><div class="flight-actions"><a class="btn btn--primary" href="/app/">Open the map</a><a href="/privacy">Sign-in privacy</a></div></div></div><p class="flight-leg">Kennedy → North Pole → Astana</p><div class="flight-picker" role="group" aria-label="Map projection"><button type="button" data-view="globe" aria-controls="hero-globe" aria-pressed="true">Globe</button><button type="button" data-view="merc" aria-controls="hero-mercator" aria-pressed="false">Mercator</button><button type="button" data-view="gleason" aria-controls="hero-flat" aria-pressed="false">Flat Earth</button></div><div class="flight-board"><div class="flight-view selected" id="hero-globe"><h2>Globe</h2><img src="/lp/img/hero-globe.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Globe view"></div><div class="flight-view " id="hero-mercator"><h2>Mercator</h2><img src="/lp/img/hero-mercator.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Mercator view"></div><div class="flight-view " id="hero-flat"><h2>Flat Earth</h2><img src="/lp/img/hero-flat.webp" width="680" height="680" alt="The Kennedy to Astana polar flight leg on the Flat Earth view"></div></div></div></section>
 <script>
 const flight = document.querySelector('.flight');
 const options = flight.querySelectorAll('button');
@@ -215,7 +215,7 @@ flight.dataset.ready = '';
           </div>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>How do I get the map's access code?</h3><p>The map needs an access code. Ask for it on Telegram at @abhjz.</p></div>
+          <div class="faq__item"><h3>How do I sign in?</h3><p>Open the map, then continue with Google or create an account with your email.</p></div>
           <div class="faq__item"><h3>Why do the three maps disagree?</h3><p>Every flat map bends the round Earth somewhere. Mercator stretches the poles, Gleason's map stretches the south, and the globe keeps the true shape.</p></div>
           <div class="faq__item"><h3>Is Gleason's flat earth map real?</h3><p>It is a projection: Gleason's 1892 layout of the globe, redrawn from today's coastlines. Distances grow wrong toward the rim.</p></div>
           <div class="faq__item"><h3>Can I see eclipses on the maps?</h3><p>Yes. Pick an eclipse and its shadow crosses the globe, Mercator and the flat map at the same moment.</p></div>
@@ -230,7 +230,7 @@ flight.dataset.ready = '';
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Open the map</h2><p class="t-lead">The access code comes from @abhjz on Telegram.</p></div>
+        <div><h2 id="close-h">Open the map</h2><p class="t-lead">Sign in with Google or your email to explore the map.</p></div>
         <a class="btn btn--primary" href="/app/">Open the map<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Globe vs Mercator vs Flat earth</p>
