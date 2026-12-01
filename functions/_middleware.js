@@ -3,6 +3,8 @@ import { createServerClient, parseCookieHeader, serializeCookieHeader } from './
 const project = 'https://aegjexkaylelmqjyrgiq.supabase.co';
 const publishableKey = 'sb_publishable_a-Lnhbevo7ATjyAJS9VeCA_NDpQRzbh';
 const googleClient = '514921087432-6f3md7t3hd8j0ubt540jk5c0rdj6vt8q.apps.googleusercontent.com';
+// Cloudflare Turnstile. Supabase checks the token (Authentication > Attack Protection); the secret is only there.
+const captcha = '<div class="cf-turnstile" data-sitekey="0x4AAAAAAGa9cU19YYlf5_ui" data-theme="dark" data-size="flexible"></div><noscript><p class="err">Turn on JavaScript to use email sign-in.</p></noscript><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>';
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const signInPage = (to, {mode='signin', error='', email=''} = {}) => {
   const create = mode === 'signup', query = encodeURIComponent(to);
@@ -12,17 +14,17 @@ const signInPage = (to, {mode='signin', error='', email=''} = {}) => {
 <form method="post" action="/auth/${mode}"><input type="hidden" name="to" value="${esc(to)}">
 <label>Email<input name="email" type="email" autocomplete="email" required value="${esc(email)}"></label>
 <label>Password<input name="password" type="password" autocomplete="${create ? 'new-password' : 'current-password'}" ${create ? 'minlength="8" ' : ''}required>${create ? '<span class="hint">At least 8 characters</span>' : ''}</label>
-${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}<button>${create ? 'Create account' : 'Sign in'}</button></form>
+${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}${captcha}<button>${create ? 'Create account' : 'Sign in'}</button></form>
 <small>${create ? `Have an account? <a href="/app/">Sign in</a>` : `<a href="/auth/signup?to=${query}">Create account</a><a href="/auth/forgot">Forgot password?</a>`}</small>
 <small>We record your email and latest map visit. <a href="/privacy">Sign-in privacy</a><a href="/">Homepage</a></small>`, 401);
 };
-const forgotPage = (error='') => page('Reset your password', `<form method="post" action="/auth/forgot"><label>Email<input name="email" type="email" autocomplete="email" required></label>${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}<button>Send reset link</button></form><small><a href="/app/">Back to sign in</a></small>`);
+const forgotPage = (error='') => page('Reset your password', `<form method="post" action="/auth/forgot"><label>Email<input name="email" type="email" autocomplete="email" required></label>${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}${captcha}<button>Send reset link</button></form><small><a href="/app/">Back to sign in</a></small>`);
 const passwordPage = (error='') => page('Choose a new password', `<form method="post" action="/auth/password"><label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters</span></label>${error ? `<p class="err" role="alert">${esc(error)}</p>` : ''}<button>Save password</button></form>`);
-const messages = {invalid_credentials:'Wrong email or password.',email_not_confirmed:'Confirm your email first: open the link we sent you.',weak_password:'Choose a stronger password.',same_password:'Choose a password you have not used here.',email_address_invalid:'Enter a valid email address.',over_request_rate_limit:'Too many tries. Wait a few minutes.',over_email_send_rate_limit:'Too many emails were sent. Wait an hour and try again.',email_address_not_authorized:'Email sign-up is not available yet. Please continue with Google.'};
+const messages = {captcha_failed:'Wait for the security check to finish, then try again.',invalid_credentials:'Wrong email or password.',email_not_confirmed:'Confirm your email first: open the link we sent you.',weak_password:'Choose a stronger password.',same_password:'Choose a password you have not used here.',email_address_invalid:'Enter a valid email address.',over_request_rate_limit:'Too many tries. Wait a few minutes.',over_email_send_rate_limit:'Too many emails were sent. Wait an hour and try again.',email_address_not_authorized:'Email sign-up is not available yet. Please continue with Google.'};
 const say = error => messages[error.code] || 'That did not work. Please try again.';
 const hex = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map(b => b.toString(16).padStart(2,'0')).join('');
 const open = new Set(['/', '/index.html', '/favicon.svg', '/share.jpg', '/sw.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-180.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png']);
-const page = (title, content, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Globe vs Mercator vs Flat earth</title><style>*{box-sizing:border-box}body{margin:0;background:#080e1b;color:#edf2fc;min-height:100svh;display:grid;place-items:center;font:16px/1.6 system-ui}main{max-width:32rem;padding:32px}img{width:52px}h1{line-height:1.2}a{color:#9cc6ff}main{width:100%}.action,button{display:block;width:100%;text-align:center;background:#315dc9;color:white;border:0;padding:11px 18px;border-radius:10px;text-decoration:none;font:inherit;font-weight:650;cursor:pointer;margin-top:10px}label{display:block;margin-top:12px}input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #64749a;background:#0f1930;color:inherit;font:inherit}.hint{display:block;color:#b3c0da;font-size:13px}.err{color:#ffb08a}.or{text-align:center;color:#b3c0da;margin:18px 0 0}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}small{display:block;margin-top:22px}small a{margin-right:16px}</style></head><body><main><img src="/icons/icon-192.png" alt=""><h1>${title}</h1>${content}</main></body></html>`, {status, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'same-origin'}});
+const page = (title, content, status = 200) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Globe vs Mercator vs Flat earth</title><style>*{box-sizing:border-box}body{margin:0;background:#080e1b;color:#edf2fc;min-height:100svh;display:grid;place-items:center;font:16px/1.6 system-ui}main{max-width:32rem;padding:32px}img{width:52px}h1{line-height:1.2}a{color:#9cc6ff}main{width:100%}.action,button{display:block;width:100%;text-align:center;background:#315dc9;color:white;border:0;padding:11px 18px;border-radius:10px;text-decoration:none;font:inherit;font-weight:650;cursor:pointer;margin-top:10px}label{display:block;margin-top:12px}input{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid #64749a;background:#0f1930;color:inherit;font:inherit}.hint{display:block;color:#b3c0da;font-size:13px}.err{color:#ffb08a}.cf-turnstile{margin-top:14px;min-height:65px}.or{text-align:center;color:#b3c0da;margin:18px 0 0}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}small{display:block;margin-top:22px}small a{margin-right:16px}</style></head><body><main><img src="/icons/icon-192.png" alt=""><h1>${title}</h1>${content}</main></body></html>`, {status, headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'same-origin'}});
 const safeMap = value => {
   try {
     const target = new URL(value, 'https://map.invalid');
@@ -34,7 +36,7 @@ const safeMap = value => {
 export async function onRequest({request,next}) {
   const url = new URL(request.url), path = url.pathname;
   if (open.has(path) || path.startsWith('/lp/')) return next();
-  if (path === '/privacy') return page('Sign-in privacy', '<p>Supabase handles sign-in, with Google if you choose it. Passwords are stored only as a hash by Supabase. The map operator can see your account email, sign-in activity and latest map visit. We use this information to understand who uses the map. A session cookie keeps you signed in.</p><p>For questions or to request account deletion, <a href="https://t.me/abhjz">contact the map operator</a>.</p><a href="/">Return to homepage</a>');
+  if (path === '/privacy') return page('Sign-in privacy', '<p>Cloudflare Turnstile checks for bots on the email forms. Supabase handles sign-in, with Google if you choose it. Passwords are stored only as a hash by Supabase. The map operator can see your account email, sign-in activity and latest map visit. We use this information to understand who uses the map. A session cookie keeps you signed in.</p><p>For questions or to request account deletion, <a href="https://t.me/abhjz">contact the map operator</a>.</p><a href="/">Return to homepage</a>');
   const jar = new Map(parseCookieHeader(request.headers.get('Cookie') || '').map(c => [c.name,c.value]));
   const updates = [];
   const cookieOptions = {path:'/', secure:url.protocol === 'https:', httpOnly:true, sameSite:'lax'};
@@ -89,11 +91,11 @@ export async function onRequest({request,next}) {
   if (request.method === 'POST' && ['/auth/signin','/auth/signup','/auth/forgot','/auth/password'].includes(path)) {
     if(request.headers.get('Origin') !== url.origin) return finish(page('That request was blocked','<p>Please go back to the map and try again.</p><a class="action" href="/app/">Open the map</a>',403));
     const form = await request.formData().catch(() => null);
-    const field = name => {const v = form && form.get(name);return typeof v === 'string' ? v.slice(0,300) : ''};
+    const field = name => {const v = form && form.get(name);return typeof v === 'string' ? v.slice(0,2048) : ''};
     const email = field('email').trim(), password = field('password'), to = safeMap(field('to')), mode = path.slice(6);
-    const emailRedirectTo = url.origin+'/auth/callback';
+    const emailRedirectTo = url.origin+'/auth/callback', captchaToken = field('cf-turnstile-response') || undefined;
     if(mode === 'forgot') {
-      const {error} = await client.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo});
+      const {error} = await client.auth.resetPasswordForEmail(email,{redirectTo:emailRedirectTo,captchaToken});
       return finish(error ? forgotPage(say(error)) : page('Check your email','<p>If that address has an account, we sent a link to choose a new password.</p><a class="action" href="/app/">Back to sign in</a>'));
     }
     if(mode === 'password') {
@@ -102,7 +104,7 @@ export async function onRequest({request,next}) {
       return error ? finish(passwordPage(say(error))) : redirect('/app/');
     }
     const signup = mode === 'signup';
-    const {data,error} = signup && password.length < 8 ? {error:{code:'weak_password'}} : signup ? await client.auth.signUp({email,password,options:{emailRedirectTo}}) : await client.auth.signInWithPassword({email,password});
+    const {data,error} = signup && password.length < 8 ? {error:{code:'weak_password'}} : signup ? await client.auth.signUp({email,password,options:{emailRedirectTo,captchaToken}}) : await client.auth.signInWithPassword({email,password,options:{captchaToken}});
     if(error) return finish(signInPage(to,{mode,email,error:say(error)}));
     // Same text for new and existing addresses, so nobody can test which emails have accounts. Supabase emails new addresses only.
     if(!data.session) return finish(page('Check your email',`<p>If <b>${esc(email)}</b> is new here, we sent it a confirmation link. Check spam too, then open the link in this browser.</p><p><b>No email?</b> You may already have an account, for example from signing in with Google. Continue with Google, or set a password.</p><a class="action" href="/auth/start?to=${encodeURIComponent(to)}">Continue with Google</a><a class="action" href="/auth/forgot">Set a password by email</a><small><a href="/app/">Back to sign in</a></small>`));
