@@ -1,0 +1,17 @@
+# Globe vs Mercator vs Flat Earth (3maps.earth)
+
+> A free interactive map that shows the same Earth on a globe, a Mercator map and a flat earth (Gleason 1892, north-polar azimuthal equidistant) map at once: flights, day and night, stars, eclipses, the ISS and the Qibla. The map needs a free sign-in; the guides are public.
+
+## Guides
+
+- [Globe vs Mercator vs flat earth map: what each one changes](https://3maps.earth/guides/globe-vs-mercator-vs-flat-earth-map/): The globe keeps shapes, areas, distances and directions together. Mercator keeps local angles but enlarges areas toward the poles. The flat earth map, a north-polar azimuthal equidistant projection, keeps distances and directions from the North Pole but stretches everything else more and more toward the south.
+- [Gleason’s 1892 map: what it is and what it is not](https://3maps.earth/guides/gleason-1892-flat-earth-map/): Gleason’s New Standard Map of the World is an 1892 map by Alexander Gleason of Buffalo, New York. It is laid out as a north-polar azimuthal equidistant projection: the North Pole at the centre, true distances along every meridian, and the South Pole spread around the rim. It was patented as a time chart.
+- [Why southern flights break the flat earth map](https://3maps.earth/guides/southern-flights-flat-earth-map/): On a globe, Sydney to Santiago is about 11,340 km. Drawn as a straight line on the flat earth map at its true north–south scale, the same trip is about 25,679 km, 2.26 times longer. At 900 km/h that would take about 28.5 hours instead of about 12.6.
+- [Why the Mercator map makes Greenland look so big](https://3maps.earth/guides/mercator-projection-distortion/): Mercator stretches the map by 1 ÷ cos(latitude) in both directions, so areas grow by the square of that. At 60° everything looks 4 times too large, and at 75° about 15 times. Greenland, about 2.2 million km², looks similar in size to Africa, about 30 million km², which is roughly 14 times larger.
+- [Qibla direction on a map: great circle or rhumb line?](https://3maps.earth/guides/qibla-direction-great-circle/): The Qibla is usually worked out along the great circle, the shortest path over the Earth to the Kaaba in Makkah. From New York that starts at about 58.5° (northeast). A line of constant compass direction, the rhumb line, starts at about 101.3° (just south of east). They differ because a flat map bends one of them.
+
+## Pages
+
+- [Home](https://3maps.earth/)
+- [Open the map](https://3maps.earth/app/): needs sign-in
+- [Privacy](https://3maps.earth/privacy)
