@@ -27,3 +27,4 @@
 - [التجربة المجانية](https://3maps.earth/ar/demo/)
 - [المدونة والأدلة](https://3maps.earth/ar/guides/)
 - [عنّي](https://3maps.earth/ar/about/)
+- [الورقة البيضاء](https://3maps.earth/ar/whitepaper/)
