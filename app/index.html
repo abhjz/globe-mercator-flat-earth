@@ -18,7 +18,15 @@
 body{background:#070b14;color:#e8eefc;font:14px/1.4 -apple-system,Segoe UI,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 header,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#0d1424}
 footer{padding-block:6px}
-h1{display:flex;align-items:center;gap:7px;font-size:15px;margin-right:auto}
+h1{display:flex;align-items:center;gap:7px;font-size:15px;margin:0}
+header{display:grid;grid-template-columns:1fr auto 1fr;row-gap:0;padding-block:6px}header>.legend{grid-column:1/-1}header>.legend:has(>:not([hidden]):not(:empty)){padding-top:6px}
+.hdrL,.hdrR{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}.hdrR{justify-content:flex-end}
+#viewBtns{margin-left:auto;display:flex;gap:6px}
+#hdrMenu{display:none}.hdrSocial{display:none}
+.splitH{position:absolute;z-index:8;width:14px;margin-left:-7px;cursor:col-resize;touch-action:none;display:grid;place-items:center;border-radius:6px}.splitH[hidden]{display:none}.splitH::before{content:"";width:4px;height:21px;background:radial-gradient(circle,#c3cfea 1.5px,transparent 1.8px) 0 0/4px 7px repeat-y;opacity:.75}.splitH:hover,.splitH.drag,.splitH:focus-visible{background:#2f6bff40;outline:none}.splitH.row{height:22px;margin:-11px 0 0;cursor:row-resize}.splitH.row::before{width:21px;height:4px;background:radial-gradient(circle,#c3cfea 1.5px,transparent 1.8px) 0 0/7px 4px repeat-x}.splitH:hover::before,.splitH.drag::before{opacity:1}
+footer #footTools{position:static;max-width:none;flex-wrap:nowrap;margin-left:auto}footer #footTools .mapActions{overflow:visible;max-width:none}footer #footTools>.activeMapTools>*{order:-2}#footLayers{order:-1;display:none}body:has(#main.all) #footLayers{display:grid;place-items:center;padding:4px}#footLayers .ic{margin:0}#footLayers[aria-expanded=true]{background:#2559d9}@media(min-width:601px){#main.all .panel .zoomctl .layoutBtn{display:none!important}}#footLayersPop{position:fixed;z-index:40;display:flex;gap:12px;padding:8px;max-height:70vh;overflow:auto;background:#0f1830;border:1px solid #354663;border-radius:8px;box-shadow:0 6px 20px #0009}#footLayersPop[hidden]{display:none}#footLayersPop>div{display:grid;gap:4px;align-content:start}#footLayersPop h3{margin:0 2px 2px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9fb0d4}#footLayersPop .layoutChoices{position:static;padding:0;border:0;box-shadow:none;background:none}#footLayersPop .layoutChoices button{white-space:nowrap;text-align:left;font-size:12px}#tbSlot{order:-1;flex:none;width:var(--tbw,0px)}@media(min-width:601px){#viewBtns{margin-left:4px!important}}.panel .zoomctl :is(.activeMapTools,.clearAddons,[data-z=bright],.sunControlsBtn){display:none!important}@media(max-width:600px){footer{flex-wrap:nowrap}footer #footTools{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;margin-left:auto}footer #socialLinks .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}footer #tiktokLink::before{margin:0 10px 0 4px}#viewBtns{margin-left:0!important}#footLayers{display:grid!important;place-items:center;padding:4px}.panel .zoomctl .layoutBtn{display:none!important}}body.tbFoot .panel.show .zoomctl{position:fixed;right:var(--tbr);bottom:var(--tbb);max-width:none;flex-wrap:nowrap;z-index:30}
+.hdrL{gap:0}.hdrL>.dd>summary{background:none;border:0;padding:4px 0;font-size:0;min-height:0!important}.hdrL>.dd>summary .gl{font-size:14px;font-weight:500;color:#e8eefc;text-transform:none;letter-spacing:0;margin:0}.hdrL>.dd>summary:hover .gl,.hdrL>.dd[open]>summary .gl{color:#7fb0ff}.hdrL>.dd~.dd>summary::before{content:"|";font-size:14px;color:#4a5878;margin:0 12px}
+.hdrR,.hdrR .headerClock{gap:0}header .hdrR .grp.place{border:0;padding:0}.hdrR :is(#obsBtn,#placeTools>summary,#timeChip,#phonePlay,#headerNow){background:none;border:0;padding:4px 0;font-size:14px;font-weight:500;color:#e8eefc;min-height:0!important;display:inline-flex;align-items:center;gap:6px}.hdrR :is(#obsBtn,#placeTools>summary,#timeChip,#phonePlay,#headerNow):hover,.hdrR #obsBtn.on,#placeTools[open]>summary{color:#7fb0ff}footer :is(#contactLink,#tiktokLink,#barsBtn,#fsBtn){background:none;border:0;padding:4px 0;font-size:14px;font-weight:500;color:#e8eefc;display:inline-flex;align-items:center;gap:6px;min-height:0}footer #contactLink{color:#7fd0ff}footer #tiktokLink{color:#ff8fb1}footer #contactLink:hover,footer #tiktokLink:hover{background:none;color:#fff}footer :is(#barsBtn,#fsBtn):hover,footer #barsBtn[aria-pressed=true],footer #fsBtn[aria-pressed=true]{background:none;color:#7fb0ff}#socialLinks,#viewBtns{gap:0}footer :is(#barsBtn,#fsBtn){min-width:28px;min-height:32px;justify-content:center}footer :is(#tiktokLink,#fsBtn)::before{content:"|";color:#4a5878;margin:0 12px 0 6px;font-weight:400}.hdrR :is(#placeTools>summary,#timeChip,#phonePlay,#headerNow)::before{content:"|";color:#4a5878;margin:0 12px 0 6px;font-weight:400}@media(max-width:600px){.hdrR .headerClock{gap:18px}.hdrR .headerClock>button::before{content:none!important}}
 .appLogo{display:block;flex:none;border-radius:6px}
 button{background:#18233b;color:#e8eefc;border:1px solid #2b3a5e;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;transition:background-color .15s ease-out,border-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out}
 button:hover{background:#22305a}button.on:hover{background:#2a5ee8}
@@ -157,7 +165,7 @@ main.sunon .panel.show:not(:has(~ .panel.show)) .zoomctl,main.rulon .panel.show:
 #hoverTip b{font-size:13px}
 #hoverTip .sub{color:#b9c8ea}
 #hoverRing{position:absolute;z-index:11;pointer-events:none;width:16px;height:16px;margin:-8px 0 0 -8px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000;display:none}
-@media(max-width:600px){header{gap:5px;padding:7px 8px}header h1{font-size:13px;flex-basis:100%;margin:0}header button,.dd>summary{padding:4px 8px;font-size:12.5px;min-height:34px!important}.dd>summary>span:not(.gl){display:none}header .grp.place{border:0;padding:0;gap:5px}#timeChip .tcd{display:none}.grp>.gl{display:none}footer{padding:4px 10px}#socialLinks a{padding:4px 8px;font-size:12px}.card{max-height:calc(100% - 20px)!important}}
+@media(max-width:600px){header{gap:5px;padding:7px 8px}header{grid-template-columns:1fr}header h1{font-size:13px;justify-content:center;order:-1}.hdrL,.hdrR{gap:5px}.hdrR{justify-content:flex-start}header button,.dd>summary{padding:4px 8px;font-size:12.5px;min-height:34px!important}.dd>summary>span:not(.gl){display:none}header .grp.place{border:0;padding:0;gap:5px}#timeChip .tcd{display:none}.grp>.gl{display:none}footer{padding:4px 10px}#socialLinks a{padding:4px 8px;font-size:12px}.card{max-height:calc(100% - 20px)!important}}
 @media(pointer:coarse){.card button,.zoomctl button,.ddm button,header button,.dd>summary{min-height:38px}}
 canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 @media(max-width:900px){main.all{grid-template-columns:1fr;grid-template-rows:repeat(var(--cols,3),1fr)}}
@@ -179,9 +187,9 @@ canvas:focus-visible{outline:2px solid #ffd76a;outline-offset:-2px}
 .zoomctl .layoutChoices button{white-space:nowrap;text-align:left;font-size:12px}
 .layoutChoices button[aria-pressed=true],.layoutBtn[aria-expanded=true]{background:#2559d9}
 #routeMessage{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.zoomctl .routeBtn[aria-pressed=true]{background:#2559d9}
-.zoomctl .clearAddons,.zoomctl .routeBtn,.zoomctl .layoutBtn{display:grid;place-items:center;padding:4px}
-.zoomctl :is(.clearAddons,.routeBtn,.layoutBtn,.sunControlsBtn,[data-z=bright]) .ic{margin:0}
+.zoomctl :is(.routeBtn,.sphBtn)[aria-pressed=true]{background:#2559d9}
+.zoomctl .clearAddons,.zoomctl .routeBtn,.zoomctl .sphBtn,.zoomctl .layoutBtn{display:grid;place-items:center;padding:4px}
+.zoomctl :is(.clearAddons,.routeBtn,.sphBtn,.layoutBtn,.sunControlsBtn,[data-z=bright]) .ic{margin:0}
 .zoomctl :is(.sunControlsBtn,[data-z=bright]){display:grid;place-items:center;padding:4px;font-size:15px}
 .zoomctl .sunControlsBtn[aria-expanded=true]{background:#2559d9}
 .zoomctl #flatRotate{display:grid;place-items:center;padding:4px}
@@ -248,7 +256,7 @@ main.all #issCard{bottom:14px}
 @media(max-width:600px){#issCard{left:auto;right:10px;top:10px;bottom:auto;width:min(250px,calc(100% - 20px));padding:8px 10px;max-height:calc(100% - 20px);overflow:auto}#issCard .isstime{display:none}#issCard.open .isstime{display:grid}#issMore{display:inline-block}}
 body.focus>header,body.focus>footer,body.focus .zoomctl,body.focus .tools,body.focus #ruler,body.focus .panel>.cap,body.focus .card,body.focus #ctxMenu,body.focus #brightPop{display:none!important}body.focus main.sunon,body.focus main.rulon{padding-right:6px}
 #fsExit{display:none;position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:60;font-size:12px;padding:4px 10px;background:#18233bd9}body.focus #fsExit{display:block}
-#socialLinks{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}#tiktokLink{color:#ff8fb1;font-size:12.5px;text-decoration:none;border:1px solid #6e2d48;border-radius:8px;padding:5px 10px;white-space:nowrap}#tiktokLink:hover{background:#3a1526}
+#socialLinks{display:flex;gap:8px;flex-wrap:wrap}#tiktokLink{color:#ff8fb1;font-size:12.5px;text-decoration:none;border:1px solid #6e2d48;border-radius:8px;padding:5px 10px;white-space:nowrap}#tiktokLink:hover{background:#3a1526}
 #contactLink{color:#7fd0ff;font-size:12.5px;text-decoration:none;border:1px solid #2b5a7e;border-radius:8px;padding:5px 10px;white-space:nowrap}#contactLink:hover{background:#12304a}
 #err{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);color:#ff9a9a;z-index:20;text-align:center}
 #wxCard{position:absolute;left:14px;bottom:14px;width:330px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow-y:auto;overflow-x:hidden;background:#06101cf4;border:1px solid #6fc3ff;border-radius:10px;padding:10px 12px;display:none;z-index:46;font-size:12px}
@@ -290,28 +298,28 @@ g.qa{cursor:pointer}g.qa:hover path,g.qa:focus path{stroke:#fff}g.qa.sel path{st
 #wxDays{display:grid;grid-template-columns:auto auto 1fr auto;gap:1px 8px;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}#wxDays>div{cursor:pointer;padding:1px 0}#wxDays>div.sel{color:#ffd36b}#wxDays .lo{color:#8fa3c8}#wxDays .rain{color:#7fb8ff}
 #wxCard .src{font-size:12px;color:#8f98aa;margin:6px 0 0}#wxCard .src a{color:#9fd0ff}
 /* Open cards share one column on the left; the newest is on top and the column scrolls. */
+#sphCard{--about:#d8e4ff;position:absolute;left:14px;top:14px;width:320px;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow:auto;background:#0d1626f4;border:1px solid #5d7ab8;border-radius:10px;padding:10px 12px;display:none;z-index:44;font-size:12px;font-variant-numeric:tabular-nums}#sphCard>b{color:#e6edff;font-size:13px}#sphSw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;vertical-align:0}#sphHow{color:#9fb2dd;margin-top:3px}#sphInfo{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:8px;line-height:1.35}#sphInfo>div:nth-child(odd){color:#9fb2dd}#sphInfo .big{font-size:16px;font-weight:700;color:#fff}.sphFl{display:flex;align-items:center;gap:8px;margin-top:8px;color:#9fb2dd}.sphFl input{flex:1}.sphFl output{width:3em;text-align:right;color:#e6edff}
 #cardRail{position:absolute;left:12px;top:62px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 120px);overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;z-index:9;scrollbar-width:thin;scrollbar-color:#4a5c86 transparent}
 #cardRail>.card{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;max-height:none!important;flex:none;overflow:hidden!important}
 main:has(#ground:not([hidden])) #cardRail{z-index:45;top:92px;max-height:calc(100% - var(--gctl,40px) - 124px)}
 main:has(#ground:not([hidden])) #cardRail>.card:not(#domeCard,#wxCard,#prayCard,#qbCard,#qcCard){position:absolute!important;visibility:hidden;pointer-events:none}
 body.focus #cardRail{display:none}
 @media(max-width:600px){#cardRail{left:8px;right:8px;width:auto;max-height:56%}main:is(.sunon,.rulon) #cardRail{right:104px}}
-#phonePlay{display:none}
 .activeMapTools,.mapActions{display:contents}
 @media(max-width:600px){
   #phonePlay{display:inline-grid;place-items:center;min-width:34px}
   #timeChip[aria-expanded=true]{border-color:#9fb6ff}
   .zoomctl,main:is(.sunon,.rulon) .panel.show:not(:has(~ .panel.show)) .zoomctl{--toolbar-right:6px;bottom:6px}
   .mapActions,.activeMapTools{display:flex;gap:4px}
-  .mapActions{flex:none}
+  .mapActions{flex:none;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.mapActions>*{flex:none}
   .zoomctl button{min-height:38px}
   .activeMapTools{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
   .activeMapTools:not(:has(button:not([hidden]))){display:none}
   .activeMapTools button{flex:none}
   #ruler{bottom:100px}
   .tools{bottom:96px}
-  /* Keep expanded cards within the top pane, above both rows of map buttons. */
-  main.all:has(#ground[hidden]) #cardRail{top:6px;max-height:max(0px,calc((100% - 18px)/var(--cols) - 100px))}
+  /* Split view: cards float over the stacked maps (the top pane alone is too short and cropped them). */
+  main.all:has(#ground[hidden]) #cardRail{top:6px;max-height:62%}
 }
 #phoneLayers{width:min(320px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:8px;margin:auto;color:#e8eefc;background:#0f1830;border:1px solid #354663;border-radius:10px}
 #phoneLayers::backdrop{background:#04071199}
@@ -325,26 +333,18 @@ main.all [data-interior]{display:none}
 #p-globe [data-interior][aria-pressed=true]{background:#2859bf}
 #interiorSpacing:not([hidden]){display:flex;align-items:center;gap:6px;font-size:12px;padding:2px 7px;background:#101a2b;border-radius:6px}
 #interiorRange{touch-action:none;width:clamp(60px,13vw,135px);accent-color:#ffb453}
-#main.insideEarth :is(#labels,#cardRail,#ruler,.restoreCard,#p-globe .tools,#p-globe .routeBtn,#p-globe .sunControlsBtn,#p-globe .cap,#hoverTip,#hoverRing){display:none!important}
+#main.insideEarth :is(#labels,#cardRail,#ruler,.restoreCard,#p-globe .tools,#p-globe .routeBtn,#p-globe .sphBtn,#p-globe .sunControlsBtn,#p-globe .cap,#hoverTip,#hoverRing){display:none!important}
 #main.insideEarth #p-globe .zoomctl{--toolbar-right:8px}
+/* phone: top bar folded into the ⋮ button; kept last so it beats the older phone header rules */
+@media(max-width:600px){header{grid-template-columns:1fr auto 1fr;align-items:center}#hdrMenu{display:grid;place-items:center;grid-column:1;grid-row:1;width:36px;height:36px;padding:0;border-radius:50%;background:#2a3550;border:0;color:#fff}#hdrMenu[aria-expanded=true]{background:#2f6bff}header h1{grid-column:2;grid-row:1;justify-content:center;order:0}#hdrMenu{justify-self:start}.hdrSocial{display:flex;gap:14px;grid-column:3;grid-row:1;justify-self:end;align-items:center;padding-right:4px}.hdrSocial a{display:grid;place-items:center;min-width:32px;min-height:36px}.hdrSocial .tg{color:#7fd0ff}.hdrSocial .tt{color:#ff8fb1}.hdrSocial .ic{width:20px;height:20px;margin:0}footer #socialLinks{display:none!important}.panel .cap{font-size:0}.panel .cap b{font-size:13px}#p-merc .cap b{font-size:0}#p-merc .cap b::before{content:"Mercator";font-size:13px}#main:has(>#ruler:not([hidden])){padding-right:96px}#main>#ruler{top:6px;bottom:6px;right:4px;width:88px}header>:is(.hdrL,.hdrR){grid-column:1/-1;padding-top:8px}header:not(.mOpen)>:is(.hdrL,.hdrR){display:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-sunmoon" viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><path d="M7 1v2M1 8h1M12 3l-1 1M2 3l1 1M3 12l-1 1M12 10a7 7 0 0 0 9 9 7.5 7.5 0 0 1-9-9Z"/></symbol><symbol id="i-transit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m3 19 6-4m6-5 6-5m-11 7 3-2 2 3-3 2z"/></symbol><symbol id="i-iss" viewBox="0 0 24 24"><g transform="rotate(-35 12 12)"><rect x="2" y="8" width="5" height="8"/><rect x="17" y="8" width="5" height="8"/><rect x="10" y="9" width="4" height="6"/><path d="M7 12h3m4 0h3"/></g></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol><symbol id="i-layout" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-dome" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0z"/><path d="M12 9v4"/><path d="M2.5 20h19"/></symbol><symbol id="i-cloudsun" viewBox="0 0 24 24"><path d="M7.5 19h9a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.2A3.4 3.4 0 0 0 7.5 19z"/><path d="M16 3.5v1.5M20.8 5.6l-1.1 1.1M22.5 10H21"/></symbol><symbol id="i-mosque" viewBox="0 0 24 24"><path d="M6 20v-6a6 6 0 0 1 12 0v6z"/><path d="M12 6V3.5"/><path d="M3.5 20h17"/><path d="M10 20v-3a2 2 0 0 1 4 0v3"/></symbol><symbol id="i-capitals" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 5-2 8-7 4 3-8zM2 12h3m14 0h3"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></symbol><symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-22 12 12)"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.1 6.9L21 12l-6.9 2.1L12 21l-2.1-6.9L3 12l6.9-2.1z"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="M10 13 21 3"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.6 2.6 2.6 4 5 4"/></symbol><symbol id="i-max" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 9h18M3 15h18"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.4 1.6A3.8 3.8 0 0 0 7 19z"/></symbol><symbol id="i-eclipse" viewBox="0 0 24 24"><circle cx="10" cy="12" r="7"/><circle cx="14.5" cy="12" r="6" fill="#0b0f1c"/></symbol></svg>
 <header>
-  <h1><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 512 512" class="appLogo" aria-hidden="true" focusable="false">
-  <rect width="512" height="512" fill="#070b14"/>
-  <circle cx="256" cy="256" r="181" fill="#10294a"/>
-  <g stroke="#4fa3ff" stroke-width="2.8" fill="none">
-    <ellipse cx="256" cy="256" rx="137" ry="181"/>
-    <ellipse cx="256" cy="256" rx="64" ry="181"/>
-    <path d="M256.5 75V437 M167 96.5H345 M100 164H412 M75 256.5H437 M100 348.5H412 M167 416H345"/>
-    <circle cx="256" cy="256" r="181" stroke-width="7"/>
-  </g>
-  <path d="M81 320.5 C139 243 198 182.3 256 182.3 S373 243 431 320.5" fill="none" stroke="#ffb000" stroke-width="11" stroke-linecap="round"/>
-  <circle cx="81" cy="320.5" r="13.4" fill="#fff"/>
-  <circle cx="431" cy="320.5" r="13.4" fill="#ffd36b"/>
-</svg><span>Globe vs Mercator vs Flat Earth</span></h1>
+  <button id="hdrMenu" aria-label="Menu" aria-expanded="false" aria-controls="hdrL hdrR"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
+    <span class="hdrSocial"><a href="https://t.me/abhjz" target="_blank" rel="noopener" aria-label="Contact us on Telegram" title="Message @abhjz on Telegram" class="tg"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></a><a href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" aria-label="Follow us on TikTok" title="@abhjz_ai on TikTok" class="tt"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg></a></span>
+  <div class="hdrL" id="hdrL">
   <details class="dd" id="ddMap"><summary><span class="gl">Map</span> ▾</summary>
     <div class="ddm" aria-label="Map views">
       <div class="mapMenuGroup" role="group" aria-labelledby="singleMapHeading"><span class="ddh" id="singleMapHeading">Switch to one map</span>
@@ -356,28 +356,41 @@ main.all [data-interior]{display:none}
       <button id="zoomBtn">South Pole turn</button><button id="recBtn">Official record</button><button id="flAllOff">Hide all flights</button></div></details>
   <details class="dd" id="ddSky"><summary><span class="gl">Sky</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Sky layers"><span class="ddh">Show on the maps · pick any</span><button id="sunBtn" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Day &amp; night</button><button id="smBtn" aria-pressed="false" title="Show where the Sun and the Moon are overhead at the chosen date and time"><svg class="ic" aria-hidden="true"><use href="#i-sunmoon"/></svg>Sun &amp; Moon</button><button id="plBtn" aria-pressed="false" title="Mercury, Venus, Mars, Jupiter and Saturn for the chosen time"><svg class="ic" aria-hidden="true"><use href="#i-planet"/></svg>Planets</button><button id="starBtn" aria-pressed="false" title="Real stars for the chosen time: on the sky, or where each one is overhead"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Stars</button><button id="mphBtn" aria-pressed="false" title="Moon phase for the chosen date, with the month calendar"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Moon phases</button><button id="openEclipseTrial" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eclipse"/></svg>Eclipses</button></div></details>
-  <details class="dd" id="ddSat"><summary><span class="gl">SAT</span> ▾</summary>
+  <details class="dd" id="ddSat"><summary><span class="gl">Satellites</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Satellites"><button id="issBtn" class="tog" aria-pressed="false" style="--c:#5fe3ff">ISS</button><button id="transitBtn" class="tog" aria-pressed="false" style="--c:#ffe294"><svg class="ic" aria-hidden="true"><use href="#i-transit"/></svg>ISS Transit Finder</button><button id="hubbleBtn" class="tog" aria-pressed="false" style="--c:#ffabdf">Hubble</button><small id="hubbleInfo" hidden></small></div></details>
-  <details class="dd" id="ddMisc"><summary><span class="gl">MISC</span> ▾</summary>
+  <details class="dd" id="ddMisc"><summary><span class="gl">Misc</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Miscellaneous map overlays">
       <button id="cableToggle" class="tog" aria-pressed="false" style="--c:#66d9da">Internet cables</button>
       <div id="cableOptions" hidden><label>Cable system<select id="cableSystem"></select></label><label><input type="checkbox" id="cableLandings" checked> All landing points</label><small>Approximate routes · TeleGeography</small></div>
       <small id="cableStatus" role="status"></small>
     </div></details>
-  <div class="grp place" role="group" aria-label="Your place"><button id="obsBtn" aria-pressed="false" title="Choose the place used by Weather, Prayer, Qibla, the dome and the ground view"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="obsBtnTxt">Your place</span></button></div><details class="dd" id="placeTools"><summary><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Place tools ▾</summary><div class="ddm" role="group" aria-label="Place tools"><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer"><svg class="ic" aria-hidden="true"><use href="#i-cloudsun"/></svg>Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer"><svg class="ic" aria-hidden="true"><use href="#i-mosque"/></svg>Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</button><button id="hdrQc" class="tog" aria-pressed="false" style="--c:#ffb000" title="An arrow at every capital pointing to the Kaaba in Makkah; click one to draw its line"><svg class="ic" aria-hidden="true"><use href="#i-capitals"/></svg>Qibla for capitals</button></div></details>
-  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><span class="headerClock"><button id="timeChip" title="The time every map, card and the sky show right now. Click to go back to the current time."></button><button id="phonePlay" aria-label="Play map time">▶</button><button id="headerNow" title="Return to current UTC at 1 second per second">Now</button></span><button id="barsBtn" class="icb" aria-pressed="false" aria-label="Hide bars" title="Hide the title, tools, controls and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button><button id="fsBtn" class="icb" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg></button>
-
+  </div><h1><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 512 512" class="appLogo" aria-hidden="true" focusable="false">
+  <rect width="512" height="512" fill="#070b14"/>
+  <circle cx="256" cy="256" r="181" fill="#10294a"/>
+  <g stroke="#4fa3ff" stroke-width="2.8" fill="none">
+    <ellipse cx="256" cy="256" rx="137" ry="181"/>
+    <ellipse cx="256" cy="256" rx="64" ry="181"/>
+    <path d="M256.5 75V437 M167 96.5H345 M100 164H412 M75 256.5H437 M100 348.5H412 M167 416H345"/>
+    <circle cx="256" cy="256" r="181" stroke-width="7"/>
+  </g>
+  <path d="M81 320.5 C139 243 198 182.3 256 182.3 S373 243 431 320.5" fill="none" stroke="#ffb000" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="81" cy="320.5" r="13.4" fill="#fff"/>
+  <circle cx="431" cy="320.5" r="13.4" fill="#ffd36b"/>
+</svg><span>3maps.earth</span></h1>
+  <div class="hdrR" id="hdrR"><div class="grp place" role="group" aria-label="Your place"><button id="obsBtn" aria-pressed="false" title="Choose the place used by Weather, Prayer, Qibla, the dome and the ground view"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span id="obsBtnTxt">Your place</span></button></div><details class="dd" id="placeTools"><summary><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Place tools</summary><div class="ddm" role="group" aria-label="Place tools"><button id="hdrWx" class="tog" aria-pressed="false" style="--c:#6fc3ff" title="Show or hide the weather card for the observer"><svg class="ic" aria-hidden="true"><use href="#i-cloudsun"/></svg>Weather</button><button id="hdrPray" class="tog" aria-pressed="false" style="--c:#ffd36b" title="Show or hide prayer times, Qibla and the Hijri date for the observer"><svg class="ic" aria-hidden="true"><use href="#i-mosque"/></svg>Prayer</button><button id="hdrQibla" class="tog" aria-pressed="false" style="--c:#ffb000" title="Draw the direction from the observer to the Kaaba in Makkah, with the details"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg>Qibla</button><button id="hdrQc" class="tog" aria-pressed="false" style="--c:#ffb000" title="An arrow at every capital pointing to the Kaaba in Makkah; click one to draw its line"><svg class="ic" aria-hidden="true"><use href="#i-capitals"/></svg>Qibla for capitals</button></div></details>
+  <button id="lpBtn" class="tog" aria-pressed="false" style="--c:#7ff5c8" title="Real aircraft positions (needs live-proxy.mjs running on this Mac)">Live planes</button><span id="lpStat" role="status" aria-live="polite" hidden><span id="lpTxt"></span><small>Live positions: OpenSky Network / adsb.lol · Routes: adsbdb.com</small></span><span class="headerClock"><button id="headerNow" title="Return to current UTC at 1 second per second">Now</button><button id="phonePlay" aria-label="Play map time">▶</button><button id="timeChip" title="The time every map, card and the sky show right now. Click to go back to the current time."></button></span>
+</div>
   <div class="legend" style="width:100%"><span id="legend"></span><span id="leg-la" hidden><s style="background:#c77dff"></s>LA801 · Santiago → Auckland, 30 Nov–1 Dec 2026 (playback map estimate)</span><span id="leg-la804" hidden><s style="background:#36d8ce"></s>LA804 · LATAM Melbourne → Santiago, 30 Nov 2026 (great-circle estimate)</span><span id="leg-la810" hidden><s style="background:#ff9164"></s>LA810 · LATAM Sydney → Santiago, 29 Nov 2026 (great-circle estimate)</span><span id="leg-ek" hidden><s style="background:#7fa8ff"></s>EK416 · Emirates Dubai → Sydney, 28–29 Nov 2026 (approximate)</span><span id="leg-qf" hidden><s style="background:#ffe14d"></s>QF646 · Qantas Perth → Sydney, 28 Nov 2026 (great-circle route)</span><span id="leg-sa" hidden><s style="background:#f4f4f4"></s>SA281 · South African Airways Perth → Johannesburg, 27–28 Nov 2026 (great-circle route)</span><span id="leg-s2" hidden><s style="background:#ff6ec7"></s>SA226 · South African Airways Cape Town → São Paulo, 28 Nov 2026 (great-circle route)</span><span id="leg-a7" hidden><s style="background:#c6ff3d"></s>A77i 01 · Cairo → Dubai → London → Shanghai → Sydney (great-circle legs)</span><span id="leg-pa" hidden><s style="background:#ff1a1a"></s>Pan Am Flight 50 · 747SP pole-to-pole, 28–30 Oct 1977 · 54 h 07 min 12 s</span></div>
 </header>
 <main id="main">
   <div class="panel show" id="p-globe">
     <div class="cap"><b>Globe</b>True shape. Drag to rotate; scroll, pinch or + to zoom.</div>
-    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><label id="interiorSpacing" hidden>Layer spacing <input type="range" id="interiorRange" min="0" max="100" value="0"></label><button data-interior="cut" aria-label="Earth cutaway" title="Earth cutaway"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l8 4M12 7a5 5 0 0 1 4.3 7.5"/></svg></button><button data-interior="layers" aria-label="Explode Earth layers" title="Explode Earth layers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a9 9 0 0 0 0 18ZM13 5a7 7 0 0 0 0 14ZM17 8a4 4 0 0 0 0 8Z"/><circle cx="20" cy="12" r="1.3"/></svg></button><button class="layoutBtn" title="Globe layers" aria-label="Globe layers" aria-expanded="false" aria-controls="globeLayers"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="globeLayers" role="group" aria-label="Globe layers" hidden><button data-earth-style="satellite" aria-pressed="true">Satellite imagery</button><button data-earth-style="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-earth-style="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-earth-style="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-earth-style="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-earth-style="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
+    <div class="zoomctl" role="group" aria-label="Zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="sphBtn" title="Spherical triangle: click three points" aria-label="Spherical triangle" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5Q17.5 10 19 18Q12 21 5 18Q6.5 10 12 5Z"/><circle cx="12" cy="5" r="2.2" fill="currentColor"/><circle cx="19" cy="18" r="2.2" fill="currentColor"/><circle cx="5" cy="18" r="2.2" fill="currentColor"/></svg></button><label id="interiorSpacing" hidden>Layer spacing <input type="range" id="interiorRange" min="0" max="100" value="0"></label><button data-interior="cut" aria-label="Earth cutaway" title="Earth cutaway"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l8 4M12 7a5 5 0 0 1 4.3 7.5"/></svg></button><button data-interior="layers" aria-label="Explode Earth layers" title="Explode Earth layers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3a9 9 0 0 0 0 18ZM13 5a7 7 0 0 0 0 14ZM17 8a4 4 0 0 0 0 8Z"/><circle cx="20" cy="12" r="1.3"/></svg></button><button class="layoutBtn" title="Globe layers" aria-label="Globe layers" aria-expanded="false" aria-controls="globeLayers"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="globeLayers" role="group" aria-label="Globe layers" hidden><button data-earth-style="satellite" aria-pressed="true">Satellite imagery</button><button data-earth-style="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-earth-style="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-earth-style="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-earth-style="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-earth-style="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
     <div id="labels"></div>
     <div class="tools"><button data-cam="-80,28">Start</button><button data-cam="20,89">North Pole</button><button data-cam="20,-89">South Pole</button><button data-cam="65,5">Asia side</button><button id="follow" class="on">Follow plane</button></div>
   </div>
-  <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Mercator controls"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="layoutBtn" title="Mercator layout" aria-label="Mercator layout" aria-expanded="false" aria-controls="layouts-merc"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-merc" role="group" aria-label="Mercator layouts" hidden><button data-projection="merc" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="merc" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="merc" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="merc" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="merc" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="merc" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
-  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="gleason" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
+  <div class="panel" id="p-merc"><div class="cap"><b>Mercator projection</b>Cut at 84° N/S: the poles are infinitely far away, so the route leaves the frame and re-enters. Scroll, pinch or + to zoom; drag to pan.</div><svg id="merc"></svg><div class="zoomctl" role="group" aria-label="Mercator controls"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="sphBtn" title="Spherical triangle: click three points" aria-label="Spherical triangle" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5Q17.5 10 19 18Q12 21 5 18Q6.5 10 12 5Z"/><circle cx="12" cy="5" r="2.2" fill="currentColor"/><circle cx="19" cy="18" r="2.2" fill="currentColor"/><circle cx="5" cy="18" r="2.2" fill="currentColor"/></svg></button><button class="layoutBtn" title="Mercator layout" aria-label="Mercator layout" aria-expanded="false" aria-controls="layouts-merc"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-merc" role="group" aria-label="Mercator layouts" hidden><button data-projection="merc" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="merc" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="merc" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="merc" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="merc" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="merc" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
+  <div class="panel" id="p-gleason"><div class="cap"><b>Flat earth</b>Gleason's 1892 map layout: north-polar azimuthal equidistant, redrawn from modern coastlines. The whole outer rim is one point: the South Pole. Scroll, pinch or + to zoom; drag to pan.</div><svg id="gleason"></svg><div class="zoomctl" role="group" aria-label="Flat earth controls"><button id="flatRotate" aria-label="Rotate Flat Earth" title="Rotate Flat Earth: drag around the pole" aria-pressed="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.5 7M20 4v6h-6"/></svg></button><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset">Reset</button><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button class="routeBtn" title="Draw a two-point line" aria-label="Draw a two-point line" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 17 12-10"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button><button class="sphBtn" title="Spherical triangle: click three points" aria-label="Spherical triangle" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5Q17.5 10 19 18Q12 21 5 18Q6.5 10 12 5Z"/><circle cx="12" cy="5" r="2.2" fill="currentColor"/><circle cx="19" cy="18" r="2.2" fill="currentColor"/><circle cx="5" cy="18" r="2.2" fill="currentColor"/></svg></button><button class="layoutBtn" title="Flat earth layout" aria-label="Flat earth layout" aria-expanded="false" aria-controls="layouts-gleason"><svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg></button><div class="layoutChoices" id="layouts-gleason" role="group" aria-label="Flat earth layouts" hidden><button data-projection="gleason" data-layout="earth" aria-pressed="true">Satellite imagery</button><button data-projection="gleason" data-layout="atlas" aria-pressed="false">Cream land &amp; blue sea</button><button data-projection="gleason" data-layout="gleason" aria-pressed="false">Gleason (illustrated)</button><button data-projection="gleason" data-layout="gleason1892" aria-pressed="false">Alexander Gleason (1892)</button><button data-projection="gleason" data-layout="monte1587" aria-pressed="false">Urbano Monte (1587)</button><button data-projection="gleason" data-layout="original" aria-pressed="false">Original Mercator</button></div><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div></div>
   <div id="obsCard" class="card" hidden aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide observer details">–</button><b><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Observer · place, date and time</b>
     <div class="ofield"><label for="obsCity">Place</label><select id="obsCity"><option value="">Choose a city…</option><option value="25.2048,55.2708">Dubai</option><option value="24.4539,54.3773">Abu Dhabi</option><option value="24.7136,46.6753">Riyadh</option><option value="21.3891,39.8579">Mecca</option><option value="30.0444,31.2357">Cairo</option><option value="19.076,72.8777">Mumbai</option><option value="1.3521,103.8198">Singapore</option><option value="31.2304,121.4737">Shanghai</option><option value="35.6762,139.6503">Tokyo</option><option value="55.7558,37.6173">Moscow</option><option value="51.1694,71.4491">Astana</option><option value="51.5072,-0.1276">London</option><option value="48.8566,2.3522">Paris</option><option value="64.1466,-21.9426">Reykjavík</option><option value="69.6492,18.9553">Tromsø</option><option value="78.2232,15.6267">Longyearbyen (Svalbard)</option><option value="90,0">North Pole</option><option value="40.7128,-74.006">New York</option><option value="34.0522,-118.2437">Los Angeles</option><option value="28.5729,-80.649">Kennedy Space Center</option><option value="-23.5505,-46.6333">São Paulo</option><option value="-33.4489,-70.6693">Santiago</option><option value="-53.1638,-70.9171">Punta Arenas</option><option value="-54.8019,-68.303">Ushuaia</option><option value="-33.9249,18.4241">Cape Town</option><option value="-26.2041,28.0473">Johannesburg</option><option value="-20.1609,57.5012">Port Louis (Mauritius)</option><option value="-31.9523,115.8613">Perth</option><option value="-33.8688,151.2093">Sydney</option><option value="-36.8485,174.7633">Auckland</option><option value="-77.8419,166.6863">McMurdo Station</option><option value="-90,0">South Pole (Amundsen–Scott)</option></select></div>
     <div class="ofield two"><span><label for="obsLat">Latitude (°N +, °S −)</label><input id="obsLat" type="number" required step="any" aria-describedby="obsLatError" min="-90" max="90" value="25.2048"><small id="obsLatError" class="coordError" hidden>Enter a latitude from −90° to 90°.</small></span><span><label for="obsLon">Longitude (°E +, °W −)</label><input id="obsLon" type="number" required step="any" aria-describedby="obsLonError" min="-180" max="180" value="55.2708"><small id="obsLonError" class="coordError" hidden>Enter a longitude from −180° to 180°.</small></span></div>
@@ -424,6 +437,11 @@ main.all [data-interior]{display:none}
     <div id="qcInfo"></div>
     <div class="stRow"><button id="qcClear">Clear line</button><button id="qcClose">Close</button></div>
     <details class="about"><summary>About</summary>Each arrow points from a capital toward the Kaaba along the shortest path (great circle), measured from true north. Click an arrow, or choose a capital, to draw its line on all three maps. On the flat earth, red dots show the straight line on that map, which is not the real shortest path. Capitals: Natural Earth (public domain).</details></div>
+  <div id="sphCard" class="card" aria-live="polite"><button class="cardMin" aria-expanded="true" aria-label="Hide Spherical triangle">–</button><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5Q17.5 10 19 18Q12 21 5 18Q6.5 10 12 5Z"/><circle cx="12" cy="5" r="2.2" fill="currentColor"/><circle cx="19" cy="18" r="2.2" fill="currentColor"/><circle cx="5" cy="18" r="2.2" fill="currentColor"/></svg>Spherical triangle <span id="sphSw" aria-hidden="true"></span></b>
+    <div id="sphHow"></div><div id="sphInfo"></div>
+    <label class="sphFl" for="sphFillIn">Fill <input type="range" id="sphFillIn" min="0" max="60" value="12"><output id="sphFillOut" for="sphFillIn">12%</output></label>
+    <div class="stRow"><button id="sphDel">Delete triangle</button><button id="sphClose">Close</button></div>
+    <details class="about"><summary>About</summary>Click the triangle button on a map, then click three points on that map. Drag a corner to move it. On the globe the sides are great circles (shortest paths), so the three angles add up to more than 180°. On Mercator or the flat earth the sides are straight on that map, so the angles add up to 180° on the map. Mercator keeps angles, so there they are also the angles on the Earth; the flat earth map does not. The triangle keeps its shape on the other maps, like the two-point lines. Sides and area are measured on a round Earth (radius 6,371 km) along the drawn sides.</details></div>
   <div id="codeDlg" role="dialog" aria-modal="true" aria-labelledby="codeTtl" hidden><form id="codeForm"><b id="codeTtl"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Enter the code</b>
     <p id="codeWhat">Qibla needs a code.</p><input id="codeIn" type="password" autocomplete="off" aria-label="Code" placeholder="Code"><div id="codeErr" aria-live="polite"></div>
     <div class="stRow"><button type="submit" id="codeOk">Open</button><button type="button" id="codeCancel">Cancel</button></div></form></div>
@@ -509,10 +527,13 @@ main.all [data-interior]{display:none}
 </main>
 
 <footer>
+  <span id="socialLinks"><form method="post" action="/auth/logout" hidden id="mapSignOut"><button type="submit">Sign out</button></form><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span class="lbl">Contact us on Telegram</span></a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg><span class="lbl">Follow us on TikTok</span></a></span>
   <button id="play">▶ Play</button>
   <input id="scrub" type="range" min="0" max="1000" value="1000" aria-label="Flight progress">
   <div id="read"></div>
-  <span id="socialLinks"><form method="post" action="/auth/logout" hidden id="mapSignOut"><button type="submit">Sign out</button></form><a id="contactLink" href="https://t.me/abhjz" target="_blank" rel="noopener" title="Message @abhjz on Telegram"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Contact us on Telegram</a><a id="tiktokLink" href="https://www.tiktok.com/@abhjz_ai" target="_blank" rel="noopener" title="@abhjz_ai on TikTok"><svg class="ic" aria-hidden="true"><use href="#i-note"/></svg>Follow us on TikTok</a></span>
+  
+  <div id="footTools" class="zoomctl" role="group" aria-label="Map tools"><button class="clearAddons" aria-label="Clear add-ons" type="button" title="Clear active add-ons and drawn lines from every map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m4 13 9-9a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3l-8 8H8l-4-4a1.5 1.5 0 0 1 0-2Z M8 9l8 8 M12 19h9"/></svg></button><button data-z="bright" aria-label="Brightness" aria-expanded="false" aria-controls="brightPop" title="Stars, planets and map brightness"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button><button class="sunControlsBtn" aria-label="Time and playback controls" title="Time and playback controls" aria-controls="ruler" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
+  <span id="viewBtns"><button id="barsBtn" class="icb" aria-pressed="false" aria-label="Hide bars" title="Hide the title, tools, controls and bottom bar so the maps fill the page"><svg class="ic" aria-hidden="true"><use href="#i-bars"/></svg></button><button id="fsBtn" class="icb" aria-pressed="false" aria-label="Full screen" title="Full screen (Esc to leave)"><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg></button></span>
 </footer>
 
 <!--SWE--><script data-local-swe src="/swe/stellarium-web-engine.js"></script>
@@ -1621,7 +1642,9 @@ function syncSunControls(){
   document.querySelectorAll('.sunControlsBtn').forEach(b=>b.setAttribute('aria-expanded',rulerOpen));
   if(phoneLayout.matches)$('#timeChip').setAttribute('aria-expanded',String(rulerOpen));
   else $('#timeChip').removeAttribute('aria-expanded');
-  $('#ruler').hidden=!rulerOpen;
+  const wasHidden=$('#ruler').hidden;$('#ruler').hidden=!rulerOpen;
+  // phone: the scale takes a strip beside the maps, so redraw them in the same frame (no jump)
+  if(phoneLayout.matches&&wasHidden!==!rulerOpen)resize(true);
   $('#main').classList.toggle('sunon',sunOn&&rulerOpen);
   $('#main').classList.toggle('rulon',!$('#ruler').hidden&&!(sunOn&&rulerOpen));
   rRender();
@@ -2530,6 +2553,54 @@ $('#obsQibla').onclick=()=>setQibla(!qbOn);$('#hdrQibla').onclick=()=>setQibla(!
   const sync=()=>{const on=isFs();b.setAttribute('aria-label',on?'Exit full screen':'Full screen');b.title=on?'Exit full screen (Esc)':'Full screen (Esc to leave)';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);setTimeout(resize,50)};
   b.onclick=()=>{if(isFs())(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}};
   d.addEventListener('fullscreenchange',sync);d.addEventListener('webkitfullscreenchange',sync)}
+// one map on a wide screen: its own buttons sit in the bottom bar, left of the shared tools
+{const f=$('footer'),ft=$('#footTools'),bd=document.body,slot=document.createElement('span');slot.id='tbSlot';ft.append(slot);const place=()=>{const z=[...document.querySelectorAll('.panel.show .zoomctl')],one=z.length===1&&innerWidth>600;
+  bd.classList.toggle('tbFoot',one);if(!one){bd.style.setProperty('--tbw','0px');return}
+  const w=z[0].offsetWidth+10;bd.style.setProperty('--tbw',w+'px');
+  const r=ft.getBoundingClientRect();bd.style.setProperty('--tbr',(innerWidth-slot.getBoundingClientRect().right+4)+'px');
+  bd.style.setProperty('--tbb',(innerHeight-r.bottom+(r.height-z[0].offsetHeight)/2)+'px')};
+ const ro=new ResizeObserver(place);document.querySelectorAll('.panel .zoomctl').forEach(z=>ro.observe(z));ro.observe(f);addEventListener('resize',place);place()}
+// split view on a wide screen: one layers button in the bottom bar holds every open map's layer choices
+{const ft=$('#footTools'),b=document.createElement('button'),pop=document.createElement('div');
+ b.id='footLayers';b.type='button';b.title=b.ariaLabel='Map layers';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','footLayersPop');
+ b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-layout"/></svg>';ft.append(b);
+ pop.id='footLayersPop';pop.hidden=true;pop.setAttribute('role','group');pop.setAttribute('aria-label','Map layers');document.body.append(pop);
+ const close=()=>{if(pop.hidden)return;pop.querySelectorAll('.layoutChoices').forEach(c=>{c.hidden=true;document.querySelector(`[aria-controls="${c.id}"]`).after(c)});pop.replaceChildren();pop.hidden=true;b.setAttribute('aria-expanded','false')};
+ b.onclick=()=>{if(!pop.hidden)return close();
+   // the layer choices are shared by every map, so one map's list is enough
+   const lb=document.querySelector('#main>.panel.show .layoutBtn'),c=lb&&document.getElementById(lb.getAttribute('aria-controls'));if(!c)return;pop.append(c);c.hidden=false;
+   const r=b.getBoundingClientRect();pop.style.right=(innerWidth-r.right)+'px';pop.style.bottom=(innerHeight-r.top+6)+'px';pop.hidden=false;b.setAttribute('aria-expanded','true');pop.querySelector('[aria-pressed=true]')?.focus()};
+ pop.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(close)});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#footLayers,#footLayersPop'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){close();b.focus()}});addEventListener('resize',close)}
+// phone: the top bar folds into one ⋮ button
+{const h=$('header'),b=$('#hdrMenu'),set=on=>{h.classList.toggle('mOpen',on);b.setAttribute('aria-expanded',on)};
+ b.onclick=()=>set(!h.classList.contains('mOpen'));
+ document.addEventListener('pointerdown',e=>{if(h.classList.contains('mOpen')&&!h.contains(e.target))set(false)})}
+// split view: drag (or arrow-key) the handle between two maps to share the space; double-click resets.
+// Wide screens: maps side by side (columns). Narrow screens and phones: maps stacked (rows).
+var splitReset;
+{const m=$('#main'),wide=matchMedia('(min-width:901px)'),shown=()=>[...m.querySelectorAll(':scope>.panel.show')];let fr=[];
+ const hs=[0,1].map(()=>{const h=document.createElement('div');h.className='splitH';h.hidden=true;h.tabIndex=0;h.setAttribute('role','separator');h.setAttribute('aria-label','Resize the maps');h.title='Drag to resize · double-click to reset';m.append(h);return h});
+ const apply=()=>{const p=shown(),on=m.classList.contains('all')&&p.length>1&&fr.length===p.length,row=!wide.matches,sizes=fr.map(f=>f.toFixed(4)+'fr').join(' ');
+   m.style.gridTemplateColumns=on&&!row?sizes:'';m.style.gridTemplateRows=on&&row?sizes:'';
+   const r=m.getBoundingClientRect();
+   hs.forEach((h,i)=>{h.hidden=!on||i>=p.length-1;if(h.hidden)return;const a=p[i].getBoundingClientRect(),b=p[i+1].getBoundingClientRect();
+     h.classList.toggle('row',row);h.setAttribute('aria-orientation',row?'horizontal':'vertical');
+     if(row){h.style.top=((a.bottom+b.top)/2-r.top)+'px';h.style.left=(a.left-r.left)+'px';h.style.width=a.width+'px';h.style.height=''}
+     else{h.style.left=((a.right+b.left)/2-r.left)+'px';h.style.top=(a.top-r.top)+'px';h.style.height=a.height+'px';h.style.width=''}})};
+ splitReset=()=>{fr=shown().map(()=>1);apply()};
+ let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;resize()})};
+ // move the border between map i and i+1 to fraction f of their shared space; each map keeps at least 25% (narrower crushes its toolbar)
+ const setPair=(i,f)=>{const tot=fr.reduce((x,y)=>x+y,0),pair=fr[i]+fr[i+1],min=tot*.25;f=Math.max(min,Math.min(pair-min,f*pair));fr[i]=f;fr[i+1]=pair-f;apply();redraw()};
+ hs.forEach((h,i)=>{
+   h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);h.classList.add('drag');
+     const p=shown(),row=!wide.matches,A=p[i].getBoundingClientRect(),B=p[i+1].getBoundingClientRect(),a=row?A.top:A.left,b=row?B.bottom:B.right;
+     const mv=ev=>setPair(i,((row?ev.clientY:ev.clientX)-a)/(b-a)),up=()=>{h.classList.remove('drag');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);resize()};
+     h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+   h.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(!d)return;e.preventDefault();setPair(i,fr[i]/(fr[i]+fr[i+1])+d*.05)});
+   h.addEventListener('dblclick',()=>{splitReset();resize()})});
+ wide.addEventListener('change',()=>{apply();resize()});new ResizeObserver(apply).observe(m);splitReset()}
 
 
 /* ---------- Qibla for capitals: an arrow at every capital pointing to the Kaaba; click one for its line ---------- */
@@ -2613,7 +2684,7 @@ function update(){
   $('#scrub').value=T*1000;
   if(issOn&&issMode==='flight')issCompute();
 }
-function resize(){setTimeout(()=>{drawRouteMaps();drawISS2D();drawHubble2D();drawFinderPin();drawNight();drawFlights2D();drawObs2D();drawSM2D();eclDraw2D();mapDim();stDraw2D(true);plDraw2D();domeMapKey='';domeMaps2D();prMapKey='';qiblaMaps();qcDraw2D();lpXY={merc:null,gleason:null};lpDraw2D();lpRoute2D()},0);const w=gp.clientWidth,h=gp.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?2*Math.atan(Math.tan(35*Math.PI/360)*h/w)*180/Math.PI:35;camera.updateProjectionMatrix()}drawMerc();drawGleason();update()}
+function resize(now){const r2=()=>{drawRouteMaps();drawISS2D();drawHubble2D();drawFinderPin();drawNight();drawFlights2D();drawObs2D();drawSM2D();eclDraw2D();mapDim();stDraw2D(true);plDraw2D();domeMapKey='';domeMaps2D();prMapKey='';qiblaMaps();qcDraw2D();lpXY={merc:null,gleason:null};lpDraw2D();lpRoute2D()};if(!now)setTimeout(r2,0);const w=gp.clientWidth,h=gp.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?2*Math.atan(Math.tan(35*Math.PI/360)*h/w)*180/Math.PI:35;camera.updateProjectionMatrix()}drawMerc();drawGleason();update();if(now)r2()}
 /* any combination of the three maps, side by side */
 const VORDER=['globe','merc','gleason'];let views=new Set(['globe']);
 function setViews(list){
@@ -2629,7 +2700,7 @@ function setViews(list){
   }
   const sel=VORDER.filter(v=>views.has(v)),n=sel.length;
   for(const v of VORDER)$('#p-'+v).classList.toggle('show',views.has(v));
-  const m=$('#main');m.classList.toggle('all',n>1);m.style.setProperty('--cols',n);
+  const m=$('#main');m.classList.toggle('all',n>1);m.style.setProperty('--cols',n);if(typeof splitReset==='function')splitReset();
   document.querySelector('#p-globe .tools').style.display=n>1?'none':'flex';resize();if(typeof morphButtons==='function')morphButtons()}
 function setView(v){setViews(v==='all'?VORDER:String(v).split(','))}
 const needGlobe=()=>{if(!views.has('globe'))setViews([...views,'globe'])};
@@ -2783,7 +2854,7 @@ function hideForMorph(on){tubes.forEach(t=>{t.faint.visible=!on&&trackOn});FLIGH
 /* fat 2D-style lines for every visible path while unrolled */
 let flatLines=[],flatKey='',flatM=-1;
 function clearFlatLines(){flatLines.forEach(o=>{scene.remove(o.line);o.line.geometry.dispose();o.line.material.dispose()});flatLines=[];flatKey='';flatM=-1}
-function ensureFlatLines(){const key=`${drawn.version}|${MORPH_TO}|${hubbleOn?hubbleTrackMinute:null}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}|${prGC&&prG?.visible?prGC[0].join(','):''}|${qcOn&&qcSelI>=0?qcSelI:''}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
+function ensureFlatLines(){const key=`${drawn.version}|${MORPH_TO}|${hubbleOn?hubbleTrackMinute:null}|${trackOn}|${issOn&&issTrack.length?issTrack.length+':'+issTrack[0].p.join(','):''}|${FLIGHTS.filter(f=>f.on).map(f=>f.id).join(',')}|${lpOn&&lpRoute?.legs?.length?lpRoute.p.hex+lpRoute.p.lon:''}|${prGC&&prG?.visible?prGC[0].join(','):''}|${qcOn&&qcSelI>=0?qcSelI:''}|${sphVer}`;if(key===flatKey)return;clearFlatLines();flatKey=key;
   const add=(pts,color,w,dots)=>{const base=new Float32Array(pts.length*3);pts.forEach((v,i)=>base.set([v.x,v.y,v.z],i*3));
     const mat=new LineMaterial({color,linewidth:w,worldUnits:false});if(dots){mat.dashed=true;mat.dashSize=.012;mat.gapSize=.045}mat.resolution.set(gp.clientWidth,gp.clientHeight);
     const line=new Line2(new LineGeometry(),mat);line.frustumCulled=false;scene.add(line);flatLines.push({line,base})};
@@ -2791,6 +2862,7 @@ function ensureFlatLines(){const key=`${drawn.version}|${MORPH_TO}|${hubbleOn?hu
   const addLL=(ll,c)=>split(ll).forEach(s=>add(s.map(p=>V(p,1.006)),c,3));
   if(trackOn)LEGS.forEach((l,j)=>addLL(legPts(j).filter((_,i,a)=>i%2===0||i===a.length-1),l[1]));
   for(const route of completedRoutes)addLL(route.samples,route.color);
+  for(const t of sphTris)addLL(t.ring,t.color);
   for(const f of FLIGHTS)if(f.on)addLL(f.la.map(q=>q.p),f.color);
   /* the route of a clicked live plane stays through the transition: flown part bright, the rest dimmer */
   if(lpOn&&lpRoute?.legs?.length)lpRoute.legs.forEach(([pts,op])=>addLL(pts,op<1?'#3f9c80':'#7ff5c8'));
@@ -2809,10 +2881,10 @@ function updateFlatLines(){ensureFlatLines();const progress=polarBend>=0?2+polar
 /* draw with morphed copies of lines and markers, then put the true positions back */
 function renderMorphed(){earthU.morph.value=MORPH;atmo.visible=MORPH<.02;const sg=sunGroup.visible;sunGroup.visible=false;
   updateFlatLines();flatLines.forEach(o=>{o.line.visible=MORPH>0;o.line.material.resolution.set(gp.clientWidth,gp.clientHeight)});
-  const pts=[...routeDots.children,plane,sunDot,issDot,hubbleDot,finderDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
+  const pts=[...routeDots.children,...sphDots.children,plane,sunDot,issDot,hubbleDot,finderDot,obsDot,smSun,smMoon,lpMark,...ST_PLANETS.map(P=>P.mesh).filter(m=>m&&m.visible&&stMode==='over'),...FLIGHTS.map(f=>f.now),...(prG&&prG.visible?prG.children.filter(o=>o.isMesh):[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isMesh):[])],saved=pts.map(o=>o.position.clone());
   const qbLines=prG&&prG.visible?prG.children.filter(o=>o.isLine&&o.visible):[];qbLines.forEach(o=>o.visible=false);pts.forEach(o=>morphV(o.position.clone(),o.position));
-  const wraps=MORPH_TO==='merc'?[...(qcG?qcG.children.filter(o=>o.isLine):[]),issOrbit,issGroundLine,hubbleOrbit,termLine,analemma,...twLines,...(stLinesObj?[stLinesObj,stZodConst,stZodObj]:[]),...(domeG?domeG.children:[]),...(plPathG?plPathG.children:[])]:[],wrapVis=wraps.map(o=>o.visible);wraps.forEach(o=>o.visible=false);
-  const lns=[gridLines,...(hubbleOrbit.visible?[hubbleOrbit]:[]),issOrbit,issGroundLine,issStem,...circles.children,...stMorphObjs(),...(domeG&&domeG.visible?domeG.children:[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isLine):[]),...(plPathG&&plPathG.visible&&stMode==='over'?plPathG.children:[]),...(eclNowG&&eclActive?eclNowG.children:[])].filter(o=>o.geometry.attributes.position&&!wraps.includes(o)),orig=lns.map(o=>o.geometry.attributes.position.array.slice());
+  const wraps=MORPH_TO==='merc'?[...sphFills.children.filter(o=>o.userData.cross),...(qcG?qcG.children.filter(o=>o.isLine):[]),issOrbit,issGroundLine,hubbleOrbit,termLine,analemma,...twLines,...(stLinesObj?[stLinesObj,stZodConst,stZodObj]:[]),...(domeG?domeG.children:[]),...(plPathG?plPathG.children:[])]:[],wrapVis=wraps.map(o=>o.visible);wraps.forEach(o=>o.visible=false);
+  const lns=[gridLines,...sphFills.children,...(hubbleOrbit.visible?[hubbleOrbit]:[]),issOrbit,issGroundLine,issStem,...circles.children,...stMorphObjs(),...(domeG&&domeG.visible?domeG.children:[]),...(qcG&&qcG.visible?qcG.children.filter(o=>o.isLine):[]),...(plPathG&&plPathG.visible&&stMode==='over'?plPathG.children:[]),...(eclNowG&&eclActive?eclNowG.children:[])].filter(o=>o.geometry.attributes.position&&!wraps.includes(o)),orig=lns.map(o=>o.geometry.attributes.position.array.slice());
   lns.forEach(o=>{const a=o.geometry.attributes.position,arr=a.array;for(let i=0;i<arr.length;i+=3){_a.set(arr[i],arr[i+1],arr[i+2]);morphV(_a,_b);arr[i]=_b.x;arr[i+1]=_b.y;arr[i+2]=_b.z}a.needsUpdate=true});
   renderer.render(scene,camera);
   pts.forEach((o,i)=>o.position.copy(saved[i]));lns.forEach((o,i)=>{const a=o.geometry.attributes.position;a.array.set(orig[i]);a.needsUpdate=true});sunGroup.visible=sg;wraps.forEach((o,i)=>o.visible=wrapVis[i]);qbLines.forEach(o=>o.visible=true);earthU.morph.value=MORPH}
@@ -2944,6 +3016,73 @@ const routeDots=new THREE.Group();
 const routeStrokes=new THREE.Group();
 scene.add(routeDots,routeStrokes);
 const routeNames={globe:'Globe',merc:'Mercator',gleason:'Flat earth'};
+/* ---------- Spherical triangle tool: three dots on one map; its sides follow that map like the two-point lines (great circles on the globe, straight on Mercator or the flat map), shown on all three maps ---------- */
+const sphTris=[],sphDraft={picking:false,source:null,pts:[]},sphDots=new THREE.Group(),sphStrokes=new THREE.Group(),sphFills=new THREE.Group();
+let sphSel=-1,sphVer=0,sphLabs=[],sphFill=.12,sphCardOn=false;
+scene.add(sphFills,sphStrokes,sphDots);
+const SPH_R=6371,sphV=([lo,la])=>[Math.cos(la*rad)*Math.cos(lo*rad),Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad)];
+const sphCross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],sphDot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
+/* the plane each flat source map draws on, the same formulas as routeSamples */
+const sphFlat=source=>source==='merc'?{fwd:p=>[p[0]*rad,mercY(p[1]*rad)],inv:([x,y])=>[x/rad,Math.atan(Math.sinh(y))/rad]}:{fwd:p=>qcAE(p[1],p[0]),inv:([x,y])=>[Math.atan2(y,x)/rad,90-Math.hypot(x,y)/rad]};
+function sphColor(){const used=new Set(sphTris.map(t=>t.color));return routePalette.find(c=>!used.has(c))||new THREE.Color().setHSL((sphTris.length*.618034)%1,.85,.64).getStyle()}
+/* angles, sides, area: angles are those of the triangle as drawn (spherical on the globe, on the map's plane for Mercator and the flat map); sides and area are measured on the Earth along the drawn sides */
+function sphMeasure(t){const P=t.pts;let A;
+  if(t.source==='globe'){const v=P.map(sphV);A=[0,1,2].map(i=>{const p=v[i],q=v[(i+1)%3],r=v[(i+2)%3];return Math.atan2(Math.abs(sphDot(p,sphCross(q,r))),sphDot(sphCross(p,q),sphCross(p,r)))/rad})}
+  else{const f=sphFlat(t.source),m=P.map(f.fwd);A=[0,1,2].map(i=>{const p=m[i],q=m[(i+1)%3],r=m[(i+2)%3],u=[q[0]-p[0],q[1]-p[1]],w=[r[0]-p[0],r[1]-p[1]];return Math.atan2(Math.abs(u[0]*w[1]-u[1]*w[0]),u[0]*w[0]+u[1]*w[1])/rad})}
+  const len=s=>{let d=0;for(let i=1;i<s.length;i++)d+=d3.geoDistance(s[i-1],s[i]);return d*SPH_R};
+  /* side a is opposite A, so it runs from B to C */
+  const sides=[len(t.sides[1]),len(t.sides[2]),len(t.sides[0])];
+  let ar=d3.geoArea({type:'Polygon',coordinates:[t.ring]});if(ar>2*Math.PI)ar=4*Math.PI-ar;
+  return{A,sides,area:ar*SPH_R*SPH_R,frac:ar/(4*Math.PI),deg:t.source==='globe'?[1,2,0].map(i=>d3.geoDistance(P[i],P[(i+1)%3])/rad):null}}
+/* the inside, for the light fill on the globe: a grid of small triangles made in the source map's own geometry */
+function sphFillGeo(t){const n=24,P=t.pts,pos=[],idx=[],at=[];
+  const pt=t.source==='globe'?(()=>{const v=P.map(sphV);return(a,b,c)=>{const x=[0,1,2].map(k=>a*v[0][k]+b*v[1][k]+c*v[2][k]),l=Math.hypot(...x);return[Math.atan2(x[1],x[0])/rad,Math.asin(x[2]/l)/rad]}})()
+    :(()=>{const f=sphFlat(t.source),m=P.map(f.fwd);return(a,b,c)=>f.inv([a*m[0][0]+b*m[1][0]+c*m[2][0],a*m[0][1]+b*m[1][1]+c*m[2][1]])})();
+  for(let i=0;i<=n;i++){at.push([]);for(let j=0;j<=n-i;j++){at[i].push(pos.length/3);pos.push(...V(pt(1-(i+j)/n,i/n,j/n),1.004).toArray())}}
+  for(let i=0;i<n;i++)for(let j=0;j<n-i;j++){idx.push(at[i][j],at[i+1][j],at[i][j+1]);if(j<n-i-1)idx.push(at[i+1][j],at[i+1][j+1],at[i][j+1])}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);return g}
+function sphBuild(t){t.sides=[0,1,2].map(i=>routeSamples(t.source,t.pts[i],t.pts[(i+1)%3]));t.ring=[...t.sides[0],...t.sides[1].slice(1),...t.sides[2].slice(1)];t.m=sphMeasure(t)}
+const sphFree=(group,keep)=>{for(const o of group.children.slice())if(!keep||keep(o)){group.remove(o);o.geometry.dispose();o.material.dispose()}};
+/* globe: dots, one stroke and a light fill per triangle; angle labels sit just inside each corner */
+function sphDraw3D(){sphFree(sphDots);sphFree(sphStrokes);sphFree(sphFills);for(const l of sphLabs){l.d.remove();l.s.remove()}sphLabs=[];
+  const all=[...sphTris,...(sphDraft.pts.length?[{pts:sphDraft.pts,color:sphColor(),draft:true}]:[])];
+  all.forEach((t,ti)=>{t.pts.forEach((p,i)=>{const dot=new THREE.Mesh(new THREE.SphereGeometry(ti===sphSel?.014:.011,16,10),new THREE.MeshBasicMaterial({color:t.color}));dot.position.copy(V(p,1.009));dot.userData={t:ti,i};sphDots.add(dot)});
+    if(t.draft){if(t.pts.length===2){const g=new LineGeometry();g.setPositions(routeSamples(sphDraft.source,...t.pts).flatMap(p=>V(p,1.007).toArray()));const s=new Line2(g,new LineMaterial({color:t.color,linewidth:3}));s.frustumCulled=false;sphStrokes.add(s)}return}
+    const g=new LineGeometry();g.setPositions(t.ring.flatMap(p=>V(p,1.007).toArray()));const s=new Line2(g,new LineMaterial({color:t.color,linewidth:3}));s.frustumCulled=false;sphStrokes.add(s);
+    const f=new THREE.Mesh(sphFillGeo(t),new THREE.MeshBasicMaterial({color:t.color,transparent:true,opacity:t.fill,depthWrite:false,side:THREE.DoubleSide}));f.renderOrder=3;f.userData.cross=t.ring.some((p,i)=>i&&Math.abs(p[0]-t.ring[i-1][0])>180);sphFills.add(f);
+    const cen=d3.geoCentroid({type:'Polygon',coordinates:[t.ring.length?[...t.ring]:t.pts]});
+    t.pts.forEach((p,i)=>{const l=smLab(`${'ABC'[i]} ${t.m.A[i].toFixed(1)}°`,t.color);const ang=d3.geoDistance(p,cen);l.v.copy(V(d3.geoInterpolate(p,cen)(Math.min(.35,(3*rad)/Math.max(ang,1e-6))),1.01));l.on=true;sphLabs.push(l)})})}
+/* flat maps: same shapes from the same samples; the dots can be dragged */
+function sphDraw2D(){for(const [svg,lit,xy,key] of [[mS,mercLit,mercXY,'merc'],[gS,gLit,gXY,'gleason']]){if(!svg)continue;svg.selectAll('g.sphTri').remove();if(!lit||!xy)continue;
+  const all=[...sphTris,...(sphDraft.pts.length?[{pts:sphDraft.pts,color:sphColor(),draft:true}]:[])];
+  all.forEach((t,ti)=>{const g=svg.append('g').attr('class','sphTri'),gl=key==='gleason';
+    const parts=s=>{const out=[[]];for(const p of s){const prev=out.at(-1).at(-1);if(gl&&prev&&Math.max(prev[1],p[1])<-88&&Math.cos((prev[0]-p[0])*rad)<0)out.push([]);out.at(-1).push(p)}return out};
+    if(!t.draft){/* fill: on Mercator, longitudes are unrolled so a triangle across 180° stays in one piece, with a copy on the other side */
+      if(key==='merc'){const b=mercBox;let prev=null;const pts=t.ring.map(([lo,la])=>{if(prev!==null)while(lo-prev>180)lo-=360;while(prev!==null&&lo-prev<-180)lo+=360;prev=lo;return[lo,la]}),
+          d=off=>'M'+pts.map(([lo,la])=>[(b.cx+b.k*(lo+off)*rad).toFixed(1),(b.cy-b.k*mercY(la*rad)).toFixed(1)].join(',')).join('L')+'Z',lons=pts.map(p=>p[0]);
+        for(const off of [0,...(Math.min(...lons)<-180?[360]:[]),...(Math.max(...lons)>180?[-360]:[])])g.append('path').attr('class','sphFillP').attr('d',d(off)).attr('fill',t.color).attr('fill-opacity',t.fill).attr('pointer-events','none')}
+      else g.append('path').attr('class','sphFillP').attr('d','M'+t.ring.map(p=>gXY(p).map(v=>v.toFixed(1)).join(',')).join('L')+'Z').attr('fill',t.color).attr('fill-opacity',t.fill).attr('pointer-events','none');
+      g.append('path').attr('d',t.sides.flatMap(parts).map(lit.line).join('')).attr('fill','none').attr('stroke',t.color).attr('stroke-width',3).attr('vector-effect','non-scaling-stroke').attr('pointer-events','none')}
+    else if(t.pts.length===2)g.append('path').attr('d',parts(routeSamples(sphDraft.source,...t.pts)).map(lit.line).join('')).attr('fill','none').attr('stroke',t.color).attr('stroke-width',3).attr('vector-effect','non-scaling-stroke');
+    const cxy=t.draft?null:(()=>{const q=t.pts.map(p=>xy(p));return[(q[0][0]+q[1][0]+q[2][0])/3,(q[0][1]+q[1][1]+q[2][1])/3]})();
+    t.pts.forEach((p,i)=>{if(key==='merc'&&Math.abs(p[1])>84)return;const [x,y]=xy(p);
+      const c=g.append('circle').attr('class','dot').attr('cx',x).attr('cy',y).attr('r',ti===sphSel?6.5:5.5).attr('fill',t.color).attr('stroke','#082e30').attr('stroke-width',2);
+      if(!t.draft){c.style('cursor','grab').append('title').text(`Drag to move point ${'ABC'[i]}`);
+        c.call(d3.drag().on('start',e=>{e.sourceEvent.stopPropagation();sphDragStart(ti)}).on('drag',e=>{const ll=svgLL(null,key,e.sourceEvent);if(ll)sphMove(ti,i,ll)}).on('end',sphDragEnd));
+        let dx=cxy[0]-x,dy=cxy[1]-y;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+        tag(g,x,y,`${'ABC'[i]} ${t.m.A[i].toFixed(1)}°`,'middle',11,'#fff','#06121a').attr('dx',(dx*26).toFixed(1)).attr('dy',(dy*20+4).toFixed(1)).attr('pointer-events','none')}});
+    counterScale(g,zoomState[key].k)})}}
+function sphCard(){const card=$('#sphCard'),t=sphTris[sphSel];card.style.display=sphCardOn&&t?'block':'none';if(!sphCardOn||!t)return;
+  const m=t.m,dm=x=>`${x.toFixed(2)}°`,km=x=>`${Math.round(x).toLocaleString('en')} km`,row=(k,v)=>`<div>${k}</div><div>${v}</div>`,sum=m.A[0]+m.A[1]+m.A[2],pct=m.frac*100;
+  $('#sphHow').textContent=t.source==='globe'?'Drawn on the globe: the sides are great circles (shortest paths).':t.source==='merc'?'Drawn on Mercator: the sides are straight on that map (constant compass bearing on the Earth).':'Drawn on the flat earth: the sides are straight on that map, not shortest paths on the Earth.';
+  $('#sphSw').style.background=t.color;
+  $('#sphInfo').innerHTML=row('Angle A',dm(m.A[0]))+row('Angle B',dm(m.A[1]))+row('Angle C',dm(m.A[2]))
+    +row('Sum',`<span class="big">${dm(sum)}</span>`+(t.source==='globe'?` (${dm(sum-180)} more than 180°)`:''))
+    +row('Side a (B–C)',km(m.sides[0])+(m.deg?` · ${dm(m.deg[0])}`:''))+row('Side b (C–A)',km(m.sides[1])+(m.deg?` · ${dm(m.deg[1])}`:''))+row('Side c (A–B)',km(m.sides[2])+(m.deg?` · ${dm(m.deg[2])}`:''))
+    +row('Perimeter',km(m.sides[0]+m.sides[1]+m.sides[2]))+row('Area',`${Math.round(m.area).toLocaleString('en')} km² · ${pct<.01?pct.toPrecision(2):pct.toFixed(2)}% of the Earth`);
+  const r=$('#sphFillIn');r.value=Math.round(t.fill*100);$('#sphFillOut').textContent=r.value+'%'}
+function sphSync(){sphVer++;sphDraw3D();sphDraw2D();sphCard()}
+
 function routeSamples(source,a,b){
   if(source==='globe'){
     const interpolate=d3.geoInterpolate(a,b);
@@ -3059,6 +3198,7 @@ cableButton.onclick=async()=>{
 };
 
 function drawRouteMaps(){
+  sphDraw2D();
   for(const [group,lit,xy,key] of [[mS,mercLit,mercXY,'merc'],[gS,gLit,gXY,'gleason']]){
     if(!group)continue;
     group.selectAll('.twoPointRoute').remove();
@@ -3087,7 +3227,7 @@ function drawRouteMaps(){
 function syncRoute(){
   drawn.version++;
   drawRouteMaps();
-  $('#routeClear').hidden=!completedRoutes.length&&!drawn.picking;
+  $('#routeClear').hidden=!completedRoutes.length&&!drawn.picking&&!sphTris.length&&!sphDraft.picking;
   for(const btn of document.querySelectorAll('.routeBtn'))btn.setAttribute('aria-pressed',drawn.picking&&(!drawn.source||btn.closest('.panel').id==='p-'+drawn.source));
   $('#routeMessage').textContent=!drawn.picking?'':drawn.ends.length?'Pick the second point on '+routeNames[drawn.source]+'.':drawn.source?'Pick the first point on '+routeNames[drawn.source]+'.':'Pick the first point on any map.';
 }
@@ -3119,16 +3259,7 @@ for(const [el,key] of [[renderer.domElement,'globe'],[mSvg.node(),'merc'],[gSvg.
     e.stopImmediatePropagation();
     if(!down||morphAnim||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
     if(drawn.source&&key!==drawn.source)return;
-    let p;
-    if(key==='globe')p=globeLL(e);
-    else{
-      const merc=key==='merc',g=merc?mS:gS,proj=merc?mercProj:gProj;
-      if(!proj)return;
-      const [x,y]=d3.pointer(e,g.node()),[cx,cy]=proj.translate(),scale=proj.scale();
-      const east=(x-cx)/scale,south=(y-cy)/scale;
-      if(merc?(Math.abs(east)>Math.PI||Math.abs(south)>mercY(MERC_LAT)):Math.hypot(east,south)>Math.PI)return;
-      p=merc?[east/rad,Math.atan(Math.sinh(-south))/rad]:[Math.atan2(east,south)/rad,90-Math.hypot(east,south)/rad];
-    }
+    const p=mapClickLL(e,key);
     if(!p)return;
     if(drawn.ends.length){
       const distance=d3.geoDistance(drawn.ends[0],p);
@@ -3155,6 +3286,52 @@ for(const [el,key] of [[renderer.domElement,'globe'],[mSvg.node(),'merc'],[gSvg.
   },true);
 }
 
+/* spherical triangle: picking, dragging and the card */
+function sphPickSync(){for(const b of document.querySelectorAll('.sphBtn'))b.setAttribute('aria-pressed',sphDraft.picking&&(!sphDraft.source||b.closest('.panel').id==='p-'+sphDraft.source));
+  if(sphDraft.picking)$('#routeMessage').textContent=`Pick point ${'ABC'[sphDraft.pts.length]} on ${sphDraft.source?routeNames[sphDraft.source]:'any map'}.`;
+  $('#routeClear').hidden=!completedRoutes.length&&!drawn.picking&&!sphTris.length&&!sphDraft.picking}
+function sphPickStop(){sphDraft.picking=false;sphDraft.source=null;sphDraft.pts=[];sphPickSync();sphSync()}
+for(const button of document.querySelectorAll('.sphBtn'))button.onclick=()=>{const source=button.closest('.panel').id.slice(2);
+  if(sphDraft.picking&&sphDraft.source===source){sphPickStop();return}
+  if(drawn.picking)resetRoute();if(picking)setPicking(false);
+  sphDraft.picking=true;sphDraft.source=source;sphDraft.pts=[];sphPickSync();sphSync()};
+/* the line tool and the triangle tool take turns */
+for(const b of document.querySelectorAll('.routeBtn'))b.addEventListener('click',()=>{if(sphDraft.picking)sphPickStop()},true);
+$('#routeClear').addEventListener('click',()=>{sphTris.length=0;sphSel=-1;sphCardOn=false;sphPickStop()});
+for(const [el,key] of [[renderer.domElement,'globe'],[mSvg.node(),'merc'],[gSvg.node(),'gleason']]){let down=null;
+  el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]},true);el.addEventListener('pointercancel',()=>{down=null},true);
+  el.addEventListener('click',e=>{if(!sphDraft.picking)return;e.stopImmediatePropagation();
+    if(!down||morphAnim||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6||key!==sphDraft.source)return;const p=mapClickLL(e,key);if(!p)return;
+    if(sphDraft.pts.some(q=>d3.geoDistance(q,p)<1e-6)){$('#routeMessage').textContent='Choose a point you have not picked yet.';return}
+    if(key==='globe'&&sphDraft.pts.some(q=>Math.PI-d3.geoDistance(q,p)<1e-3)){$('#routeMessage').textContent='Choose a point that is not opposite another one.';return}
+    sphDraft.pts.push(p);
+    if(sphDraft.pts.length===3){const t={source:key,pts:sphDraft.pts.slice(),color:sphColor(),fill:sphFill};sphBuild(t);sphTris.push(t);sphSel=sphTris.length-1;sphCardOn=true;sphDraft.picking=false;sphDraft.source=null;sphDraft.pts=[]}
+    sphPickSync();sphSync()},true)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sphDraft.picking)sphPickStop()});
+/* the point under the pointer, as [lon,lat], for every map */
+function mapClickLL(e,key){if(key==='globe')return globeLL(e);
+  const merc=key==='merc',g=merc?mS:gS,proj=merc?mercProj:gProj;if(!proj)return null;
+  const [x,y]=d3.pointer(e,g.node()),[cx,cy]=proj.translate(),scale=proj.scale(),east=(x-cx)/scale,south=(y-cy)/scale;
+  if(merc?(Math.abs(east)>Math.PI||Math.abs(south)>mercY(MERC_LAT)):Math.hypot(east,south)>Math.PI)return null;
+  return merc?[east/rad,Math.atan(Math.sinh(-south))/rad]:[Math.atan2(east,south)/rad,90-Math.hypot(east,south)/rad]}
+/* drag a corner: the triangle keeps the shape rules of the map it was drawn on; redrawn at most once a frame */
+let sphDrag=null,sphRaf=0;
+function sphDragStart(ti){sphDrag={ti};if(sphSel!==ti){sphSel=ti;sphCardOn=true;sphSync()}}
+function sphMove(ti,i,ll){const t=sphTris[ti];if(!t)return;const others=t.pts.filter((_,j)=>j!==i);
+  if(others.some(q=>d3.geoDistance(q,ll)<1e-4||(t.source==='globe'&&Math.PI-d3.geoDistance(q,ll)<1e-3)))return;
+  t.pts[i]=ll;if(!sphRaf)sphRaf=requestAnimationFrame(()=>{sphRaf=0;sphBuild(t);sphSync()})}
+function sphDragEnd(){sphDrag=null}
+{const el=renderer.domElement,hit=e=>{if(MORPH>0)return null;const r=el.getBoundingClientRect();let best=null,bd=14;
+    for(const d of sphDots.children){if(d.userData.t>=sphTris.length)continue;const v=d.position.clone();if(v.clone().normalize().dot(camera.position.clone().sub(v))<=0)continue;v.project(camera);
+      const dd=Math.hypot((v.x+1)/2*r.width-(e.clientX-r.left),(1-v.y)/2*r.height-(e.clientY-r.top));if(dd<bd){bd=dd;best=d.userData}}return best};
+  let on=null;
+  el.addEventListener('pointerdown',e=>{if(sphDraft.picking||drawn.picking||e.button!==0)return;const h=hit(e);if(!h)return;e.stopImmediatePropagation();e.preventDefault();on=h;controls.enabled=false;el.style.cursor='grabbing';sphDragStart(h.t);try{el.setPointerCapture(e.pointerId)}catch(err){}},true);
+  el.addEventListener('pointermove',e=>{if(on){const ll=globeLL(e);if(ll)sphMove(on.t,on.i,ll);return}if(!sphDraft.picking&&!drawn.picking&&!obsDragging&&e.buttons===0&&hit(e))el.style.cursor='grab';else if(el.style.cursor==='grab')el.style.cursor=''});
+  const up=()=>{if(!on)return;on=null;controls.enabled=MORPH===0;el.style.cursor='';sphDragEnd()};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+$('#sphFillIn').oninput=e=>{const t=sphTris[sphSel];if(!t)return;t.fill=sphFill=e.target.value/100;$('#sphFillOut').textContent=e.target.value+'%';
+  for(const f of sphFills.children)f.material.opacity=sphTris[sphFills.children.indexOf(f)].fill;for(const s of [mS,gS])s&&s.selectAll('g.sphTri').filter((_,i)=>i===sphSel).selectAll('.sphFillP').attr('fill-opacity',t.fill)};
+$('#sphDel').onclick=()=>{if(sphSel<0)return;sphTris.splice(sphSel,1);sphSel=sphTris.length-1;sphCardOn=sphSel>=0;sphPickSync();sphSync()};
+$('#sphClose').onclick=()=>{sphCardOn=false;sphCard()};
 function openCtx(e,ll){e.preventDefault();if(!ll)return;ctxLL=ll;$('#ctxRemove').hidden=!obs.on;const m=$('#ctxMenu');$('#ctxPos').textContent=llTxt(ll[1],ll[0]);m.hidden=false;
   const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.min(innerWidth-w-8,e.clientX)+'px';m.style.top=Math.min(innerHeight-h-8,e.clientY)+'px';$('#ctxGround').focus()}
 const closeCtx=()=>{$('#ctxMenu').hidden=true};
@@ -3932,6 +4109,7 @@ renderer.setAnimationLoop(now=>{
   }
   if(hubbleOn&&now-hubbleLastFrame>=80){hubbleLastFrame=now;updateHubble()}
   routeStrokes.visible=MORPH===0;
+  sphStrokes.visible=MORPH===0;for(const s of sphStrokes.children)s.material.resolution.set(gp.clientWidth||1,gp.clientHeight||1);
   for(const stroke of routeStrokes.children)stroke.material.resolution.set(gp.clientWidth||1,gp.clientHeight||1);
   lpPts.visible=lpOn&&lpN>0&&MORPH===0;if(stGroup)stFrame();plFrame();for(const t of lpTubes)t.visible=lpOn&&MORPH===0;lpMark.visible=lpOn&&!!lpRoute?.legs?.length;
   if(playing){T=Math.min(1,T+dt/45);update();if(following)camGoal=plane.position.clone().normalize();if(T>=1)setPlay(false)}
@@ -3945,7 +4123,7 @@ renderer.setAnimationLoop(now=>{
   else{if(camGoal){const d=camera.position.length(),dir=camera.position.clone().normalize().lerp(camGoal,reduceMotion.matches?1:.07).normalize();camera.position.copy(dir.multiplyScalar(d));if(!playing&&camera.position.clone().normalize().distanceTo(camGoal)<.002)camGoal=null}
     controls.update();renderer.render(scene,camera)}
   const w=gp.clientWidth,h=gp.clientHeight,eye=camera.position;
-  sunLabel.v.copy(sunDot.position);const lv=new THREE.Vector3();for(const l of [...labels,issLabel,hubbleLabel,finderLabel,sunLabel,obsLabel,...lpLabs,...stLabs,...plLabs,smSunLab,smMoonLab,...sunLabs,...FLIGHTS.flatMap(f=>[...f.labels,f.nowLabel])]){morphV(l.v,lv);const vis=(l.on??true)&&(l.sky?MORPH===0&&!stOccluded(lv,eye)&&stFront(lv):(MORPH>.35||lv.dot(eye.clone().sub(lv))>.12*eye.length())),p=lv.clone().project(camera),x=(p.x+1)/2*w;for(const el of [l.d,l.s]){el.style.display=vis?'':'none';el.style.left=x+'px';el.style.top=(1-p.y)/2*h+'px'}l.s.style.transform=x>w-l.s.offsetWidth-16?'translate(calc(-100% - 8px),-50%)':''}
+  sunLabel.v.copy(sunDot.position);const lv=new THREE.Vector3();for(const l of [...labels,issLabel,hubbleLabel,finderLabel,sunLabel,obsLabel,...lpLabs,...stLabs,...plLabs,smSunLab,smMoonLab,...sphLabs,...sunLabs,...FLIGHTS.flatMap(f=>[...f.labels,f.nowLabel])]){morphV(l.v,lv);const vis=(l.on??true)&&(l.sky?MORPH===0&&!stOccluded(lv,eye)&&stFront(lv):(MORPH>.35||lv.dot(eye.clone().sub(lv))>.12*eye.length())),p=lv.clone().project(camera),x=(p.x+1)/2*w;for(const el of [l.d,l.s]){el.style.display=vis?'':'none';el.style.left=x+'px';el.style.top=(1-p.y)/2*h+'px'}l.s.style.transform=x>w-l.s.offsetWidth-16?'translate(calc(-100% - 8px),-50%)':''}
 });
 function transitSearchWorker(){
   self.onmessage=({data})=>{
