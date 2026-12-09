@@ -111,7 +111,7 @@
 <style>
 .flight{padding:clamp(26px,4vw,64px) 0;background:#101214;color:#f7f6f0;min-height:calc(100svh - 72px);display:grid;align-content:center}
 /* short windows: the kit fixes every desktop section at the window's height, so taller content slid under the menu or into the next section */
-@media(min-width:1280px){main > :is(section, .section):not(.hero, .section--hero){height:auto;min-height:calc(var(--h,1)*100svh)}main > section.flight{padding-top:98px;padding-bottom:36px}}
+@media(min-width:1280px){main > :is(section, .section):not(.hero, .section--hero){height:auto;min-height:calc(var(--h,1)*100svh)}main > section.flight{padding-top:98px;padding-bottom:36px}footer.closing{height:auto;min-height:100svh;display:flex;flex-direction:column}footer.closing > .wrap{flex:1 0 auto;height:auto}}
 .flight-head{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:end;margin-bottom:clamp(20px,3vw,44px)}
 .flight h1{font:400 clamp(42px,5.5vw,84px)/.99 var(--font-display);letter-spacing:-.054em;text-wrap:balance}
 .flight-intro p{font-size:clamp(16px,1.35vw,21px);line-height:1.45;max-width:42ch}
