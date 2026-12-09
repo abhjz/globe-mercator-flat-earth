@@ -337,6 +337,14 @@ main.all [data-interior]{display:none}
 #main.insideEarth #p-globe .zoomctl{--toolbar-right:8px}
 /* phone: top bar folded into the ⋮ button; kept last so it beats the older phone header rules */
 @media(max-width:600px){header{grid-template-columns:1fr auto 1fr;align-items:center}#hdrMenu{display:grid;place-items:center;grid-column:1;grid-row:1;width:36px;height:36px;padding:0;border-radius:50%;background:#2a3550;border:0;color:#fff}#hdrMenu[aria-expanded=true]{background:#2f6bff}header h1{grid-column:2;grid-row:1;justify-content:center;order:0}#hdrMenu{justify-self:start}.hdrSocial{display:flex;gap:14px;grid-column:3;grid-row:1;justify-self:end;align-items:center;padding-right:4px}.hdrSocial a{display:grid;place-items:center;min-width:32px;min-height:36px}.hdrSocial .tg{color:#7fd0ff}.hdrSocial .tt{color:#ff8fb1}.hdrSocial .ic{width:20px;height:20px;margin:0}footer #socialLinks{display:none!important}.panel .cap{font-size:0}.panel .cap b{font-size:13px}#p-merc .cap b{font-size:0}#p-merc .cap b::before{content:"Mercator";font-size:13px}#main:has(>#ruler:not([hidden])){padding-right:96px}#main>#ruler{top:6px;bottom:6px;right:4px;width:88px}header>:is(.hdrL,.hdrR){grid-column:1/-1;padding-top:8px}header:not(.mOpen)>:is(.hdrL,.hdrR){display:none}}
+/* first-visit tour */
+#tourShade{position:fixed;inset:0;z-index:90;background:#04071199}#tourShade.spot{background:none}
+#tourSpot{position:fixed;z-index:91;border-radius:10px;box-shadow:0 0 0 3px #7fb0ff,0 0 0 9999px #040711b3;pointer-events:none;transition:all .25s}
+#tourBox{position:fixed;z-index:92;width:min(300px,calc(100vw - 24px));padding:14px 14px 12px;background:#0f1830;color:#e8eefc;border:1px solid #354663;border-radius:10px;box-shadow:0 10px 30px #000a;font-size:14px;line-height:1.45}
+#tourBox h2{margin:0 0 4px;font-size:15px}#tourBox p{margin:0 0 12px}
+#tourBox .tNav{display:flex;align-items:center;gap:8px}#tourBox .tStep{margin-right:auto;font-size:12px;color:#9fb0d4}
+#tourBox button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid #354663;background:#1a2540;color:#e8eefc;font:inherit;cursor:pointer}
+#tourBox button.tNext{background:#2559d9;border-color:#2559d9;color:#fff}#tourBox .tSkip{background:none;border:0;color:#9fb0d4;padding:0 4px}
 </style>
 </head>
 <body>
@@ -361,6 +369,7 @@ main.all [data-interior]{display:none}
   <details class="dd" id="ddMisc"><summary><span class="gl">Misc</span> ▾</summary>
     <div class="ddm" role="group" aria-label="Miscellaneous map overlays">
       <button id="cableToggle" class="tog" aria-pressed="false" style="--c:#66d9da">Internet cables</button>
+      <button id="tourBtn" type="button">Take the tour</button>
       <div id="cableOptions" hidden><label>Cable system<select id="cableSystem"></select></label><label><input type="checkbox" id="cableLandings" checked> All landing points</label><small>Approximate routes · TeleGeography</small></div>
       <small id="cableStatus" role="status"></small>
     </div></details>
@@ -2560,6 +2569,38 @@ $('#obsQibla').onclick=()=>setQibla(!qbOn);$('#hdrQibla').onclick=()=>setQibla(!
   const r=ft.getBoundingClientRect();bd.style.setProperty('--tbr',(innerWidth-slot.getBoundingClientRect().right+4)+'px');
   bd.style.setProperty('--tbb',(innerHeight-r.bottom+(r.height-z[0].offsetHeight)/2)+'px')};
  const ro=new ResizeObserver(place);document.querySelectorAll('.panel .zoomctl').forEach(z=>ro.observe(z));ro.observe(f);addEventListener('resize',place);place()}
+// first-visit tour: shown once per device (localStorage), replay from Misc > Take the tour
+{const KEY='tourSeen',phone=()=>innerWidth<=600,vis=sel=>[...document.querySelectorAll(sel)].find(e=>e.offsetWidth&&e.offsetHeight);
+ const steps=[
+  {t:'Welcome',p:()=>'Three maps of the same Earth. Drag to turn or move a map; scroll or pinch to zoom.',el:()=>vis('#main>.panel.show')},
+  {t:'Maps',p:()=>phone()?'Tap ⋮ for the menus. Under Map, show one map or compare two or three.':'Show one map, or compare two or three side by side.',el:()=>phone()?$('#hdrMenu'):vis('#ddMap>summary')||vis('.hdrL>.dd>summary')},
+  {t:'Resize',p:()=>'Drag these dots to give one map more room. '+(phone()?'Double-tap':'Double-click')+' to make them equal again.',el:()=>vis('.splitH:not([hidden])')},
+  {t:'Sky',p:()=>phone()?'The Sky menu (under ⋮) adds day and night, the Sun and Moon, stars and planets.':'Add day and night, the Sun and Moon, stars and planets.',el:()=>phone()?$('#hdrMenu'):[...document.querySelectorAll('.hdrL>.dd>summary')].find(e=>/Sky/.test(e.textContent))},
+  {t:'Draw',p:()=>'Draw a line or a triangle on one map and see it on every map.',el:()=>vis('.sphBtn')||vis('.routeBtn')},
+  {t:'Date and time',p:()=>'Open the date scale to change the day and time, or press play.',el:()=>vis('.sunControlsBtn')}];
+ let shade,spot,box,list=[],i=0,back=null;
+ const end=()=>{if(!box)return;try{localStorage.setItem(KEY,'1')}catch{}[shade,spot,box].forEach(e=>e.remove());box=null;removeEventListener('resize',show);document.removeEventListener('keydown',key,true);back?.focus?.()};
+ const show=()=>{if(!box)return;const st=list[i],el=st.el(),r=el?.getBoundingClientRect(),pad=6;
+   shade.classList.toggle('spot',!!el&&st.t!=='Welcome');spot.hidden=!el||st.t==='Welcome';
+   if(!spot.hidden)Object.assign(spot.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+2*pad+'px',height:r.height+2*pad+'px'});
+   box.querySelector('h2').textContent=st.t;box.querySelector('p').textContent=st.p();
+   box.querySelector('.tStep').textContent=(i+1)+' of '+list.length;box.querySelector('.tBack').hidden=!i;box.querySelector('.tNext').textContent=i===list.length-1?'Done':'Next';
+   const W=box.offsetWidth,H=box.offsetHeight;let x,y;
+   if(spot.hidden){x=(innerWidth-W)/2;y=(innerHeight-H)/2}
+   else{x=Math.min(Math.max(12,r.left+r.width/2-W/2),innerWidth-W-12);y=r.bottom+pad+12+H<innerHeight?r.bottom+pad+12:Math.max(12,r.top-pad-12-H);
+     if(st.t!=='Welcome'&&r.height>innerHeight*.5){y=Math.min(innerHeight-H-12,r.top+40)}}
+   box.style.left=x+'px';box.style.top=y+'px';box.querySelector('.tNext').focus({preventScroll:true})};
+ const go=d=>{i+=d;if(i>=list.length)return end();show()};
+ const key=e=>{if(!box)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end()}else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft'&&i)go(-1)};
+ const start=()=>{if(box)return;back=document.activeElement;list=steps.filter(s=>s.t==='Welcome'||s.el());i=0;
+   shade=document.createElement('div');shade.id='tourShade';spot=document.createElement('div');spot.id='tourSpot';
+   box=document.createElement('div');box.id='tourBox';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','tourTitle');
+   box.innerHTML='<h2 id="tourTitle"></h2><p></p><div class="tNav"><span class="tStep"></span><button type="button" class="tSkip">Skip</button><button type="button" class="tBack">Back</button><button type="button" class="tNext">Next</button></div>';
+   box.querySelector('.tSkip').onclick=end;box.querySelector('.tBack').onclick=()=>go(-1);box.querySelector('.tNext').onclick=()=>go(1);
+   shade.onclick=e=>e.stopPropagation();document.body.append(shade,spot,box);addEventListener('resize',show);document.addEventListener('keydown',key,true);show()};
+ $('#tourBtn').onclick=()=>{document.querySelectorAll('details.dd[open]').forEach(d=>d.open=false);$('header').classList.remove('mOpen');$('#hdrMenu').setAttribute('aria-expanded','false');setTimeout(start,50)};
+ let seen=false;try{seen=!!localStorage.getItem(KEY)}catch{}
+ if(!seen)setTimeout(start,1500)}
 // split view on a wide screen: one layers button in the bottom bar holds every open map's layer choices
 {const ft=$('#footTools'),b=document.createElement('button'),pop=document.createElement('div');
  b.id='footLayers';b.type='button';b.title=b.ariaLabel='Map layers';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','footLayersPop');
