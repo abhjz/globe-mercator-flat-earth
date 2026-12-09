@@ -18,6 +18,7 @@
 - [Demo](https://3maps.earth/demo/): compare any route on the three maps, no sign-in
 - [Open the map](https://3maps.earth/app/): needs sign-in
 - [About](https://3maps.earth/about/): who makes it, how the numbers are worked out, data sources
+- [White paper](https://3maps.earth/whitepaper/): what the globe, Mercator and the flat earth map each keep and stretch, with numbers to check
 - [Privacy](https://3maps.earth/privacy)
 
 ## العربية (Arabic)
