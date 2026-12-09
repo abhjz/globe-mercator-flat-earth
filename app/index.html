@@ -2580,7 +2580,7 @@ $('#obsQibla').onclick=()=>setQibla(!qbOn);$('#hdrQibla').onclick=()=>setQibla(!
   {t:'Date and time',p:()=>'Open the date scale to change the day and time, or press play.',el:()=>vis('.sunControlsBtn')}];
  let shade,spot,box,list=[],i=0,back=null;
  const end=()=>{if(!box)return;try{localStorage.setItem(KEY,'1')}catch{}[shade,spot,box].forEach(e=>e.remove());box=null;removeEventListener('resize',show);document.removeEventListener('keydown',key,true);back?.focus?.()};
- const show=()=>{if(!box)return;const st=list[i],el=st.el(),r=el?.getBoundingClientRect(),pad=6;
+ const show=()=>{if(!box)return;const st=list[i],el=st.el(),r=(el?.querySelector('.gl')||el)?.getBoundingClientRect(),pad=6;// menu summaries also hold the divider space; ring the label only
    shade.classList.toggle('spot',!!el&&st.t!=='Welcome');spot.hidden=!el||st.t==='Welcome';
    if(!spot.hidden)Object.assign(spot.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+2*pad+'px',height:r.height+2*pad+'px'});
    box.querySelector('h2').textContent=st.t;box.querySelector('p').textContent=st.p();

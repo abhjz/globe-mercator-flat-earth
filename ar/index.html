@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-type="software" data-radius="soft" data-ground="sand" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قارن بين الكرة الأرضية وخريطة مركاتور وخريطة غليسون</title>
+<meta name="description" content="تتبّع رحلة قطبية وقارن شكل مسارها على الكرة الأرضية ومركاتور وغليسون. استكشف الليل والنهار والكسوف واتجاه القبلة من موقعك.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="3maps.earth">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ثلاث خرائط لأرض واحدة">
+<meta property="og:description" content="تتبّع الرحلة نفسها وشاهد كيف يتغيّر رسمها من خريطة إلى أخرى.">
+<meta property="og:image" content="https://3maps.earth/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="رحلة واحدة معروضة على الكرة الأرضية ومركاتور وخريطة غليسون">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="canonical" href="https://3maps.earth/ar/">
+<meta property="og:url" content="https://3maps.earth/ar/">
+<link rel="alternate" hreflang="en" href="https://3maps.earth/">
+<link rel="alternate" hreflang="ar" href="https://3maps.earth/ar/">
+<link rel="alternate" hreflang="x-default" href="https://3maps.earth/">
+<link rel="preload" href="/lp/img/hero-globe-s.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/lp/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://3maps.earth/ar/#webpage", "url": "https://3maps.earth/ar/", "inLanguage": "ar", "name": "قارن بين الكرة الأرضية وخريطة مركاتور وخريطة غليسون", "description": "تتبّع رحلة قطبية وقارن شكل مسارها على الكرة الأرضية ومركاتور وغليسون. استكشف الليل والنهار والكسوف واتجاه القبلة من موقعك.", "isPartOf": {"@id": "https://3maps.earth/#website"}, "primaryImageOfPage": "https://3maps.earth/share.jpg"}]}</script>
+<style>@font-face{font-family:"Funnel Display";src:url("/lp/fonts/funnel-display.woff2") format("woff2");font-weight:400 700;font-display:swap}@font-face{font-family:"Funnel Sans";src:url("/lp/fonts/funnel-sans.woff2") format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:"DM Mono";src:url("/lp/fonts/dm-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}</style>
+<style>
+:root {
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-text: "Funnel Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.98;
+}
+</style>
+<style>
+  .posts-head { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; justify-content: space-between; margin-bottom: 32px; }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .post { color: inherit; text-decoration: none; transition: transform .2s; }
+  .post img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .post h3 { margin-top: 16px; font: 500 var(--t-lead)/1.3 var(--font-text); letter-spacing: 0; }
+  .post:hover { transform: translateY(-2px); }
+  .post:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .post:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 6px; border-radius: 14px; }
+  .posts-more { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 40px; }
+  @media (max-width: 767px) { .posts { grid-template-columns: 1fr; gap: 32px; } .posts-more { flex-direction: column; } }
+  @media (prefers-reduced-motion: reduce) { .post { transition: none; } .post:hover { transform: none; } }
+  /* the hero's lit ground: the dealt sand with one soft light */
+  .hero__art { background:
+      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 80%, var(--ground-accent)), transparent 70%),
+      var(--ground-bg); }
+  /* the app's own window: its bar and one real screen of the three maps */
+  .a-win { background: #070b14; color: #e8eefc; border-radius: 12px; overflow: hidden; font: 400 13px/1.4 var(--font-text);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); }
+  .a-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .08); color: #9fb2dd; }
+  .a-win__bar b { color: #e8eefc; font-weight: 600; }
+  .a-win__dots { display: flex; gap: 6px; } .a-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #2b3a5e; }
+  .a-win__tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgb(255 255 255 / .06); }
+  .a-win__tabs span { padding: 4px 10px; border: 1px solid #2b3a5e; border-radius: 7px; color: #b9c8ea; }
+  .a-win__tabs span.is-on { background: #2559d9; border-color: #2559d9; color: #fff; }
+  .a-win img { display: block; width: 980px; max-width: none; height: auto; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 290px; z-index: 2; }
+  .a-card { background: #fff; color: #16181a; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 var(--font-text);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 18px 40px -18px rgb(0 0 0 / .5); }
+  .a-card__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .a-card__t { font: 600 14px/1.3 var(--font-text); }
+  .a-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: #eef9d6; color: #3d5a0c; white-space: nowrap; }
+  .a-line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .a-line:first-of-type { border-top: 0; }
+  .a-line i { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--c); }
+  .a-line b { font-weight: 500; color: #16181a; }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 260px; } }
+  /* the four screens of the maps section */
+  #maps .panel { --p-h: 300px; background: #070b14; }
+  #maps .panel > img { object-fit: cover; }
+  #maps .card { scroll-margin-top: 96px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #maps .panel { --p-h: 250px; } }
+  @media (max-width: 639px) { #maps .panel { --p-h: 160px; }
+    .closing .close__word { white-space: normal; font-size: 34px; } }
+  .nav__short { display: none; }
+  @media (max-width: 1279px) { .nav .nav__long { display: none; } .nav .nav__short { display: inline; } }
+  @media (max-width: 639px) { .nav .nav__short { display: none; } }
+  /* language switch: before "Open the map", on phones too (the kit hides the bar's other extras there) */
+  .lang { display: flex; flex: none; width: max-content; align-self: center; padding: 3px; gap: 2px; border: 1px solid var(--line-strong); border-radius: 99px; font: 500 14px/1 var(--font-text); }
+  .lang > * { display: inline-grid; place-items: center; min-width: 48px; height: 32px; padding: 0 12px; border-radius: 99px; color: var(--ink); text-decoration: none; }
+  .lang > [aria-current] { background: var(--p-accent); color: var(--p-accent-ink); }
+  .lang > a:hover { background: var(--p-surface); }
+  .lang > a:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+  .lang > [lang="ar"] { font-family: system-ui, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .lang { display: flex; } .nav__actions { gap: 8px; } }
+  .contact-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .contact-row .btn { gap: 10px; } .contact-row .ic { width: 22px; height: 22px; }
+  /* the sky section's screen */
+  #sky .frame { background: #070b14; }
+  .sky-frame { --ratio: 35.625%; margin-top: var(--s-7); }
+  .sky-frame > .sky-tall { display: none; }
+  @media (max-width: 639px) { .sky-frame { --ratio: 105%; } .sky-frame > .sky-wide { display: none; } .sky-frame > .sky-tall { display: block; } }
+  /* the name across the wrap: 31 letters, set by hand per width */
+  .closing .close__word { line-height: 1.1; padding-top: .08em; }
+  @media (min-width: 640px) { .closing .close__word { font-size: clamp(30px, 6.1vw, 84px); white-space: nowrap; } }
+</style>
+<style>
+.flight{padding:clamp(26px,4vw,64px) 0;background:#101214;color:#f7f6f0;min-height:calc(100svh - 72px);display:grid;align-content:center}
+/* short windows: the kit fixes every desktop section at the window's height, so taller content slid under the menu or into the next section */
+@media(min-width:1280px){main > :is(section, .section):not(.hero, .section--hero){height:auto;min-height:calc(var(--h,1)*100svh)}main > section.flight{padding-top:98px;padding-bottom:36px}}
+.flight-head{display:grid;grid-template-columns:1.25fr 1fr;gap:6%;align-items:end;margin-bottom:clamp(20px,3vw,44px)}
+.flight h1{font:400 clamp(42px,5.5vw,84px)/.99 var(--font-display);letter-spacing:-.054em;text-wrap:balance}
+.flight-intro p{font-size:clamp(16px,1.35vw,21px);line-height:1.45;max-width:42ch}
+.flight-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.flight-actions a:last-child{color:#dddecf;text-decoration:underline;text-underline-offset:4px;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+.flight-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden;border:1px solid #343c40;border-radius:14px;background:#0a0f14}
+.flight-view{padding:12px 14px;min-width:0}.flight-view+.flight-view{border-left:1px solid #343c40}
+.flight-view h2{font:500 clamp(16px,1.4vw,21px)/1.2 var(--font-text);letter-spacing:0}.flight-view img{display:block;width:100%;height:auto;max-height:45svh;object-fit:contain}
+.flight-leg{font:500 14px var(--font-text);display:flex;gap:10px;align-items:center;margin-bottom:12px;color:#d6d8d7}.flight-leg:before{content:"";height:3px;width:23px;background:#ffbf47}.flight-picker{display:none}
+@media(max-width:700px){.flight-head{display:block}.flight-intro p{margin-top:12px}.flight-actions{gap:4px 10px;margin-top:6px}.flight-head{margin-bottom:12px}.flight{padding:18px 0;min-height:auto}
+.flight[data-ready] .flight-picker{display:flex;background:#1b2024;border-radius:10px;margin-bottom:8px;padding:3px;gap:3px}
+.flight-picker button{flex:1;color:#d3d8d8;background:transparent;border:0;border-radius:7px;min-height:44px;font:500 14px var(--font-text)}
+.flight-picker button[aria-pressed=true]{color:#101410;background:#dafa9c}
+.flight-board{grid-template-columns:1fr}.flight-view+.flight-view{border:0}.flight[data-ready] .flight-view:not(.selected){display:none}.flight[data-ready] .flight-view h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.flight-view{padding:6px}}
+@media(prefers-reduced-motion:no-preference){.flight-board{animation:flight-enter .42s ease-out}@keyframes flight-enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style>
+<style>
+/* Arabic: the Funnel fonts have no Arabic letters, so use the system's Arabic font; Arabic letters join, so no negative letter-spacing */
+html[lang=ar]{--font-display:system-ui,"SF Arabic","Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif;--font-text:var(--font-display);--display-tracking:0;--display-tracking-xl:0}
+html[lang=ar] :is(h1,h2,h3,p,a,button,.close__word){letter-spacing:0!important}
+html[lang=ar] .flight h1{line-height:1.3;font-size:clamp(34px,4.2vw,64px)}
+html[lang=ar] h2{line-height:1.35}
+[dir=rtl] .flight-view+.flight-view{border-left:0;border-right:1px solid #343c40}
+@media(max-width:700px){[dir=rtl] .flight-view+.flight-view{border:0}}
+.app-note{font-size:14px;color:#b9bdb8;margin-top:10px}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/lp/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/lp/moments/moments.js">
+<link rel="modulepreload" href="/lp/moments/lib.js">
+<link rel="modulepreload" href="/lp/moments/iris-opens/moment.js">
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
+    <a class="nav__logo" href="#top" aria-label="ثلاث خرائط لأرض واحدة"><span class="mark" data-mark="ring" aria-hidden="true"></span><span class="nav__long">ثلاث خرائط لأرض واحدة</span><span class="nav__short">ثلاث خرائط</span></a>
+    <nav class="nav__links" aria-label="القائمة الرئيسية">
+      <div class="nav__item"><a class="nav__link" href="#maps">الخرائط</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sky">السماء</a></div>
+      <div class="nav__item"><a class="nav__link" href="#guides">المدونة</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">أسئلة شائعة</a></div>
+    </nav>
+    <div class="nav__actions">
+      <div class="lang" role="group" aria-label="اللغة"><a href="/" lang="en" hreflang="en">Eng</a><span aria-current="page">عربي</span></div>
+      <a class="btn btn--primary" href="/app/">افتح الخريطة</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="فتح القائمة"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="flight" aria-labelledby="hero-h"><div class="wrap"><div class="flight-head"><h1 id="hero-h">قارن بين الكرة الأرضية وخريطة مركاتور وخريطة غليسون</h1><div class="flight-intro"><p>كيف تبدو الرحلة نفسها على ثلاث خرائط؟ تتبّع رحلة «ون مور أوربت» من مركز كينيدي للفضاء إلى أستانا عبر القطب الشمالي. أو اختر موقعك وشاهد كيف يُرسم اتجاه القبلة منه إلى الكعبة في مكة المكرمة.</p><div class="flight-actions"><a class="btn btn--primary" href="/app/">افتح الخريطة</a><a class="btn btn--secondary" href="/ar/demo/">جرّب المقارنة بلا حساب</a><a href="/ar/privacy">خصوصية تسجيل الدخول</a></div><p class="app-note">واجهة الخريطة بالإنجليزية حاليًا.</p></div></div><p class="flight-leg">من مركز كينيدي للفضاء، مرورًا بالقطب الشمالي، إلى أستانا</p><div class="flight-picker" role="group" aria-label="اختر طريقة العرض"><button type="button" data-view="globe" data-open="اعرض الكرة الأرضية" aria-controls="hero-globe" aria-pressed="true">الكرة الأرضية</button><button type="button" data-view="merc" data-open="افتح خريطة مركاتور" aria-controls="hero-mercator" aria-pressed="false">مركاتور</button><button type="button" data-view="gleason" data-open="افتح خريطة غليسون" aria-controls="hero-flat" aria-pressed="false">خريطة غليسون</button></div><div class="flight-board"><div class="flight-view selected" id="hero-globe"><h2>الكرة الأرضية</h2><img src="/lp/img/hero-globe-s.webp" width="680" height="680" fetchpriority="high" alt="مسار رحلة كينيدي إلى أستانا عبر القطب الشمالي كما يظهر على الكرة الأرضية"></div><div class="flight-view" id="hero-mercator"><h2>مركاتور</h2><img loading="lazy" src="/lp/img/hero-mercator-s.webp" width="680" height="680" alt="المسار القطبي نفسه على مركاتور، حيث يخرج من الحافة الشمالية"></div><div class="flight-view" id="hero-flat"><h2>خريطة غليسون</h2><img loading="lazy" src="/lp/img/hero-flat-s.webp" width="680" height="680" alt="المسار نفسه على خريطة غليسون والقطب الشمالي في المركز"></div></div></div></section>
+<script>
+const flight = document.querySelector('.flight');
+const options = flight.querySelectorAll('button');
+for (const button of options) {
+  button.addEventListener('click', () => {
+    for (const link of document.querySelectorAll('a[href^="/app/"]')) {
+      link.href = '/app/?view=' + button.dataset.view + '&scene=default';
+      link.firstChild.textContent = button.dataset.open;
+    }
+    for (const option of options) {
+      const active = option === button;
+      option.setAttribute('aria-pressed', String(active));
+      document.getElementById(option.getAttribute('aria-controls')).classList.toggle('selected', active);
+    }
+  });
+}
+flight.dataset.ready = '';
+</script>
+<section class="section g2" id="maps" aria-labelledby="maps-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="maps-h">ثلاث طرق لرؤية المسار نفسه</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6" id="globe">
+            <h3>الكرة الأرضية: نقطة البداية للمقارنة</h3>
+            <p>أدر الكرة حتى ترى المسار من الجانب الذي تختاره، أو تابع محطة الفضاء الدولية وهي تعبر فوق سطح الأرض.</p>
+            <div class="panel panel--flush"><img class="frame__img" src="/lp/img/globe-iss.webp" srcset="/lp/img/globe-iss-s.webp 640w, /lp/img/globe-iss.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="الكرة الأرضية وعليها المقطع القطبي من الرحلة والحد الفاصل بين الليل والنهار" loading="lazy" width="900" height="753"></div>
+          </article>
+          <article class="card card--row span-6" id="mercator">
+            <h3>مركاتور: ماذا يحدث قرب القطبين؟</h3>
+            <p>يحافظ هذا الإسقاط على الزوايا المحلية، ويزداد مقياس الرسم كلما اقتربت من أحد القطبين. راقب المسار القطبي حين يخرج من حافة الخريطة ثم يعود إليها عند خط طول آخر.</p>
+            <div class="panel panel--flush"><img class="frame__img" src="/lp/img/mercator.webp" srcset="/lp/img/mercator-s.webp 640w, /lp/img/mercator.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="مسار الرحلة عند حافتي خريطة مركاتور" loading="lazy" width="900" height="774"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6" id="flat">
+          <h3>غليسون: القطب الشمالي في الوسط</h3>
+          <p>في خريطة عام ١٨٩٢ تخرج خطوط الطول من المركز مثل أشعة العجلة. تتّسع دوائر العرض كلما اتجهت جنوبًا، حتى يمتد القطب الجنوبي على طول الحافة الخارجية.</p>
+          <div class="panel panel--flush"><img class="frame__img" src="/lp/img/flat-sun.webp" srcset="/lp/img/flat-sun-s.webp 640w, /lp/img/flat-sun.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="خريطة غليسون مع الجزء المضاء وأحزمة الشفق" loading="lazy" width="900" height="823"></div>
+        </article>
+        <article class="card card--row span-6" id="planets">
+          <h3>أي بقعة على الأرض يقع النجم فوقها؟</h3>
+          <p>حرّك الوقت لتتبع الموضع الذي يكون فيه الجرم السماوي فوق الرأس مباشرة.</p>
+          <div class="panel panel--flush"><img class="frame__img" src="/lp/img/planets.webp" srcset="/lp/img/planets-s.webp 640w, /lp/img/planets.webp 900w" sizes="(max-width:639px) 92vw, 600px" alt="موضعا تعامد الشمس والقمر على سطح الكرة الأرضية" loading="lazy" width="900" height="774"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="sky" aria-labelledby="sky-h" data-moment="iris-opens" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="sky-h" class="span-5">السماء من المكان الذي تختاره</h2>
+        <div class="span-6 start-7 stack-5">
+          <p class="t-lead">قدّم الوقت وشاهد الحد الفاصل بين الليل والنهار، ثم تتبّع ظل القمر أثناء كسوف الشمس. تعرض الخرائط الثلاث اللحظة نفسها. اختر موقعًا لترى قبة السماء أو منظر النجوم من سطح الأرض، وتطّلع على الطقس ومواقيت الصلاة واتجاه القبلة والتاريخ الهجري.</p>
+          <p><a class="link" href="/app/">افتح الخريطة</a></p>
+        </div>
+      </div>
+      <div class="frame frame--photo sky-frame">
+        <img class="frame__img sky-wide" src="/lp/img/day-night.webp" alt="ضوء النهار والشفق في اللحظة نفسها على الكرة ومركاتور وغليسون" loading="lazy" width="1600" height="570">
+        <img class="frame__img sky-tall" src="/lp/img/day-night-tall.webp" srcset="/lp/img/day-night-tall-s.webp 640w, /lp/img/day-night-tall.webp 800w" sizes="92vw" alt="ضوء النهار والشفق في اللحظة نفسها على الكرة ومركاتور وغليسون" loading="lazy" width="800" height="840">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="posts-head"><div class="stack-4"><h2 id="guides-h">من المدونة</h2><p class="muted">لماذا تمر بعض الرحلات فوق غرينلاند؟ وكيف تبقى الشمس في السماء بعد منتصف الليل؟ استكشف الأسئلة بالأرقام، ثم جرّب المسارات بنفسك.</p></div><a class="btn btn--secondary" href="/ar/guides/">تصفّح المدونة والأدلة</a></div>
+      <div class="posts">
+        <a class="post" href="/ar/guides/why-planes-fly-over-greenland/"><img src="/lp/img/blog/greenland-card.webp" srcset="/lp/img/blog/greenland-card-s.webp 480w, /lp/img/blog/greenland-card.webp 800w" sizes="(max-width:767px) 92vw, 400px" width="800" height="414" loading="lazy" alt=""><h3>لماذا تحلّق بعض الطائرات فوق غرينلاند؟</h3></a>
+        <a class="post" href="/ar/guides/midnight-sun/"><img src="/lp/img/blog/midnight-card.webp" srcset="/lp/img/blog/midnight-card-s.webp 480w, /lp/img/blog/midnight-card.webp 800w" sizes="(max-width:767px) 92vw, 400px" width="800" height="414" loading="lazy" alt=""><h3>شمس منتصف الليل: لماذا لا تغيب الشمس؟</h3></a>
+        <a class="post" href="/ar/guides/globe-vs-mercator-vs-flat-earth-map/"><img src="/lp/img/blog/compare-card.webp" srcset="/lp/img/blog/compare-card-s.webp 480w, /lp/img/blog/compare-card.webp 800w" sizes="(max-width:767px) 92vw, 400px" width="800" height="414" loading="lazy" alt=""><h3>ماذا تحتفظ به كل خريطة، وماذا يتغيّر فيها؟</h3></a>
+      </div>
+      <div class="posts-more">
+        <a class="link" href="/ar/guides/gleason-1892-flat-earth-map/">خريطة غليسون لعام ١٨٩٢: كيف تُقرأ؟</a>
+        <a class="link" href="/ar/guides/southern-flights-flat-earth-map/">لماذا تبدو الرحلات الجنوبية أطول على خريطة غليسون؟</a>
+        <a class="link" href="/ar/guides/mercator-projection-distortion/">لماذا تبدو غرينلاند بحجم إفريقيا على خريطة مركاتور؟</a>
+        <a class="link" href="/ar/guides/qibla-direction-great-circle/">اتجاه القبلة: لماذا يشير المسار من نيويورك إلى الشمال الشرقي؟</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">أسئلة عن الموقع</h2>
+          <p class="muted">لديك سؤال آخر؟ تواصل معي على تلغرام أو تابعني على تيك توك.</p>
+          <div class="contact-row">
+            <a class="btn btn--secondary" href="https://t.me/abhjz"><img class="ic" src="/lp/icons/telegram.svg" alt="" width="22" height="22">تواصل معي على تلغرام</a>
+            <a class="btn btn--secondary" href="https://www.tiktok.com/@abhjz_ai"><svg class="ic" aria-hidden="true" viewBox="1.084 -0.481 21.823 25.033" fill="currentColor"><path d="M12.525.02c1.31-.02 2.610-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.110 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.620-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.650-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.150-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.030-.01-8.05.02-12.07z"/></svg>تابعني على تيك توك</a>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>كيف أسجّل الدخول؟</h3><p>افتح الخريطة وتابع باستخدام غوغل، أو أنشئ حسابًا ببريدك الإلكتروني. ويمكنك بدء <a href="/ar/demo/">تجربة المقارنة</a> بلا حساب.</p></div>
+          <div class="faq__item"><h3>لماذا يبدو المسار مختلفًا على كل خريطة؟</h3><p>عند رسم سطح منحنٍ على ورقة، يتغيّر المقياس أو الشكل أو الاتجاه بحسب طريقة الرسم. تكبّر مركاتور المناطق القريبة من القطبين، بينما يتّسع الجنوب على خريطة غليسون. اعرض المسار على الكرة لترى أصل المقارنة.</p></div>
+          <div class="faq__item"><h3>ما حقيقة خريطة غليسون؟</h3><p>هي خريطة مطبوعة من عام ١٨٩٢، مركزها القطب الشمالي. يمكنك مقارنة هذا الإسقاط بسواحل اليوم، وقياس أثر اتساع دوائر العرض قرب حافته.</p></div>
+          <div class="faq__item"><h3>هل أستطيع مشاهدة الكسوف؟</h3><p>نعم. اختر كسوفًا وتابع مسار الظل على الخرائط الثلاث في الوقت نفسه.</p></div>
+          <div class="faq__item"><h3>كيف أرى اتجاه القبلة؟</h3><p>اختر موقعك ليظهر المسار منه إلى الكعبة، أو اعرض أسهم الاتجاه من عواصم الدول. لأدوات القبلة رمز دخول خاص بها.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">افتح الخريطة</h2><p class="t-lead">سجّل الدخول باستخدام غوغل أو بريدك الإلكتروني لاستكشاف الخرائط الثلاث.</p></div>
+        <a class="btn btn--primary" href="/app/">افتح الخريطة</a>
+      </div>
+      <p class="close__word" aria-hidden="true">ثلاث خرائط لأرض واحدة</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>ثلاث خرائط لأرض واحدة</a>
+          <p class="footer__lede">أداة للمقارنة بين إسقاطات الخرائط.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>الخرائط</h3><ul><li><a href="#globe">الكرة الأرضية</a></li><li><a href="#mercator">مركاتور</a></li><li><a href="#flat">خريطة غليسون</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>السماء</h3><ul><li><a href="#sky">الليل والنهار</a></li><li><a href="#planets">الكواكب</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>روابط الموقع</h3><ul><li><a href="/ar/demo/">التجربة المجانية</a></li><li><a href="/ar/guides/">المدونة والأدلة</a></li><li><a href="#faq">الأسئلة</a></li><li><a href="/ar/about/">عنّي</a></li><li><a href="https://t.me/abhjz">تواصل معي</a></li><li><a href="/ar/privacy">الخصوصية</a></li><li><a href="https://www.tiktok.com/@abhjz_ai">تيك توك</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© ٢٠٢٦ — ثلاث خرائط لأرض واحدة. إعداد <a href="https://www.tiktok.com/@abhjz_ai"><bdi dir="ltr">abhjz_ai</bdi></a></span>
+        <div class="socials">
+          <a href="https://t.me/abhjz" aria-label="تلغرام"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a href="https://www.tiktok.com/@abhjz_ai" aria-label="تيك توك"><svg class="ic ic-svg ic-24" aria-hidden="true" viewBox="1.084 -0.481 21.823 25.033" fill="currentColor"><path d="M12.525.02c1.31-.02 2.610-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.110 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.650-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.030-.01-8.05.02-12.07z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="/lp/system.js"></script>
+<script type="module" src="/lp/motion/motion.js"></script>
+<script type="module" src="/lp/layout/layout.js"></script>
+</body>
+</html>

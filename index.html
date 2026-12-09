@@ -14,10 +14,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The same flight drawn on a globe, a Mercator map and a flat earth map">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0f0f0f">
 <link rel="canonical" href="https://3maps.earth/">
 <meta property="og:url" content="https://3maps.earth/">
+<link rel="alternate" hreflang="en" href="https://3maps.earth/">
+<link rel="alternate" hreflang="ar" href="https://3maps.earth/ar/">
+<link rel="alternate" hreflang="x-default" href="https://3maps.earth/">
 <meta name="msvalidate.01" content="E2DDE5004A8F2DD593F9FF57F8AC1F82">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -96,6 +99,14 @@
   .nav__short { display: none; }
   @media (max-width: 1279px) { .nav .nav__long { display: none; } .nav .nav__short { display: inline; } }
   @media (max-width: 639px) { .nav .nav__short { display: none; } }
+  /* language switch: before "Open the map", on phones too (the kit hides the bar's other extras there) */
+  .lang { display: flex; flex: none; width: max-content; align-self: center; padding: 3px; gap: 2px; border: 1px solid var(--line-strong); border-radius: 99px; font: 500 14px/1 var(--font-text); }
+  .lang > * { display: inline-grid; place-items: center; min-width: 48px; height: 32px; padding: 0 12px; border-radius: 99px; color: var(--ink); text-decoration: none; }
+  .lang > [aria-current] { background: var(--p-accent); color: var(--p-accent-ink); }
+  .lang > a:hover { background: var(--p-surface); }
+  .lang > a:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 2px; }
+  .lang > [lang="ar"] { font-family: system-ui, "SF Arabic", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif; }
+  @media (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .lang { display: flex; } .nav__actions { gap: 8px; } }
   .contact-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
   .contact-row .btn { gap: 10px; } .contact-row .ic { width: 22px; height: 22px; }
   /* the sky section's screen */
@@ -143,6 +154,7 @@
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
     <div class="nav__actions">
+      <div class="lang" role="group" aria-label="Language"><span aria-current="page">Eng</span><a href="/ar/" lang="ar" hreflang="ar">عربي</a></div>
       <a class="btn btn--primary" href="/app/">Open the map</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>

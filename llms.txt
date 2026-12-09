@@ -19,3 +19,10 @@
 - [Open the map](https://3maps.earth/app/): needs sign-in
 - [About](https://3maps.earth/about/): who makes it, how the numbers are worked out, data sources
 - [Privacy](https://3maps.earth/privacy)
+
+## العربية (Arabic)
+
+- [الرئيسية](https://3maps.earth/ar/)
+- [التجربة المجانية](https://3maps.earth/ar/demo/)
+- [المدونة والأدلة](https://3maps.earth/ar/guides/)
+- [عنّي](https://3maps.earth/ar/about/)
